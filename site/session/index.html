@@ -6,11 +6,11 @@
 <title>牌局记录 · 三国杀 DIY 武将图鉴</title>
 <meta name="description" content="身份局牌局记录：记录每个座位的身份、武将、体力与备注，自动保存并可生成分享链接。">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=5ba71d6964">
-<script src="../assets/common.js?v=5ba71d6964"></script>
-<script src="../assets/session.js?v=5ba71d6964" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=119a3f3578">
+<script src="../assets/common.js?v=119a3f3578"></script>
+<script src="../assets/session.js?v=119a3f3578" defer></script>
 </head>
-<body data-build="5ba71d6964">
+<body data-build="119a3f3578">
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="../"><span class="logo-mark">杀</span>DIY 武将图鉴<small>身份局</small></a>
@@ -44,6 +44,7 @@
       <button class="chip" id="mic" type="button" aria-pressed="false">🎤 开始语音录入</button>
       <span class="muted" id="mic-status" aria-live="polite" style="font-size:12.5px">说「三号 张辽」即可，身份可以不说</span>
     </div>
+    <div class="frow" id="mic-cands" aria-label="语音候选" hidden></div>
     <div class="frow">
       <span class="flabel">操作</span>
       <button class="chip" id="share" type="button">复制分享链接</button>
@@ -56,8 +57,9 @@
 
   <p class="muted" style="margin-top:22px;font-size:13px">
     提示：武将框支持中文与拼音（输入 zgl 即可找到诸葛亮），点卡图进入详情页。
-    语音录入按同音匹配：开局身份未知时只说「三号 张辽」即可，翻出身份后再补一句「三号 反贼」，
-    武将不会被清掉；也可以一次说全「一号主公曹操」，或一句里连报多个座位；
+    语音录入按读音匹配，不要求听对字：开局身份未知时只说「三号 张辽」即可，翻出身份后再补一句
+    「三号 反贼」，武将不会被清掉；也可以一次说全「一号主公曹操」，或一句里连报多个座位，
+    还可以先说「三号」停一下再说武将名。认错时下面会给几个读音相近的候选，点一下就能改。
     识别由浏览器（Chrome / Edge）完成，录音会上传到浏览器厂商的语音服务。
     分享链接把整局编码在网址里，对方打开即可看到；对方的改动不会同步回你这里。
   </p>

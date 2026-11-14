@@ -23,7 +23,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from PIL import Image
-from pypinyin import Style, lazy_pinyin
+from pypinyin import Style, lazy_pinyin, pinyin
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
@@ -255,7 +255,15 @@ def search_fields(c: dict) -> dict:
     py = " ".join("".join(py_full(n)) for n in names if n)
     ini = " ".join(py_initials(n) for n in names if n)
     skill_py = " ".join("".join(py_full(s["name"])) + " " + py_initials(s["name"]) for s in c["skills"])
-    return {"py": py, "ini": ini, "spy": skill_py}
+    # voice input aligns the transcript syllable by syllable, so it needs the boundaries
+    # the concatenated "py" throws away; the full display name comes first, bare name next
+    syl: list[str] = []
+    for n in (c["display"], c["name"], c["owner"]):
+        s = " ".join(py_full(n or ""))
+        if s and s not in syl:
+            syl.append(s)
+    return {"py": py, "ini": ini, "spy": skill_py,
+            "sy": "|".join(syl), "ty": " ".join(py_full(c["title"]))}
 
 
 # --------------------------------------------------------------------------- output
@@ -604,12 +612,23 @@ def build(srcs: list[Path], out: Path, force: bool) -> None:
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (out / "data" / "generals.json").write_text(blob, encoding="utf-8")
 
-    # char -> pinyin for every character used in a general's name, so the voice input
-    # can match homophones ("真机" heard for 甄姬) without a pinyin library in the browser
-    chars = {ch for c in cards for ch in c["display"] + c["name"] + c["title"]}
-    table = {ch: py_full(ch)[0] for ch in sorted(chars) if py_full(ch)}
-    (out / "data" / "pinyin.json").write_text(
-        json.dumps(table, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # pinyin -> every character read that way, for the voice input. Speech recognition
+    # writes homophones of names it has never seen ("真机" for 甄姬), so matching happens
+    # on syllables and needs a reading for any character it may return -- a table built
+    # from the cards' own characters cannot read the wrong guess at all.
+    # grouped by how common the reading is -- pypinyin lists the usual one first. Rare
+    # third readings have to be kept (單 is shan as a surname) but must not weigh as much
+    # as the usual one, or 角 reading "lu" makes 张角 an exact match for 张鲁.
+    groups: list[dict[str, list[str]]] = [{}, {}, {}]
+    for cp in range(0x4E00, 0xA000):
+        ch = chr(cp)
+        for alts in pinyin(ch, heteronym=True, style=Style.NORMAL, errors="ignore"):
+            for rank, p in enumerate([q for q in alts if q.isalpha()][:len(groups)]):
+                groups[rank].setdefault(p, []).append(ch)
+    (out / "data" / "hanzi.json").write_text(
+        json.dumps([{k: "".join(v) for k, v in sorted(g.items())} for g in groups],
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "data" / "pinyin.json").unlink(missing_ok=True)
     # GitHub Pages caches for 10 minutes; stamping the asset/data URLs means a new
     # build is picked up at once instead of serving yesterday's cards
     build_id = hashlib.sha1(blob.encode("utf-8")).hexdigest()[:10]
