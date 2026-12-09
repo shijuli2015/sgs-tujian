@@ -2592,6 +2592,36 @@
    "reason": "曲名自称「《三国杀OL》族吴苋角色曲」，但署名千叶豆福是个人账号，公司栏为空，专辑简介只有一句玩笑话（「蒸！蒸！…」），没有任何官方出品的说明；无法确认是官方作品还是同人曲。"
   }
  ],
+ "fan_tracks": [
+  {
+   "id": "ne-3395287177",
+   "title": "势魏延进行曲 (九万字)",
+   "general": "势魏延",
+   "uploader": "郑赛珂",
+   "note": "玩家圈流传的「势魏延进行曲」：流行歌《九万字》的 DJ 混音，剪入势魏延宣传片台词。用户称之为「蜀道艰难」。",
+   "official": false,
+   "page": "https://music.163.com/#/song?id=3395287177",
+   "audio": "https://music.163.com/song/media/outer/url?id=3395287177.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "checked": "2026-12-09",
+   "source": "网易云音乐用户上传"
+  },
+  {
+   "id": "ne-3442714861",
+   "title": "势魏延进行曲（九万字DJ）",
+   "general": "势魏延",
+   "uploader": "更恐怖v带",
+   "note": "同一首混音的另一个上传版本。",
+   "official": false,
+   "page": "https://music.163.com/#/song?id=3442714861",
+   "audio": "https://music.163.com/song/media/outer/url?id=3442714861.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "checked": "2026-12-09",
+   "source": "网易云音乐用户上传"
+  }
+ ],
  "_requests": {
   "wiki.biligame.com": {
    "GET": 39,

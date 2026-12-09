@@ -674,6 +674,12 @@ def publish_bgm(out: Path, src: Path = BGM) -> None:
             continue
         m = re.search(r"(\d+)", str(t.get("file") or ""))
         add(t, "cdn", str(t.get("title") or "").strip() or f"BGM {m.group(1) if m else i}", None, t.get("year"))
+    # player-made remixes the site owner asked for by name: playable, but labelled as not official
+    for t in raw.get("fan_tracks") or []:
+        if isinstance(t, dict) and str(t.get("title") or "").strip():
+            add(t, "fan", str(t["title"]).strip(), str(t.get("uploader") or "").strip() or None, None)
+            if res and res[-1]["id"] == str(t.get("id") or "").strip():
+                res[-1]["general"] = str(t.get("general") or "").strip() or None
     for t in raw.get("tracks") or []:
         if not isinstance(t, dict) or not str(t.get("title") or "").strip():
             continue

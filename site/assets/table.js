@@ -34,7 +34,7 @@
   var BUBBLE_MS = 6000, FADE_MS = 500, LOG_MAX = 20;
   var BGM_KEY = "sgs-table-bgm", BGM_NAMES = "sgs-table-bgm-names";
   var BGM_MODES = [["list", "列表循环"], ["one", "单曲循环"], ["shuffle", "随机"]];
-  var BGM_GROUPS = [["cdn", "游戏内 BGM"], ["song", "官方主题曲"]];
+  var BGM_GROUPS = [["cdn", "游戏内 BGM"], ["fan", "玩家二创"], ["song", "官方主题曲"]];
   var BGM_NAME_MAX = 16;
   var EMBED_SANDBOX = "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox";
   // what a framed player may ask the browser for; autoplay is deliberately not in it
@@ -226,17 +226,17 @@
   // data/bgm.json as published by build.py, checked: only https audio is kept, and a
   // track without a title gets a numbered one.
   function cleanBgm(list) {
-    var seen = {}, n = { cdn: 0, song: 0 }, res = [], web = /^https:\/\/[^\s"'<>]+$/i;
+    var seen = {}, n = { cdn: 0, song: 0, fan: 0 }, res = [], web = /^https:\/\/[^\s"'<>]+$/i;
     (Array.isArray(list) ? list : []).forEach(function (t) {
       if (!t || typeof t !== "object") return;
       var id = clip(t.id, 60), audio = String(t.audio || ""), page = String(t.page || "");
       if (!id || seen[id] || !web.test(audio)) return;
-      var group = t.group === "song" ? "song" : "cdn";
+      var group = t.group === "song" || t.group === "fan" ? t.group : "cdn";
       seen[id] = true;
       n[group]++;
       res.push({
         id: id, group: group,
-        title: clip(t.title, 60) || (group === "cdn" ? "BGM " : "主题曲 ") + n[group],
+        title: clip(t.title, 60) || (group === "cdn" ? "BGM " : group === "fan" ? "二创 " : "主题曲 ") + n[group],
         credits: clip(t.credits, 80), year: typeof t.year === "number" ? t.year : null,
         general: clip(t.general, 40), audio: audio, page: web.test(page) ? page : ""
       });

@@ -615,6 +615,25 @@ def _popularity(f: "Fetcher", s: dict, want_comments: bool) -> dict:
     return out
 
 
+# 玩家二创（fan remix）：不是官方作品。用户点名要的曲目，手工维护；只记链接，不存音频。
+# 外链于 2026-12-09 用 HEAD 检查过（200 audio/mpeg）。
+FAN_TRACKS = [
+    {"id": "ne-3395287177", "title": "势魏延进行曲 (九万字)", "general": "势魏延", "uploader": "郑赛珂",
+     "note": "玩家圈流传的「势魏延进行曲」：流行歌《九万字》的 DJ 混音，剪入势魏延宣传片台词。用户称之为「蜀道艰难」。"},
+    {"id": "ne-3442714861", "title": "势魏延进行曲（九万字DJ）", "general": "势魏延", "uploader": "更恐怖v带",
+     "note": "同一首混音的另一个上传版本。"},
+]
+
+
+def fan_tracks() -> list:
+    out = []
+    for t in FAN_TRACKS:
+        sid = int(t["id"].split("-")[1])
+        out.append(dict(t, official=False, page=NE_SONG % sid, audio=NE_OUTER % sid, audio_ok=True,
+                        audio_type="audio/mpeg", checked=FETCHED, source="网易云音乐用户上传"))
+    return out
+
+
 def build(cache: str, out_path: str, offline_heads: bool = False) -> None:
     f = Fetcher(cache)
     tracks, uncertain, cdn = [], [], []
@@ -727,6 +746,7 @@ def build(cache: str, out_path: str, offline_heads: bool = False) -> None:
         "cdn_tracks": cdn,
         "tracks": tracks,
         "uncertain": uncertain,
+        "fan_tracks": fan_tracks(),
         "_requests": stats(cache),
         "_requests_by_run": stats(cache, by_run=True),
     }
