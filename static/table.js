@@ -32,6 +32,7 @@
   var DEATH = "阵亡";        // the `skill` a death line is sent under, fixed by the protocol
   var SAY_GAP = 1100;       // the server drops a second `say` within one second
   var BUBBLE_MS = 6000, FADE_MS = 500, LOG_MAX = 20;
+  var BGM_RATES = [1, 1.1, 1.25, 1.5];           // playback speed choices for the music bar
   var BGM_KEY = "sgs-table-bgm", BGM_NAMES = "sgs-table-bgm-names";
   var BGM_MODES = [["list", "列表循环"], ["one", "单曲循环"], ["shuffle", "随机"]];
   var BGM_GROUPS = [["cdn", "游戏内 BGM"], ["fan", "玩家二创"], ["song", "官方主题曲"]];
@@ -975,10 +976,20 @@
   // phase change does not restart the music. The files are large (2-9 MB) and come from
   // other people's servers: preload is "none" and `src` is only set once a track is chosen.
   function bgmSave() {
-    lsSet(BGM_KEY, JSON.stringify({ vol: B.vol, mode: B.mode, last: B.last, open: B.open }));
+    lsSet(BGM_KEY, JSON.stringify({ vol: B.vol, mode: B.mode, last: B.last, open: B.open, rate: B.rate || 1 }));
   }
 
   // "Was playing" is deliberately not stored: a reload always starts silent.
+  // Playback speed for the music only; pitch is kept where the browser supports it.
+  function bgmRate() {
+    if (!B.audio) return;
+    try {
+      B.audio.preservesPitch = true;
+      B.audio.defaultPlaybackRate = B.rate || 1;
+      B.audio.playbackRate = B.rate || 1;
+    } catch (e) { /* not supported: plays at normal speed */ }
+  }
+
   function bgmRestore() {
     var s = null, n = null;
     try { s = JSON.parse(lsGet(BGM_KEY) || "null"); } catch (e) { s = null; }
@@ -987,6 +998,7 @@
       if (typeof s.vol === "number" && s.vol >= 0 && s.vol <= 1) B.vol = s.vol;
       if (BGM_MODES.some(function (m) { return m[0] === s.mode; })) B.mode = s.mode;
       if (typeof s.last === "string") B.last = s.last;
+      if (BGM_RATES.indexOf(s.rate) > -1) B.rate = s.rate;
       B.open = s.open === true;
     }
     if (n && typeof n === "object" && !Array.isArray(n)) B.names = n;
@@ -1283,6 +1295,10 @@
     BGM_MODES.forEach(function (m) {
       el.querySelector('[data-mode="' + m[0] + '"]').setAttribute("aria-pressed", String(B.mode === m[0]));
     });
+    BGM_RATES.forEach(function (r) {
+      var rb = el.querySelector('[data-rate="' + r + '"]');
+      if (rb) rb.setAttribute("aria-pressed", String((B.rate || 1) === r));
+    });
     if (B.open) put(B.list, bgmListHTML());
     // also while the panel is shut: starting a track from the bar has to remove an open player
     if (B.open || B.linkList._html) put(B.linkList, bgmLinksHTML());
@@ -1311,6 +1327,12 @@
       bgmSave();
       return paintBgm();
     }
+    if (act === "rate") {
+      B.rate = BGM_RATES.indexOf(Number(b.dataset.rate)) > -1 ? Number(b.dataset.rate) : 1;
+      bgmRate();
+      bgmSave();
+      return paintBgm();
+    }
     if (act === "pick") {
       if (B.cur === b.dataset.id && B.status !== "idle") return bgmToggle();
       return bgmStart(b.dataset.id, true);
@@ -1336,6 +1358,9 @@
             return '<button type="button" class="chip" data-b="mode" data-mode="' + m[0] + '" aria-pressed="false">' + m[1] + "</button>";
           }).join("") + "</span>" +
         "</div>" +
+        '<div class="t-bgm-ctl"><span class="t-bgm-modes" role="group" aria-label="播放速度"><span class="muted">速度</span>' + BGM_RATES.map(function (r) {
+            return '<button type="button" class="chip" data-b="rate" data-rate="' + r + '" aria-pressed="false">' + r + "×</button>";
+          }).join("") + "</span></div>" +
         '<label class="t-bgm-vol"><span>音量</span><input type="range" id="t-bgm-vol" min="0" max="100" step="1" value="' +
           Math.round(B.vol * 100) + '"></label>' +
         '<div class="t-bgm-list"><div class="t-bgm-tracks"></div><div class="t-bgm-links" hidden></div></div>' +
@@ -1353,6 +1378,9 @@
     B.list = el.querySelector(".t-bgm-tracks");
     B.linkList = el.querySelector(".t-bgm-links");
     B.audio = a;
+    // A new track resets the speed in some browsers, so it is put back whenever one loads or starts.
+    a.addEventListener("loadedmetadata", bgmRate);
+    a.addEventListener("play", bgmRate);
 
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-b]");
