@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联机牌桌 · 三国杀 DIY 武将图鉴</title>
+<meta name="description" content="8 人 4v4 联机牌桌：各自用手机秘密上报身份，服务器检查四连座，限时选将，结果汇总到一张 8 人桌上。">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=940e82be43">
+<script src="../assets/common.js?v=940e82be43"></script>
+<script src="../assets/table.js?v=940e82be43" defer></script>
+</head>
+<body data-build="940e82be43" data-api="https://sgs-table.sgs-table-server.workers.dev">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="../"><span class="logo-mark">杀</span>DIY 武将图鉴<small>身份局</small></a>
+    <nav class="nav" aria-label="主导航"><a href="../">武将</a><a href="../deck/">牌堆</a><a href="../cards/">专属牌</a><a href="../tools/">模拟器</a><a href="../session/">牌局</a><a href="../draft/">选将</a><a href="./" aria-current="page">牌桌</a></nav>
+    <form class="search" action="../" method="get" role="search">
+      <label class="sr-only" for="q">搜索武将</label>
+      <span class="icon" aria-hidden="true">⌕</span>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="名称、拼音、首字母、称号或技能…" enterkeyhint="search">
+      <kbd>Ctrl K</kbd>
+    </form>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="切换明暗主题">☀</button>
+  </div>
+</header>
+
+<main class="table-page">
+  <div class="page-head">
+    <div>
+      <h1>联机牌桌</h1>
+      <p>8 人 4v4：各自用手机上报身份，检查四连座，限时选将，同桌共看一张牌桌。</p>
+    </div>
+  </div>
+
+  <div class="t-conn" id="t-conn" role="status" hidden></div>
+  <div id="t-app">
+    <noscript><p class="muted">这个页面需要启用 JavaScript。</p></noscript>
+  </div>
+</main>
+
+<div class="t-toasts" id="t-toasts" aria-live="assertive"></div>
+<div class="t-modal" id="t-modal" hidden></div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>非官方爱好者项目，代码以 MIT 协议开源。卡面图片与“三国杀”相关名称版权归游卡桌游及原画师所有。</span>
+  </div>
+</footer>
+</body>
+</html>

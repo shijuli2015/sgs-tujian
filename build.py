@@ -8,6 +8,9 @@ Output: a dependency-free static site (any static host / GitHub Pages / Vercel):
     site/index.html                      list page (client-side search + filters)
     site/generals/<slug>/index.html      one pre-rendered page per card
     site/data/generals.json              data used by the list page
+    site/table/index.html                live table; --api is the server it talks to
+    site/data/lines.json                 voice lines for the live table (from lines/lines.json, optional)
+    site/data/bgm.json                   background music for the live table (from bgm/bgm.json, optional)
     site/img/{thumb,card}/<slug>.webp    resized card images
 """
 from __future__ import annotations
@@ -29,6 +32,8 @@ ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
 STATIC = ROOT / "static"
 TOOLS = ROOT / "tools"
+LINES = ROOT / "lines" / "lines.json"
+BGM = ROOT / "bgm" / "bgm.json"
 
 KINGDOMS = {
     "WEI": ("wei", "魏"),
@@ -567,13 +572,136 @@ def render_detail(c: dict, idx: dict, order: list[str], tpl: str) -> str:
             .replace("{{NEXT_NAME}}", esc(idx[next_s]["display"])))
 
 
+def publish_lines(out: Path, src: Path = LINES) -> None:
+    """Slim lines/lines.json down to what the /table/ page needs: site/data/lines.json.
+
+    Shape (the contract is in docs/superpowers/specs/2026-12-09-live-table-protocol.md):
+    {slug: {"skills": {skill name: [{"text", "audio"}]}, "death": [{"text", "audio"}]}}.
+    Skills without a line and generals without any line are left out, as are skill
+    cards, which can never sit at the table. Needs nothing but the standard library,
+    so `--lines-only` can run it on a machine that has no card sources.
+    """
+    if not src.exists():
+        print(f"lines: {src} not found, skipping (the table page works without voice lines)")
+        return
+
+    def slim(lines) -> list[dict]:
+        res = []
+        for ln in lines if isinstance(lines, list) else []:
+            text = str(ln.get("text") or "").strip() if isinstance(ln, dict) else ""
+            if not text:
+                continue
+            audio = ln.get("audio")
+            ok = isinstance(audio, str) and audio.startswith("https://") and ln.get("audio_ok") is not False
+            res.append({"text": text, "audio": audio if ok else None})  # known-dead links are published as text only
+        return res
+
+    raw = json.loads(src.read_text(encoding="utf-8"))
+    res: dict[str, dict] = {}
+    n_audio = n_text = 0
+    for slug, g in sorted((raw.get("generals") or {}).items()):
+        if not isinstance(g, dict) or g.get("kind") == "skillcard":
+            continue
+        skills = {name: lines for name, lines in
+                  ((name, slim(lines)) for name, lines in (g.get("skills") or {}).items()) if lines}
+        death = slim(g.get("death"))
+        if not skills and not death:
+            continue
+        res[slug] = {"skills": skills, "death": death}
+        for ln in [x for lines in skills.values() for x in lines] + death:
+            if ln["audio"]:
+                n_audio += 1
+            else:
+                n_text += 1
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    blob = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
+    (out / "data" / "lines.json").write_text(blob, encoding="utf-8")
+    print(f"lines: {len(res)} generals, {n_audio + n_text} lines ({n_audio} with audio, {n_text} text only), "
+          f"{len(blob.encode('utf-8')) / 1024:.0f} KB -> {out / 'data' / 'lines.json'}")
+
+
+def publish_bgm(out: Path, src: Path = BGM) -> None:
+    """Slim bgm/bgm.json down to what the /table/ music bar can play: site/data/bgm.json.
+
+    A list, in playing order: [{"id", "group": "cdn"|"song"|"link", "title", "credits",
+    "year", "audio", "page"}]. "cdn" and "song" are what a browser can play straight from
+    an https address: every `cdn_tracks` file (they carry no name, so they are titled
+    BGM 1 ... and the player renames them on the device) and the `tracks` whose audio_ok
+    is true. The other `tracks` that have a page become "link": no audio, but `note` and
+    `embed`, the provider's own iframe player address exactly as the catalogue gives it
+    (https only, null when it has none; nothing is made up from the id). "song" and "link"
+    also carry `general`, the general a song belongs to, as a string or null. Links only,
+    no audio is copied. Standard library only, so `--bgm-only` runs without card sources,
+    like `--lines-only`.
+    """
+    if not src.exists():
+        print(f"bgm: {src} not found, skipping (the table page works without music)")
+        return
+
+    def https(v) -> str | None:
+        return v if isinstance(v, str) and v.startswith("https://") else None
+
+    raw = json.loads(src.read_text(encoding="utf-8"))
+    res: list[dict] = []
+    seen: set[str] = set()
+
+    def general(t) -> str | None:
+        g = t.get("general")
+        return g.strip() or None if isinstance(g, str) else None
+
+    def add(t, group: str, title: str, credits, year) -> None:
+        audio = https(t.get("audio"))
+        tid = str(t.get("id") or "").strip()
+        if not audio or not tid or tid in seen or t.get("audio_ok") is not True:
+            return
+        seen.add(tid)
+        res.append({"id": tid, "group": group, "title": title, "credits": credits,
+                    "year": year if isinstance(year, int) else None,
+                    "audio": audio, "page": https(t.get("page"))})
+        if group == "song":
+            res[-1]["general"] = general(t)
+
+    for i, t in enumerate(raw.get("cdn_tracks") or [], 1):
+        if not isinstance(t, dict):
+            continue
+        m = re.search(r"(\d+)", str(t.get("file") or ""))
+        add(t, "cdn", str(t.get("title") or "").strip() or f"BGM {m.group(1) if m else i}", None, t.get("year"))
+    for t in raw.get("tracks") or []:
+        if not isinstance(t, dict) or not str(t.get("title") or "").strip():
+            continue
+        who = (t.get("credits") or {}).get("performers") if isinstance(t.get("credits"), dict) else None
+        credits = " / ".join(str(x) for x in who if x) if isinstance(who, list) else ""
+        add(t, "song", str(t["title"]).strip(), credits or None, t.get("year"))
+        tid, page = str(t.get("id") or "").strip(), https(t.get("page"))
+        if tid and tid not in seen and page:
+            # the audio element cannot play it (the outer link is refused): listed with a link
+            # to its page and, when the catalogue has one, the provider's embedded player
+            seen.add(tid)
+            res.append({"id": tid, "group": "link", "title": str(t["title"]).strip(), "credits": credits or None,
+                        "year": t.get("year") if isinstance(t.get("year"), int) else None,
+                        "audio": None, "page": page, "note": str(t.get("context") or "").strip() or None,
+                        "general": general(t), # tested 2026-12: the embedded player shows but plays none of these songs, so
+                        # the button is only offered for an entry the catalogue marks embed_ok
+                        "embed": https(t.get("embed")) if t.get("embed_ok") is True else None})
+
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    blob = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
+    (out / "data" / "bgm.json").write_text(blob, encoding="utf-8")
+    n_cdn = sum(t["group"] == "cdn" for t in res)
+    n_link = sum(t["group"] == "link" for t in res)
+    n_embed = sum(bool(t.get("embed")) for t in res)
+    print(f"bgm: {len(res)} tracks ({n_cdn} game files, {len(res) - n_cdn - n_link} songs, "
+          f"{n_link} link-only of which {n_embed} with an embedded player), "
+          f"{len(blob.encode('utf-8')) / 1024:.1f} KB -> {out / 'data' / 'bgm.json'}")
+
+
 def sort_key(c: dict):
     k = KINGDOM_ORDER.index(c["kingdom"]) if c["kingdom"] in KINGDOM_ORDER else 99
     num = int(re.sub(r"\D", "", c["code"]) or 9999)
     return (k, num, c["kind"] != "general", c["title"])
 
 
-def build(srcs: list[Path], out: Path, force: bool) -> None:
+def build(srcs: list[Path], out: Path, force: bool, api: str = "https://sgs-table.sgs-table-server.workers.dev") -> None:
     cards: dict[str, dict] = {}          # by source filename; a later --src wins
     for src in srcs:
         found = load_cards(src)
@@ -631,7 +759,12 @@ def build(srcs: list[Path], out: Path, force: bool) -> None:
     (out / "data" / "pinyin.json").unlink(missing_ok=True)
     # GitHub Pages caches for 10 minutes; stamping the asset/data URLs means a new
     # build is picked up at once instead of serving yesterday's cards
-    build_id = hashlib.sha1(blob.encode("utf-8")).hexdigest()[:10]
+    # scripts and styles are stamped too, so a code-only change is not served stale
+    stamp = hashlib.sha1(blob.encode("utf-8"))
+    for f in sorted(STATIC.iterdir()):
+        if f.is_file():
+            stamp.update(f.read_bytes())
+    build_id = stamp.hexdigest()[:10]
 
     # detail pages (stale ones removed so renamed slugs don't linger)
     gdir = out / "generals"
@@ -669,7 +802,16 @@ def build(srcs: list[Path], out: Path, force: bool) -> None:
             (TEMPLATES / (page + ".html")).read_text(encoding="utf-8").replace("{{BUILD}}", build_id),
             encoding="utf-8")
 
+    # 牌桌 is the one page that talks to a server, so its address is baked in here
+    tdir = out / "table"
+    tdir.mkdir(parents=True, exist_ok=True)
+    (tdir / "index.html").write_text(
+        (TEMPLATES / "table.html").read_text(encoding="utf-8")
+        .replace("{{API}}", esc(api.rstrip("/"))).replace("{{BUILD}}", build_id), encoding="utf-8")
+
     publish_tools(tools, idx, out, build_id)
+    publish_lines(out)
+    publish_bgm(out)
     print(f"  {len(tools)} simulators")
 
     # list page, with a crawlable <noscript> index
@@ -690,5 +832,17 @@ if __name__ == "__main__":
                     help="card folders, later ones win on duplicate file names")
     ap.add_argument("--out", type=Path, default=ROOT / "site")
     ap.add_argument("--force", action="store_true", help="re-encode every image")
+    ap.add_argument("--api", default="https://sgs-table.sgs-table-server.workers.dev",
+                    help="base URL of the live-table server (see server/), written into the /table/ page")
+    ap.add_argument("--lines-only", action="store_true",
+                    help="only rewrite data/lines.json from lines/lines.json; needs no card sources")
+    ap.add_argument("--bgm-only", action="store_true",
+                    help="only rewrite data/bgm.json from bgm/bgm.json; needs no card sources")
     a = ap.parse_args()
-    build([s.resolve() for s in a.src if s.exists()], a.out.resolve(), a.force)
+    if a.lines_only or a.bgm_only:
+        if a.lines_only:
+            publish_lines(a.out.resolve())
+        if a.bgm_only:
+            publish_bgm(a.out.resolve())
+        sys.exit(0)
+    build([s.resolve() for s in a.src if s.exists()], a.out.resolve(), a.force, a.api)

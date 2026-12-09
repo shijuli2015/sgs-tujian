@@ -1,0 +1,422 @@
+// End-to-end check against a running `wrangler dev`.
+//
+//   terminal 1:  npm run dev:fast        (wrangler dev with DEV_FAST_CLOCK=1)
+//   terminal 2:  npm run e2e
+//
+// API=http://host:port overrides the target. The timeout scenario needs the
+// dev-only fast clock (one draft minute = one second); without it that
+// scenario is reported as a failure with a hint, unless SKIP_TIMEOUT=1.
+
+import assert from 'node:assert/strict';
+
+const API = (process.env.API || 'http://localhost:8787').replace(/\/+$/, '');
+const WS_API = API.replace(/^http/, 'ws');
+const ORIGIN = 'http://localhost:8000';
+const STEP_TIMEOUT = 8000;
+
+const SPLIT = ['zhu', 'zhong', 'zhong', 'zhong', 'nei', 'fan', 'fan', 'fan'];
+const PASS = ['zhu', 'fan', 'zhong', 'fan', 'zhong', 'nei', 'zhong', 'fan'];
+const cands = (seat) => [1, 2, 3, 4, 5].map((k) => `e2e-s${seat}-c${k}`);
+
+let passed = 0;
+const failures = [];
+async function scenario(name, fn) {
+  const started = Date.now();
+  try {
+    await fn();
+    passed += 1;
+    console.log(`ok   - ${name} (${Date.now() - started} ms)`);
+  } catch (err) {
+    failures.push(name);
+    console.log(`FAIL - ${name}\n       ${String(err && err.stack ? err.stack : err).replace(/\n/g, '\n       ')}`);
+  }
+}
+
+class Client {
+  constructor(label) {
+    this.label = label;
+    this.inbox = [];
+    this.cursor = 0;
+    this.waiters = [];
+    this.token = null;
+    this.state = null;
+  }
+
+  open(code, token) {
+    return new Promise((resolve, reject) => {
+      const ws = new WebSocket(`${WS_API}/rooms/${code}/ws`, { headers: { Origin: ORIGIN } });
+      this.ws = ws;
+      const timer = setTimeout(() => reject(new Error(`${this.label}: connect timeout`)), STEP_TIMEOUT);
+      ws.addEventListener('open', () => {
+        clearTimeout(timer);
+        ws.send(JSON.stringify(token ? { t: 'hello', token } : { t: 'hello' }));
+        resolve(this);
+      });
+      ws.addEventListener('error', () => {
+        clearTimeout(timer);
+        reject(new Error(`${this.label}: socket error`));
+      });
+      ws.addEventListener('message', (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.t === 'welcome') this.token = msg.token;
+        if (msg.t === 'state') this.state = msg;
+        this.inbox.push(msg);
+        this.waiters = this.waiters.filter((w) => !w());
+      });
+    });
+  }
+
+  send(msg) {
+    this.ws.send(JSON.stringify(msg));
+  }
+
+  /** Resolves with the first message at or after the cursor matching `pred`. */
+  next(pred, what) {
+    return new Promise((resolve, reject) => {
+      const check = () => {
+        for (let i = this.cursor; i < this.inbox.length; i += 1) {
+          if (pred(this.inbox[i])) {
+            this.cursor = i + 1;
+            clearTimeout(timer);
+            resolve(this.inbox[i]);
+            return true;
+          }
+        }
+        return false;
+      };
+      const timer = setTimeout(() => {
+        this.waiters = this.waiters.filter((w) => w !== check);
+        const tail = this.inbox.slice(-3).map((m) => JSON.stringify(m).slice(0, 160)).join('\n         ');
+        reject(new Error(`${this.label}: timed out waiting for ${what}. Last messages:\n         ${tail}`));
+      }, STEP_TIMEOUT);
+      if (!check()) this.waiters.push(check);
+    });
+  }
+
+  /** Resolves at once if the latest state already matches, else waits for one that does. */
+  nextState(pred, what) {
+    if (this.state !== null && pred(this.state)) return Promise.resolve(this.state);
+    return this.next((m) => m.t === 'state' && pred(m), `state: ${what}`);
+  }
+
+  nextNotice(kind) {
+    return this.next((m) => m.t === 'notice' && m.kind === kind, `notice ${kind}`);
+  }
+
+  nextError(code) {
+    return this.next((m) => m.t === 'error' && m.code === code, `error ${code}`);
+  }
+
+  close() {
+    try {
+      this.ws.close();
+    } catch {
+      // ignore
+    }
+  }
+}
+
+async function createRoom() {
+  const res = await fetch(`${API}/rooms`, { method: 'POST', headers: { Origin: ORIGIN } });
+  assert.equal(res.status, 200, `POST /rooms -> ${res.status}`);
+  assert.equal(res.headers.get('access-control-allow-origin'), ORIGIN);
+  const body = await res.json();
+  assert.match(body.code, /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}$/);
+  return body.code;
+}
+
+function wsRejected(url, headers) {
+  return new Promise((resolve) => {
+    const ws = new WebSocket(url, { headers });
+    const done = (v) => {
+      try {
+        ws.close();
+      } catch {
+        // ignore
+      }
+      resolve(v);
+    };
+    ws.addEventListener('open', () => done(false));
+    ws.addEventListener('error', () => done(true));
+    setTimeout(() => done(false), STEP_TIMEOUT);
+  });
+}
+
+/** Creates a room, seats 8 players, returns { code, players, all }. */
+async function seatedRoom(draftMinutes) {
+  const code = await createRoom();
+  const players = [];
+  for (let i = 1; i <= 8; i += 1) {
+    const c = await new Client(`P${i}`).open(code);
+    await c.next((m) => m.t === 'welcome', 'welcome');
+    c.send({ t: 'sit', seat: i, name: `玩家${i}` });
+    await c.nextState((s) => s.you.seat === i, `seated at ${i}`);
+    players.push(c);
+  }
+  const host = players[0];
+  assert.equal(host.state.you.isHost, true);
+  if (draftMinutes !== undefined) {
+    host.send({ t: 'config', draftMinutes });
+    await host.nextState((s) => s.draftMinutes === draftMinutes, 'config applied');
+  }
+  return { code, players, host };
+}
+
+/** No client may see another seat's unrevealed role / main / backup / slugs. */
+function assertViewsClean(players, extra, truth) {
+  for (const c of [...players, ...extra]) {
+    const s = c.state;
+    const me = s.you.seat;
+    const json = JSON.stringify(s);
+    const settled = s.phase === 'play' || s.phase === 'ended';
+    const ended = s.phase === 'ended';
+    for (const seat of s.seats) {
+      if (seat.seat === me) continue;
+      const t = truth[seat.seat];
+      const zhuPublic = s.lastVerdict === 'pass' && s.phase !== 'identity' && s.phase !== 'lobby';
+      if (!(ended || (zhuPublic && t.role === 'zhu'))) {
+        assert.equal(seat.role, null, `${c.label} sees role of seat ${seat.seat} in ${s.phase}`);
+      }
+      if (!settled) assert.equal(seat.main, null, `${c.label} sees main of seat ${seat.seat}`);
+      if (!(ended || seat.deployed)) {
+        assert.equal(seat.backup, null, `${c.label} sees backup of seat ${seat.seat}`);
+      }
+      for (const slug of t.slugs) {
+        const visible =
+          (settled && seat.main === slug) || ((ended || seat.deployed) && seat.backup === slug);
+        if (!visible) {
+          assert.equal(json.includes(`"${slug}"`), false, `${c.label} received slug ${slug} of seat ${seat.seat}`);
+        }
+      }
+    }
+    for (const other of players) {
+      if (other !== c) assert.equal(json.includes(other.token), false, `${c.label} received a foreign token`);
+    }
+  }
+}
+
+async function submitRoles(players, layout) {
+  players.forEach((c, i) => c.send({ t: 'identity', role: layout[i] }));
+}
+
+// ---------------------------------------------------------------------------
+
+await scenario('HTTP: create room, CORS preflight, origin rules, unknown room 404', async () => {
+  const code = await createRoom();
+
+  const pre = await fetch(`${API}/rooms`, {
+    method: 'OPTIONS',
+    headers: { Origin: 'https://shijuli2015.github.io', 'Access-Control-Request-Method': 'POST' },
+  });
+  assert.ok(pre.status === 204 || pre.status === 200, `OPTIONS -> ${pre.status}`);
+  assert.equal(pre.headers.get('access-control-allow-origin'), 'https://shijuli2015.github.io');
+  assert.match(pre.headers.get('access-control-allow-methods') || '', /POST/);
+
+  const evil = await fetch(`${API}/rooms`, { method: 'POST', headers: { Origin: 'https://evil.example' } });
+  assert.equal(evil.status, 403);
+  assert.equal(evil.headers.get('access-control-allow-origin'), null);
+
+  const loop = await fetch(`${API}/rooms`, { method: 'POST', headers: { Origin: 'http://127.0.0.1:5500' } });
+  assert.equal(loop.status, 200);
+
+  // A plain GET (no upgrade) on an unknown but well-formed code, and a malformed code.
+  const unknown = [...'ABCDEFGHJKMNPQRSTUVWXYZ23456789'].find((ch) => ch !== code[0]) + code.slice(1);
+  assert.equal(await wsRejected(`${WS_API}/rooms/${unknown}/ws`, { Origin: ORIGIN }), true, 'unknown room must not upgrade');
+  assert.equal(await wsRejected(`${WS_API}/rooms/abc/ws`, { Origin: ORIGIN }), true, 'malformed code must not upgrade');
+  assert.equal(
+    await wsRejected(`${WS_API}/rooms/${code}/ws`, { Origin: 'https://evil.example' }),
+    true,
+    'foreign origin must not upgrade',
+  );
+  const ok = await new Client('probe').open(code);
+  await ok.next((m) => m.t === 'welcome', 'welcome');
+  const st = await ok.nextState(() => true, 'first state');
+  assert.equal(st.code, code);
+  assert.equal(st.phase, 'lobby');
+  ok.close();
+});
+
+await scenario('full game: split -> pass -> 8 locks -> deploy -> end, with a 9th observer', async () => {
+  const { code, players, host } = await seatedRoom();
+  const truth = {};
+  for (let i = 1; i <= 8; i += 1) truth[i] = { role: null, slugs: [] };
+
+  // 9th person: sees the lobby, cannot sit.
+  const ninth = await new Client('ninth').open(code);
+  await ninth.nextState((s) => s.seats.every((x) => x.name !== null), 'ninth sees 8 seated');
+  ninth.send({ t: 'sit', seat: 5, name: '第九人' });
+  await ninth.nextError('room_full');
+  assert.equal(ninth.state.you.seat, null);
+
+  // A non-host cannot start.
+  players[4].send({ t: 'start' });
+  await players[4].nextError('not_host');
+
+  host.send({ t: 'start' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'identity' && s.round === 1, 'identity round 1')));
+
+  // --- split layout
+  SPLIT.forEach((r, i) => (truth[i + 1].role = r));
+  for (let i = 0; i < 7; i += 1) players[i].send({ t: 'identity', role: SPLIT[i] });
+  await Promise.all([...players, ninth].map((c) => c.nextState((s) => s.progress.identity === 7, '7/8 submitted')));
+  assertViewsClean(players, [ninth], truth);
+  players[0].send({ t: 'identity', role: 'fan' });
+  await players[0].nextError('already_submitted');
+  players[7].send({ t: 'identity', role: SPLIT[7] });
+  await Promise.all([...players, ninth].map((c) => c.nextNotice('split')));
+  for (const c of [...players, ninth]) {
+    const s = c.state;
+    assert.equal(s.phase, 'identity', `${c.label} phase after split`);
+    assert.equal(s.round, 2);
+    assert.equal(s.lastVerdict, 'split');
+    assert.equal(s.you.role, null);
+    assert.equal(s.progress.identity, 0);
+    assert.ok(s.seats.every((x) => x.role === null));
+  }
+
+  // --- valid layout
+  PASS.forEach((r, i) => (truth[i + 1].role = r));
+  await submitRoles(players, PASS);
+  await Promise.all([...players, ninth].map((c) => c.nextNotice('pass')));
+  await Promise.all([...players, ninth].map((c) => c.nextState((s) => s.phase === 'draft', 'draft')));
+  for (const [i, c] of players.entries()) {
+    const s = c.state;
+    assert.equal(s.lastVerdict, 'pass');
+    assert.equal(s.seats[0].role, 'zhu');
+    assert.equal(s.you.role, PASS[i]);
+    assert.equal(typeof s.deadline, 'number');
+    assert.ok(s.deadline > s.now);
+  }
+  assertViewsClean(players, [ninth], truth);
+
+  // --- candidates + lock for all 8
+  for (const [i, c] of players.entries()) {
+    const list = cands(i + 1);
+    truth[i + 1].slugs = list;
+    c.send({ t: 'candidates', list });
+    await c.nextState((s) => s.you.candidates.length === 5, 'candidates stored');
+  }
+  assertViewsClean(players, [ninth], truth);
+  players[1].send({ t: 'lock', main: cands(2)[0], backup: cands(1)[0] });
+  await players[1].nextError('invalid_pick');
+  for (let i = 0; i < 7; i += 1) {
+    players[i].send({ t: 'lock', main: cands(i + 1)[0], backup: cands(i + 1)[1] });
+    await players[i].nextState((s) => s.you.locked === true, 'locked');
+  }
+  await Promise.all([...players, ninth].map((c) => c.nextState((s) => s.progress.locked === 7, '7/8 locked')));
+  assertViewsClean(players, [ninth], truth);
+  players[0].send({ t: 'candidates', list: [] });
+  await players[0].nextError('locked');
+
+  // Reconnect in the middle of the draft: seat and private data come back.
+  const oldToken = players[2].token;
+  players[2].close();
+  await host.nextState((s) => s.seats[2].connected === false, 'seat 3 shown offline');
+  const back = await new Client('P3b').open(code, oldToken);
+  const backState = await back.nextState((s) => s.you.seat === 3, 'seat restored');
+  assert.equal(back.token, oldToken);
+  assert.equal(backState.you.role, PASS[2]);
+  assert.deepEqual(backState.you.candidates, cands(3));
+  assert.equal(backState.you.main, cands(3)[0]);
+  assert.equal(backState.you.locked, true);
+  players[2] = back;
+  await host.nextState((s) => s.seats[2].connected === true, 'seat 3 shown online');
+
+  players[7].send({ t: 'lock', main: cands(8)[0], backup: cands(8)[1] });
+  await Promise.all([...players, ninth].map((c) => c.nextState((s) => s.phase === 'play', 'play')));
+  for (const c of [...players, ninth]) {
+    const s = c.state;
+    assert.equal(s.deadline, null);
+    s.seats.forEach((x, j) => {
+      assert.equal(x.main, cands(j + 1)[0]);
+      assert.equal(x.picked, true);
+    });
+    assert.equal(c.inbox.some((m) => m.t === 'notice' && m.kind === 'timeout'), false);
+  }
+  assertViewsClean(players, [ninth], truth);
+
+  // --- deploy by seat 4
+  players[3].send({ t: 'deploy' });
+  await Promise.all(
+    [...players, ninth].map((c) => c.nextState((s) => s.seats[3].deployed === true, 'seat 4 deployed')),
+  );
+  for (const c of [...players, ninth]) assert.equal(c.state.seats[3].backup, cands(4)[1]);
+  assertViewsClean(players, [ninth], truth);
+
+  // --- end
+  players[5].send({ t: 'end' });
+  await players[5].nextError('not_host');
+  host.send({ t: 'end' });
+  await Promise.all([...players, ninth].map((c) => c.nextState((s) => s.phase === 'ended', 'ended')));
+  for (const c of [...players, ninth]) {
+    c.state.seats.forEach((x, j) => {
+      assert.equal(x.role, PASS[j]);
+      assert.equal(x.main, cands(j + 1)[0]);
+      assert.equal(x.backup, cands(j + 1)[1]);
+    });
+  }
+
+  // --- again keeps seats and names
+  host.send({ t: 'again' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'identity' && s.round === 3, 'again')));
+  for (const [i, c] of players.entries()) {
+    assert.equal(c.state.you.seat, i + 1);
+    assert.equal(c.state.seats[i].name, `玩家${i + 1}`);
+    assert.equal(c.state.you.role, null);
+    assert.deepEqual(c.state.you.candidates, []);
+  }
+  for (const c of [...players, ninth]) c.close();
+});
+
+await scenario('draft deadline: a player who never locks is filled by the server', async () => {
+  if (process.env.SKIP_TIMEOUT === '1') throw new Error('skipped by SKIP_TIMEOUT=1 (counted as not run)');
+  const { players, host } = await seatedRoom(1);
+  host.send({ t: 'start' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'identity', 'identity')));
+  await submitRoles(players, PASS);
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'draft', 'draft')));
+  const window = host.state.deadline - host.state.now;
+  assert.ok(
+    window <= 5000,
+    `deadline is ${window} ms away: start the server with "npm run dev:fast" (DEV_FAST_CLOCK=1)`,
+  );
+  const t0 = Date.now();
+
+  // Seats 1..6 lock. Seat 7 has 3 candidates and never locks. Seat 8 has one candidate.
+  for (let i = 0; i < 6; i += 1) {
+    players[i].send({ t: 'candidates', list: cands(i + 1) });
+    players[i].send({ t: 'lock', main: cands(i + 1)[2], backup: cands(i + 1)[3] });
+  }
+  players[6].send({ t: 'candidates', list: cands(7).slice(0, 3) });
+  players[7].send({ t: 'candidates', list: cands(8).slice(0, 1) });
+
+  await Promise.all(players.map((c) => c.nextNotice('timeout')));
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'play', 'play after timeout')));
+  const elapsed = Date.now() - t0;
+  assert.ok(elapsed >= 300, `deadline fired suspiciously early (${elapsed} ms)`);
+
+  const s7 = players[6].state;
+  assert.ok(cands(7).slice(0, 3).includes(s7.you.main), 'seat 7 main filled from its candidates');
+  assert.ok(cands(7).slice(0, 3).includes(s7.you.backup), 'seat 7 backup filled from its candidates');
+  assert.notEqual(s7.you.main, s7.you.backup);
+  const s8 = players[7].state;
+  assert.equal(s8.you.main, cands(8)[0]);
+  assert.equal(s8.you.backup, null);
+  const seen = host.state;
+  assert.equal(seen.seats[0].main, cands(1)[2]);
+  assert.equal(seen.seats[6].main, s7.you.main);
+  assert.equal(seen.seats[6].backup, null); // still secret
+  assert.equal(seen.seats[7].main, cands(8)[0]);
+  assert.equal(seen.seats[7].picked, true);
+  assert.equal(seen.deadline, null);
+  assert.equal(seen.progress.locked, 8);
+
+  // reset returns to the lobby with seats and names intact
+  host.send({ t: 'reset' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'lobby', 'lobby after reset')));
+  assert.ok(players[3].state.seats.every((x, j) => x.name === `玩家${j + 1}` && x.main === null));
+  for (const c of players) c.close();
+});
+
+console.log(`\n${passed} passed, ${failures.length} failed`);
+process.exit(failures.length === 0 ? 0 : 1);

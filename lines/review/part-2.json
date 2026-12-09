@@ -1,0 +1,284 @@
+{
+  "cai-wen-ji-slfh": {
+    "wiki_page": "SP蔡文姬",
+    "wiki_version": "经典",
+    "skills": {
+      "默识": {
+        "wiki_general": "SP蔡文姬",
+        "wiki_skill_page": "默识",
+        "version": "经典"
+      },
+      "陈情": {
+        "wiki_general": "SP蔡文姬",
+        "wiki_skill_page": "陈情",
+        "version": "经典"
+      },
+      "才韵": null
+    },
+    "death_from": "SP蔡文姬",
+    "note": "站内默识、陈情与维基SP蔡文姬（魏势力）同名同效，整页改配SP蔡文姬；才韵只在陆文漪名下，人物不同且无法核对效果，不借用。"
+  },
+  "cao-cao-hzxjj": {
+    "note": "不改。政略、会猎、平戎在维基没有同名技能，也没有“起曹操”页面；现有曹操页只是同人物的另一版本，阵亡台词存疑。"
+  },
+  "cao-mao-xlpy": {
+    "skills": {
+      "酒诗": {
+        "wiki_general": "曹植",
+        "wiki_skill_page": "酒诗",
+        "version": "界限"
+      },
+      "放逐": null
+    },
+    "note": "页面不变。酒诗是潜龙借给曹髦的曹植技能，站内文字含“翻面时获得锦囊牌”，对应界限版曹植；放逐在站内是“限制用牌/技能失效”，与曹丕、神司马懿的放逐效果不同，不借用。卫统、清正、决进维基无同名技能。"
+  },
+  "cao-zhen-cao-xiu-fhlt": {
+    "wiki_page": "曹真",
+    "wiki_version": "经典",
+    "death_from": "曹真",
+    "note": "合体牌，维基只有分开的曹真、曹休两页，两页都没有精骑、督御（共享技能数同为零），按排名在前取曹真，另一页是曹休；技能台词无来源。"
+  },
+  "chen-shou-wecz": {
+    "note": "不改。维基缓存里没有陈寿页面，载笔、征引、鉴古也没有同名技能。"
+  },
+  "dong-zhuo-tmlw": {
+    "skills": {
+      "豪首": {
+        "wiki_general": "星董卓",
+        "wiki_skill_page": "豪首",
+        "version": "经典"
+      }
+    },
+    "note": "页面不变（据陲、犷勇已对上）。豪首取同人物的星董卓；暴威维基无同名技能。"
+  },
+  "gan-ning-zpwj": {
+    "wiki_page": "神甘宁",
+    "wiki_version": "经典",
+    "skills": {
+      "劫营": {
+        "wiki_general": "神甘宁",
+        "wiki_skill_page": "劫营",
+        "version": "经典"
+      }
+    },
+    "death_from": "神甘宁",
+    "note": "站内劫营就是神甘宁的劫营（标记、代替执行），神甘宁页共享一个技能而甘宁页为零，整页改配神甘宁；锦龙、锦铃维基无同名技能。"
+  },
+  "guo-yuan-qjys": {
+    "note": "不改。维基缓存里没有国渊页面（含各种前缀版本），三个技能也没有同名技能。"
+  },
+  "huang-yue-ying-zfqh": {
+    "skills": {
+      "玲珑": {
+        "wiki_general": "SP黄月英",
+        "wiki_skill_page": "玲珑",
+        "version": "界限"
+      }
+    },
+    "note": "页面不变（集智已对上）。玲珑取同人物SP黄月英，站内是界限版武将故取界限版台词；巧匠维基无同名技能。"
+  },
+  "jiang-gan-qfzz": {
+    "wiki_page": "谋蒋干",
+    "wiki_version": "经典",
+    "skills": {
+      "明访": {
+        "wiki_general": "谋蒋干",
+        "wiki_skill_page": "明访",
+        "version": "经典"
+      },
+      "急辩": {
+        "wiki_general": "谋蒋干",
+        "wiki_skill_page": "急辩",
+        "version": "经典"
+      }
+    },
+    "death_from": "谋蒋干",
+    "note": "站内明访、急辩与维基谋蒋干同名，蒋干页一个都对不上，整页改配谋蒋干；對辩（含简体“对辩”）维基无同名技能。"
+  },
+  "jie-xun-yu-kz": {
+    "wiki_page": "星荀彧",
+    "wiki_version": "经典",
+    "skills": {
+      "承奉": {
+        "wiki_general": "星荀彧",
+        "wiki_skill_page": "承奉",
+        "version": "经典"
+      }
+    },
+    "death_from": "星荀彧",
+    "note": "技能牌的统荫、承奉都是星荀彧的技能（匡祚也是其技能名），整页改配星荀彧；统荫在维基上本来就没有台词。"
+  },
+  "liu-biao-rqyl": {
+    "wiki_page": "刘表",
+    "wiki_version": "界限",
+    "skills": {
+      "自守": {
+        "wiki_general": "刘表",
+        "wiki_skill_page": "自守",
+        "version": "界限"
+      },
+      "宗室": {
+        "wiki_general": "刘表",
+        "wiki_skill_page": "宗室",
+        "version": "界限"
+      }
+    },
+    "death_from": "刘表",
+    "note": "站内自守、宗室是刘表的技能，文字接近界限版（弃不同花色牌再摸、回合外免疫延时锦囊），而谋刘表页（虚名、镇荆）一个都对不上，改配刘表界限版；踞荆维基无同名技能。"
+  },
+  "lu-ji-ygym": {
+    "skills": {
+      "慧辨": null
+    },
+    "note": "页面不变（怀橘、遗礼已对上）。慧辨唯一候选是娱乐角色“抉择之神”，人物与效果都不相干，不借用。"
+  },
+  "lv-meng-xzzh": {
+    "wiki_page": "神吕蒙",
+    "wiki_version": "经典",
+    "skills": {
+      "涉猎": {
+        "wiki_general": "神吕蒙",
+        "wiki_skill_page": "涉猎",
+        "version": "经典"
+      }
+    },
+    "death_from": "神吕蒙",
+    "note": "站内涉猎、攻心正是神吕蒙的两个技能，神吕蒙页共享两个而吕蒙界限版只共享攻心，整页改配神吕蒙；博图维基无同名技能。"
+  },
+  "ma-su-gxdn": {
+    "skills": {
+      "心战": {
+        "wiki_general": "谋马谡",
+        "wiki_skill_page": "心战",
+        "version": "经典"
+      }
+    },
+    "note": "页面不变（制蛮、散谣已对上）。心战取同人物的谋马谡，效果是否一致无法从缓存核对。"
+  },
+  "meng-huo-mqkl": {
+    "wiki_page": "SP孟获",
+    "wiki_version": "经典",
+    "skills": {
+      "蛮王": {
+        "wiki_general": "SP孟获",
+        "wiki_skill_page": "蛮王",
+        "version": "经典"
+      },
+      "叛侵": {
+        "wiki_general": "SP孟获",
+        "wiki_skill_page": "叛侵",
+        "version": "经典"
+      }
+    },
+    "death_from": "SP孟获",
+    "note": "站内蛮王、叛侵就是SP孟获的两个技能，谋孟获页（蛮略、蛮首）一个都对不上，整页改配SP孟获。"
+  },
+  "pang-tong-zhft": {
+    "wiki_page": "神庞统",
+    "wiki_version": "经典",
+    "skills": {
+      "鸾锁": {
+        "wiki_general": "神庞统",
+        "wiki_skill_page": "鸾锁",
+        "version": "经典"
+      },
+      "凤燎": {
+        "wiki_general": "神庞统",
+        "wiki_skill_page": "凤燎",
+        "version": "经典"
+      },
+      "鹍浴": {
+        "wiki_general": "神庞统",
+        "wiki_skill_page": "鹍浴",
+        "version": "经典"
+      }
+    },
+    "death_from": "神庞统",
+    "note": "站内三个技能全部是神庞统的技能，庞统页一个都对不上，整页改配神庞统。"
+  },
+  "si-ma-yi-ylrh": {
+    "skills": {
+      "反馈": {
+        "wiki_general": "司马懿",
+        "wiki_skill_page": "反馈",
+        "version": "界限"
+      },
+      "鬼才": {
+        "wiki_general": "司马懿",
+        "wiki_skill_page": "鬼才/司马懿",
+        "version": "界限"
+      }
+    },
+    "note": "页面保留谋司马懿（同名页面，平辽台词在此页，改页会丢掉）。反馈、鬼才取同人物司马懿，站内文字按每点伤害触发、可打出任意牌，接近界限版。"
+  },
+  "sun-xiu-jljw": {
+    "note": "不改。诏缚在孙休页上有同名技能但维基本身没有台词；诛灭、推盏维基无同名技能。"
+  },
+  "wu-xian-jymt": {
+    "note": "不改。移荣、贵相、穆荫维基无同名技能，也没有族吴苋页面；现有吴苋页是同人物另一版本。"
+  },
+  "xu-shao-srdx": {
+    "note": "不改。盈门、评鉴维基无同名技能（许劭页只有评荐），没有别的许劭版本页面。"
+  },
+  "yan-liang-lysf": {
+    "wiki_page": "星颜良",
+    "wiki_version": "经典",
+    "skills": {
+      "急战": {
+        "wiki_general": "星颜良",
+        "wiki_skill_page": "急战",
+        "version": "经典"
+      },
+      "促狭": {
+        "wiki_general": "星颜良",
+        "wiki_skill_page": "促狭",
+        "version": "经典"
+      }
+    },
+    "death_from": "星颜良",
+    "note": "站内急战、促狭就是星颜良的两个技能，颜良页（独勇、骁决）一个都对不上，整页改配星颜良。"
+  },
+  "yuan-shao-lmfd": {
+    "note": "不改。盟首、合讨、玉锋、名门维基无同名技能，威袁绍、星袁绍等页面也都对不上；现有袁绍页是同人物另一版本。"
+  },
+  "zhang-rang-qzjl": {
+    "skills": {
+      "结党": null
+    },
+    "note": "页面不变。结党唯一候选在孙霸名下，人物不同，站内效果是组合即时牌，不能按同名借用；乱政、炎恐维基无同名技能，星张让页也对不上。"
+  },
+  "zhong-hui-yjgc": {
+    "wiki_page": "谋钟会",
+    "wiki_version": "经典",
+    "skills": {
+      "挟术": {
+        "wiki_general": "谋钟会",
+        "wiki_skill_page": "挟术",
+        "version": "经典"
+      }
+    },
+    "death_from": "谋钟会",
+    "note": "挟术在维基挂在谋钟会名下，同人物同名；谋钟会页共享一个技能而钟会页为零，整页改配谋钟会。迂志、保族维基无同名技能。"
+  },
+  "zhou-yu-axwej": {
+    "note": "不改。劫火、香饵、灭虢维基无同名技能，乐/神/谋周瑜各页也都对不上；现有周瑜页是同人物另一版本。"
+  },
+  "zhu-ran-zhu-huan-szhj": {
+    "wiki_page": "朱然",
+    "wiki_version": "界限",
+    "skills": {
+      "胆守": {
+        "wiki_general": "朱然",
+        "wiki_skill_page": "胆守",
+        "version": "界限"
+      },
+      "奋励": {
+        "wiki_general": "朱桓",
+        "wiki_skill_page": "奋励",
+        "version": "界限"
+      }
+    },
+    "death_from": "朱然",
+    "note": "合体牌，维基只有分开的朱然、朱桓两页，各共享一个技能，按排名在前取朱然，另一页是朱桓（奋励来自该页）；站内是界限版武将，胆守文字也是界限版效果，故都取界限版。"
+  }
+}

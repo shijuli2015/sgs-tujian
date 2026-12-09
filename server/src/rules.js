@@ -1,0 +1,73 @@
+// Pure game rules. No Cloudflare APIs, no I/O, no clock.
+
+export const ROLES = ['zhu', 'zhong', 'nei', 'fan'];
+export const SEAT_COUNT = 8;
+
+const REQUIRED = { zhu: 1, zhong: 3, nei: 1, fan: 3 };
+
+/** Team A = zhu + zhong, team B = nei + fan. */
+export function teamOf(role) {
+  if (role === 'zhu' || role === 'zhong') return 'A';
+  if (role === 'nei' || role === 'fan') return 'B';
+  return null;
+}
+
+/** True iff `roles` is exactly 8 valid roles: 1 zhu, 3 zhong, 1 nei, 3 fan. */
+export function checkComposition(roles) {
+  if (!Array.isArray(roles) || roles.length !== SEAT_COUNT) return false;
+  const count = { zhu: 0, zhong: 0, nei: 0, fan: 0 };
+  for (const r of roles) {
+    if (!Object.hasOwn(count, r)) return false;
+    count[r] += 1;
+  }
+  return ROLES.every((r) => count[r] === REQUIRED[r]);
+}
+
+/**
+ * Circular four-in-a-row check. `teams` is an array of 8 team labels in seat
+ * order (seat 8 is adjacent to seat 1). True iff some 4 consecutive seats
+ * all hold the same team.
+ */
+export function hasFourInRow(teams) {
+  const n = teams.length;
+  for (let start = 0; start < n; start += 1) {
+    const t = teams[start];
+    if (t == null) continue;
+    let same = true;
+    for (let k = 1; k < 4; k += 1) {
+      if (teams[(start + k) % n] !== t) {
+        same = false;
+        break;
+      }
+    }
+    if (same) return true;
+  }
+  return false;
+}
+
+/** Verdict for 8 submitted roles in seat order: 'invalid' | 'split' | 'pass'. */
+export function judge(roles) {
+  if (!checkComposition(roles)) return 'invalid';
+  if (hasFourInRow(roles.map(teamOf))) return 'split';
+  return 'pass';
+}
+
+/**
+ * Timeout fill. Keeps whatever the player already chose; fills a missing
+ * main and then a missing backup at random from the player's remaining
+ * candidates; a slot stays null when no candidate is left for it.
+ * `rng` returns a float in [0, 1).
+ */
+export function fillTimeout(pick, rng) {
+  let main = pick.main ?? null;
+  let backup = pick.backup ?? null;
+  const pool = [...new Set(pick.candidates ?? [])].filter((c) => c !== main && c !== backup);
+  const draw = () => {
+    if (pool.length === 0) return null;
+    const i = Math.min(pool.length - 1, Math.max(0, Math.floor(rng() * pool.length)));
+    return pool.splice(i, 1)[0];
+  };
+  if (main === null) main = draw();
+  if (backup === null) backup = draw();
+  return { main, backup };
+}

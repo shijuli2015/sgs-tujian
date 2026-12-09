@@ -1,0 +1,295 @@
+{
+  "bei-mi-hu-zltx": {
+    "note": "不改。维基只有「卑弥呼」一页，鬼术、天照在维基上查无同名技能，保留页面仅用于阵亡台词。"
+  },
+  "cao-ang-lqzx": {
+    "skills": {
+      "慷忾": {
+        "wiki_general": "曹昂",
+        "wiki_skill_page": "慷忾",
+        "version": "经典"
+      }
+    },
+    "note": "慷忾取自同一人物的维基「曹昂」页；页面仍用「谋曹昂」（丰愍在此页）。"
+  },
+  "cao-chong-ccqy": {
+    "skills": {
+      "锻体": null,
+      "传术": null
+    },
+    "note": "锻体（吴普）、传术（童渊）只是重名，人物不同，站内效果也是围绕称象和【杀】的自制内容，不借用。"
+  },
+  "cao-zhang-ydyw": {
+    "skills": {
+      "将驰": {
+        "wiki_general": "曹彰",
+        "wiki_skill_page": "将驰",
+        "version": "经典"
+      }
+    },
+    "note": "将驰取自同一人物「曹彰」页，站内效果是自制的连招技，与两个版本都不接近，按页面版本取经典；搏虎在维基查无同名技能。"
+  },
+  "chen-lin-hmdq": {
+    "skills": {
+      "邀作": {
+        "wiki_general": "谋陈琳",
+        "wiki_skill_page": "邀作",
+        "version": "经典"
+      },
+      "撰文": {
+        "wiki_general": "谋陈琳",
+        "wiki_skill_page": "撰文",
+        "version": "经典"
+      }
+    },
+    "note": "邀作、撰文取自同一人物「谋陈琳」页。页面暂留「陈琳」以保住笔伐台词；若改用「谋陈琳」为主页面（同名技能两个对一个），笔伐需另从「陈琳」页取。"
+  },
+  "dian-wei-ymlz": {
+    "note": "不改。恶来、铁卫、戟魂在维基查无同名技能，「神典韦」「谋典韦」也没有同名技能，保留「典韦」页仅用于阵亡台词。"
+  },
+  "gan-ning-swrm": {
+    "wiki_page": "神甘宁",
+    "wiki_version": "经典",
+    "skills": {
+      "劫营": {
+        "wiki_general": "神甘宁",
+        "wiki_skill_page": "劫营",
+        "version": "经典"
+      }
+    },
+    "death_from": "神甘宁",
+    "note": "这张牌实为神甘宁的技能组：劫营同名同效；站内「破袭」对应维基神甘宁的「魄袭」（用字不同，效果相近），不在候选里，需另行处理。页面改为「神甘宁」。"
+  },
+  "guan-yu-shybx": {
+    "skills": {
+      "武神": {
+        "wiki_general": "神关羽",
+        "wiki_skill_page": "武神",
+        "version": "经典"
+      }
+    },
+    "note": "武神取自同一人物「神关羽」页，效果即经典武神。页面保留「关羽」：武神在这张牌上只是「唯我」带出的技能，且缓存里没有神关羽的阵亡台词。"
+  },
+  "he-tai-hou-yzmh": {
+    "skills": {
+      "毒逝": {
+        "wiki_general": "刘辩",
+        "wiki_skill_page": "毒逝",
+        "version": "经典"
+      }
+    },
+    "note": "毒逝与维基刘辩的毒逝同名同效（濒死时他人不能用桃、死亡时传给他人），可借用，但台词是刘辩口吻；其余三个技能维基无同名。"
+  },
+  "jian-yong-sun-qian-ysfy": {
+    "wiki_page": "简雍",
+    "wiki_version": "经典",
+    "death_from": "简雍",
+    "note": "合体牌，维基只有分开的「简雍」「孙乾」两页，都没有同名技能，按牌名顺序取「简雍」。巧纵疑为简雍的巧说、纵适合名，雅说疑为孙乾的谦雅、说盟合名，均不在候选里，仅供后续参考。"
+  },
+  "jiang-wei-xhql": {
+    "skills": {
+      "九伐": {
+        "wiki_general": "神姜维",
+        "wiki_skill_page": "九伐",
+        "version": "经典"
+      }
+    },
+    "note": "九伐取自同一人物「神姜维」页，但站内是自制的限定技，效果与维基九伐不同，只是同人同名。页面保留「姜维」。叫阵、麒麟维基无同名。"
+  },
+  "liu-bei-frhg": {
+    "note": "不改。积善、振鞘在维基查无同名技能，维基也没有「起刘备」页，保留「刘备」页仅用于阵亡台词。"
+  },
+  "liu-fu-ren-ylwf": {
+    "wiki_page": "刘懿君",
+    "wiki_version": "经典",
+    "skills": {
+      "妒戮": {
+        "wiki_general": "刘懿君",
+        "wiki_skill_page": "妒戮",
+        "version": "经典"
+      },
+      "缚己": {
+        "wiki_general": "刘懿君",
+        "wiki_skill_page": "缚己",
+        "version": "经典"
+      }
+    },
+    "death_from": "刘懿君",
+    "note": "刘夫人即袁绍之妻刘氏，维基页面名为「刘懿君」，两个技能都同名，台词里也提到本初。"
+  },
+  "lv-bu-lhft": {
+    "skills": {
+      "狂战": null
+    },
+    "note": "狂战的唯一候选是谋典韦，人物不同，台词是典韦口吻，站内效果也是自制内容，不借用；斗魂维基无同名。"
+  },
+  "ma-liang-qjjl": {
+    "note": "缓存里的维基武将清单没有马良的页面，协穆、纳蛮、应援也查无同名技能，无可匹配。"
+  },
+  "ma-yun-lu-jnk": {
+    "skills": {
+      "龙魂": {
+        "wiki_general": "神赵云",
+        "wiki_skill_page": "龙魂/神赵云",
+        "version": "经典"
+      },
+      "铁骑": {
+        "wiki_general": "马超",
+        "wiki_skill_page": "铁骑",
+        "version": "界限"
+      },
+      "潜袭": {
+        "wiki_general": "马岱",
+        "wiki_skill_page": "潜袭",
+        "version": "界限"
+      }
+    },
+    "note": "技能牌，三个技能都是借自他人的同名技能。铁骑（令非锁定技失效再判定）和潜袭（准备阶段摸一弃一、限制同色手牌）的描述对应界限版；龙魂取神赵云本页而非高达一号版。"
+  },
+  "pang-de-lsyz": {
+    "note": "不改。猛进、骁袭在维基查无同名技能，「SP庞德」也没有，保留「庞德」页仅用于阵亡台词。"
+  },
+  "si-ma-hui-slys": {
+    "skills": {
+      "火计": {
+        "wiki_general": "卧龙诸葛",
+        "wiki_skill_page": "火计",
+        "version": "经典"
+      },
+      "连环": {
+        "wiki_general": "庞统",
+        "wiki_skill_page": "连环",
+        "version": "经典"
+      },
+      "业炎": {
+        "wiki_general": "神周瑜",
+        "wiki_skill_page": "业炎",
+        "version": "经典"
+      }
+    },
+    "note": "火计、连环、业炎是荐杰发给龙印、凤印持有者的技能，本来就是卧龙诸葛、庞统、神周瑜的同名技能，取经典版。"
+  },
+  "sun-jian-wlkj": {
+    "note": "不改。英烈、斩雄、破虏在维基查无同名技能，「星孙坚」也没有，保留「孙坚」页仅用于阵亡台词。"
+  },
+  "wo-long-feng-chu-yktx": {
+    "wiki_page": "庞统",
+    "wiki_version": "经典",
+    "death_from": "庞统",
+    "note": "合体牌，维基只有分开的「卧龙诸葛」「庞统」两页，都没有同名技能（游龙、鸾凤查无）。缓存里卧龙诸葛没有阵亡台词，所以取「庞统」，另一页是「卧龙诸葛」。此选择把握不大。"
+  },
+  "xiao-qiao-zyll": {
+    "skills": {
+      "媦婉": {
+        "wiki_general": "乐小乔",
+        "wiki_skill_page": "媦婉",
+        "version": "经典"
+      }
+    },
+    "note": "媦婉取自同一人物「乐小乔」页。页面保留「小乔」（天香、红颜两个同名）；红颜在维基上没有台词。"
+  },
+  "xun-yu-zcjb": {
+    "skills": {
+      "匡祚": {
+        "wiki_general": "星荀彧",
+        "wiki_skill_page": "匡祚",
+        "version": "经典"
+      }
+    },
+    "note": "匡祚取自同一人物「星荀彧」页（承奉、统荫也在该页）。页面保留「荀彧」（驱虎、节命两个同名）。"
+  },
+  "yuan-shao-jnc": {
+    "skills": {
+      "战意": {
+        "wiki_general": "朱灵",
+        "wiki_skill_page": "战意",
+        "version": "经典"
+      },
+      "袭阵": {
+        "wiki_general": "高览",
+        "wiki_skill_page": "袭阵",
+        "version": "经典"
+      },
+      "伏骑": {
+        "wiki_general": "麴义",
+        "wiki_skill_page": "伏骑",
+        "version": "经典"
+      },
+      "双雄": {
+        "wiki_general": "颜良文丑",
+        "wiki_skill_page": "双雄",
+        "version": "经典"
+      },
+      "成略": {
+        "wiki_general": "许攸",
+        "wiki_skill_page": "成略",
+        "version": "经典"
+      },
+      "急攻": {
+        "wiki_general": "郭图逢纪",
+        "wiki_skill_page": "急攻",
+        "version": "界限"
+      },
+      "渐营": {
+        "wiki_general": "沮授",
+        "wiki_skill_page": "渐营",
+        "version": "经典"
+      },
+      "锋略": {
+        "wiki_general": "荀谌",
+        "wiki_skill_page": "锋略",
+        "version": "经典"
+      },
+      "死谏": {
+        "wiki_general": "田丰",
+        "wiki_skill_page": "死谏",
+        "version": "经典"
+      }
+    },
+    "note": "技能牌，列的都是袁绍麾下各人的同名技能。急攻（摸一至三张、达标回复体力）对应界限版，其余取经典版；死谏的站内效果改动较大，只保留了失去最后一张手牌的时机，把握稍低；备战维基无同名。"
+  },
+  "zhang-dao-ling-zfcx": {
+    "note": "缓存里的维基武将清单没有张道陵（也没有张陵、天师），三个技能查无同名，无可匹配。"
+  },
+  "zhen-ji-syxn": {
+    "wiki_page": "SP甄姬",
+    "wiki_version": "经典",
+    "skills": {
+      "己诫": {
+        "wiki_general": "SP甄姬",
+        "wiki_skill_page": "己诫",
+        "version": "经典"
+      },
+      "惠济": {
+        "wiki_general": "SP甄姬",
+        "wiki_skill_page": "惠济",
+        "version": "经典"
+      }
+    },
+    "death_from": "SP甄姬",
+    "note": "两个技能都与维基「SP甄姬」同名，同一人物，页面改为「SP甄姬」。"
+  },
+  "zhou-fei-jzyy": {
+    "skills": {
+      "灵箜": {
+        "wiki_general": "乐周妃",
+        "wiki_skill_page": "灵箜",
+        "version": "经典"
+      }
+    },
+    "note": "灵箜取自同一人物「乐周妃」页。页面保留「周妃」（站内良缘与该页良姻相近但不同名）；按同名技能数算「乐周妃」多一个，是否换页待定。"
+  },
+  "zhu-ge-zhan-zcry": {
+    "note": "不改。众望、负荫在维基查无同名技能（维基诸葛瞻的是「父荫」，字不同、效果也不同），保留页面仅用于阵亡台词。"
+  },
+  "zou-shi-bqfq": {
+    "skills": {
+      "祸水": {
+        "wiki_general": "邹氏",
+        "wiki_skill_page": "祸水",
+        "version": "经典"
+      }
+    },
+    "note": "祸水取自同一人物「邹氏」页，站内效果是自制的，仅同人同名；页面仍用「乐邹氏」。"
+  }
+}

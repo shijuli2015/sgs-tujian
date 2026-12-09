@@ -1,0 +1,2416 @@
+{
+ "_source": "① 游戏 CDN https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/ （只发 HEAD）；② 网易云音乐公开接口与页面 https://music.163.com/ （账号「三国杀」「三国杀一将成名官方」及相关专辑）；③ 机核网用户投稿文章 https://www.gcores.com/articles/201551 （仅用于两首歌的「移动版」归属）。三国杀 BWIKI https://wiki.biligame.com/sgs/ 查过，没有任何音乐 / BGM 页面。",
+ "_fetched": "2026-12-09",
+ "_note": "音乐著作权归《三国杀》的权利人（杭州游卡网络技术有限公司）及各词曲作者、演唱者所有。本文件只有链接和元数据，不含任何音频；没有下载、保存或转码过任何音频文件，对音频地址只发过 HEAD 请求。audio_ok / audio_type / audio_length 只对实际检查过的地址填写，其余为 null。",
+ "_schema": "见 bgm/README.md",
+ "_popularity": "popularity 是「很火」的替代量，两个数都来自网易云音乐未登录即可访问的公开接口，抓取日期见各条 fetched：comments = 该歌曲评论区的评论总数（接口 api/v1/resource/comments/R_SO_4_<歌曲id> 返回的 total）；pop = 专辑接口里每首歌自带的热度值（0–100，网易云自己算的，算法不公开，粒度是 5）。comments 只取了 tracks 里非音乐会专辑的主曲目，其余为 null（没取，不是 0）。这两个数只代表网易云一个平台，不代表歌在游戏内或别的平台的热度；目录没有按它排序。",
+ "cdn_tracks": [
+  {
+   "id": "cdn-10-bgm-1",
+   "title": null,
+   "file": "bgm_1.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_1.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 8867047,
+   "audio_last_modified": "Thu, 12 Nov 2026 01:17:21 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-2",
+   "title": null,
+   "file": "bgm_2.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_2.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 6566181,
+   "audio_last_modified": "Thu, 12 Nov 2026 01:48:55 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-3",
+   "title": null,
+   "file": "bgm_3.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_3.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 5609055,
+   "audio_last_modified": "Thu, 12 Nov 2026 00:56:37 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-4",
+   "title": null,
+   "file": "bgm_4.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_4.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 5361414,
+   "audio_last_modified": "Thu, 12 Nov 2026 01:48:20 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-5",
+   "title": null,
+   "file": "bgm_5.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_5.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 7398965,
+   "audio_last_modified": "Thu, 12 Nov 2026 00:02:04 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-6",
+   "title": null,
+   "file": "bgm_6.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_6.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 4806573,
+   "audio_last_modified": "Thu, 12 Nov 2026 00:02:11 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-7",
+   "title": null,
+   "file": "bgm_7.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_7.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 2888932,
+   "audio_last_modified": "Thu, 12 Nov 2026 00:19:56 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-8",
+   "title": null,
+   "file": "bgm_8.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_8.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 2401174,
+   "audio_last_modified": "Thu, 12 Nov 2026 01:23:20 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-9",
+   "title": null,
+   "file": "bgm_9.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_9.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 2847137,
+   "audio_last_modified": "Thu, 12 Nov 2026 00:54:09 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  },
+  {
+   "id": "cdn-10-bgm-10",
+   "title": null,
+   "file": "bgm_10.mp3",
+   "servers": [],
+   "server_hint": "shizhounian（仅由地址里的 /10/ 推断，无来源明写）",
+   "context": null,
+   "year": null,
+   "credits": null,
+   "page": null,
+   "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/bgm_10.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg",
+   "audio_length": 2825821,
+   "audio_last_modified": "Thu, 12 Nov 2026 00:48:55 GMT",
+   "source": "游戏 CDN web.sanguosha.com；路径是试探出来的（见 README），HEAD 已确认"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "ne-3396944202",
+   "title": "千古风流",
+   "general": "势周瑜",
+   "general_source": "曲目别名「三国杀周年庆势周瑜角色曲」",
+   "popularity": {
+    "comments": 1228,
+    "pop": 70.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "武将主题曲（势周瑜）；周年庆",
+   "year": 2026,
+   "released": "2026-07-04",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "娄艺潇"
+    ],
+    "other": null
+   },
+   "album": "千古风流",
+   "page": "https://music.163.com/#/song?id=3396944202",
+   "album_page": "https://music.163.com/#/album?id=383162766",
+   "embed": "https://music.163.com/outchain/player?type=2&id=3396944202&auto=0&height=66",
+   "duration_ms": 210000,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3396944202.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "人声伴奏",
+     "title": "千古风流（人声伴奏）",
+     "page": "https://music.163.com/#/song?id=3396944872",
+     "embed": "https://music.163.com/outchain/player?type=2&id=3396944872&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3396944872.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    },
+    {
+     "label": "伴奏",
+     "title": "千古风流（伴奏）",
+     "page": "https://music.163.com/#/song?id=3396944873",
+     "embed": "https://music.163.com/outchain/player?type=2&id=3396944873&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3396944873.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=383162766（专辑署名：三国杀 / 娄艺潇；公司栏：杭州游卡网络技术有限公司）",
+   "note": "曲目别名：「三国杀周年庆势周瑜角色曲」。来源未写明属于哪个服务器。"
+  },
+  {
+   "id": "ne-3380909031",
+   "title": "天地唯颂我名（神马超主题曲）",
+   "general": "神马超",
+   "general_source": "曲名「天地唯颂我名（神马超主题曲）」",
+   "popularity": {
+    "comments": 37,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "武将主题曲（神马超）",
+   "year": 2026,
+   "released": "2026-05-12",
+   "credits": {
+    "performers": [
+     "三国杀"
+    ],
+    "other": "专辑简介：邀请中央民族乐团成员演绎"
+   },
+   "album": "天地唯颂我名",
+   "page": "https://music.163.com/#/song?id=3380909031",
+   "album_page": "https://music.163.com/#/album?id=375818891",
+   "embed": "https://music.163.com/outchain/player?type=2&id=3380909031&auto=0&height=66",
+   "duration_ms": 221864,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3380909031.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "纯享版",
+     "title": "天地唯颂我名（神马超主题曲纯享版）",
+     "page": "https://music.163.com/#/song?id=3380908122",
+     "embed": "https://music.163.com/outchain/player?type=2&id=3380908122&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3380908122.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    },
+    {
+     "label": "伴奏",
+     "title": "天地唯颂我名（神马超主题曲伴奏）",
+     "page": "https://music.163.com/#/song?id=3380908123",
+     "embed": "https://music.163.com/outchain/player?type=2&id=3380908123&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3380908123.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=375818891（专辑署名：三国杀；公司栏：杭州游卡网络技术有限公司）",
+   "note": "来源未写明属于哪个服务器。"
+  },
+  {
+   "id": "ne-3322775850",
+   "title": "为每一位将军的势不可挡",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": 1326,
+    "pop": 70.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "活动主题曲（2025 年终福利季）",
+   "year": 2025,
+   "released": "2025-12-04",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "洛天依Official"
+    ],
+    "other": null
+   },
+   "album": "为每一位将军的势不可挡",
+   "page": "https://music.163.com/#/song?id=3322775850",
+   "album_page": "https://music.163.com/#/album?id=352318537",
+   "embed": "https://music.163.com/outchain/player?type=2&id=3322775850&auto=0&height=66",
+   "duration_ms": 236521,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3322775850.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "为每一位将军的势不可挡 (伴奏)",
+     "page": "https://music.163.com/#/song?id=3322775851",
+     "embed": "https://music.163.com/outchain/player?type=2&id=3322775851&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3322775851.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    },
+    {
+     "label": "和声伴奏",
+     "title": "为每一位将军的势不可挡 (和声伴奏)",
+     "page": "https://music.163.com/#/song?id=3322775718",
+     "embed": "https://music.163.com/outchain/player?type=2&id=3322775718&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3322775718.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=352318537（专辑署名：三国杀 / 洛天依Official；公司栏：杭州游卡网络技术有限公司）",
+   "note": "专辑简介：「2025年三国杀年终福利季主题曲」。来源未写明属于哪个服务器。"
+  },
+  {
+   "id": "ne-2722488258",
+   "title": "狂骨",
+   "general": "势魏延",
+   "general_source": "专辑简介「…周年庆势魏延武将主题曲」",
+   "popularity": {
+    "comments": 394,
+    "pop": 80.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "周年庆主题曲；武将主题曲（势魏延）",
+   "year": 2025,
+   "released": "2025-07-10",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "苏见信 (信)"
+    ],
+    "other": null
+   },
+   "album": "狂骨",
+   "page": "https://music.163.com/#/song?id=2722488258",
+   "album_page": "https://music.163.com/#/album?id=277279844",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2722488258&auto=0&height=66",
+   "duration_ms": 237169,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2722488258.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "狂骨 (伴奏)",
+     "page": "https://music.163.com/#/song?id=2722485831",
+     "embed": "https://music.163.com/outchain/player?type=2&id=2722485831&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2722485831.mp3",
+     "audio_ok": false,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=277279844（专辑署名：三国杀 / 苏见信 (信)；公司栏：杭州游卡网络技术有限公司）",
+   "note": "专辑简介：「2025年《三国杀移动版》周年庆势魏延武将主题曲」。"
+  },
+  {
+   "id": "ne-2699369658",
+   "title": "大宝Style",
+   "general": "界徐盛",
+   "general_source": "专辑简介「2025界徐盛生日贺曲」",
+   "popularity": {
+    "comments": 16,
+    "pop": 10.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "活动曲（界徐盛生日贺曲 2025）",
+   "year": 2025,
+   "released": "2025-04-28",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "辛博阳"
+    ],
+    "other": null
+   },
+   "album": "大宝Style",
+   "page": "https://music.163.com/#/song?id=2699369658",
+   "album_page": "https://music.163.com/#/album?id=270291670",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2699369658&auto=0&height=66",
+   "duration_ms": 205714,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2699369658.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=270291670（专辑署名：三国杀 / 辛博阳；公司栏：游卡网络）",
+   "note": "专辑简介：「2025界徐盛生日贺曲」。来源未写明属于哪个服务器（2024 年的同系列《大宝Disco》写明是移动版）。"
+  },
+  {
+   "id": "ne-2679279238",
+   "title": "少年游",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": 54,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "活动曲（老友季）",
+   "year": 2025,
+   "released": "2025-02-27",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "辛雯"
+    ],
+    "other": null
+   },
+   "album": "少年游",
+   "page": "https://music.163.com/#/song?id=2679279238",
+   "album_page": "https://music.163.com/#/album?id=264195260",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2679279238&auto=0&height=66",
+   "duration_ms": 156241,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2679279238.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=264195260（专辑署名：三国杀 / 辛雯；公司栏：游卡网络）",
+   "note": "专辑简介：「《三国杀移动版》老友季」。"
+  },
+  {
+   "id": "ne-2653382483",
+   "title": "听我昭心",
+   "general": "司马昭",
+   "general_source": "曲目别名「《三国杀移动版》司马昭武将主题曲」",
+   "popularity": {
+    "comments": 229,
+    "pop": 70.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "武将主题曲（司马昭）",
+   "year": 2024,
+   "released": "2024-12-06",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "Lithium Done"
+    ],
+    "other": null
+   },
+   "album": "听我昭心",
+   "page": "https://music.163.com/#/song?id=2653382483",
+   "album_page": "https://music.163.com/#/album?id=255915787",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653382483&auto=0&height=66",
+   "duration_ms": 204000,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653382483.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "听我昭心（伴奏）",
+     "page": "https://music.163.com/#/song?id=2653382484",
+     "embed": "https://music.163.com/outchain/player?type=2&id=2653382484&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653382484.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=255915787（专辑署名：三国杀 / Lithium Done；公司栏：杭州游卡网络技术有限公司）",
+   "note": "曲目别名：「《三国杀移动版》司马昭武将主题曲」。"
+  },
+  {
+   "id": "ne-2602677022",
+   "title": "道心无畏",
+   "general": "曹髦",
+   "general_source": "专辑别名「《三国杀》曹髦武将主题曲」",
+   "popularity": {
+    "comments": 440,
+    "pop": 80.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "武将主题曲（曹髦）",
+   "year": 2024,
+   "released": "2024-07-10",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "秦椒㝽"
+    ],
+    "other": "专辑简介：制作人 吴姝霆；作曲 苏春光 / Lambda / 吴姝霆；作词 苏春光 / 赵缘 / Milyshen"
+   },
+   "album": "道心无畏",
+   "page": "https://music.163.com/#/song?id=2602677022",
+   "album_page": "https://music.163.com/#/album?id=240509169",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2602677022&auto=0&height=66",
+   "duration_ms": 198435,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2602677022.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "道心无畏 (伴奏)",
+     "page": "https://music.163.com/#/song?id=2602679432",
+     "embed": "https://music.163.com/outchain/player?type=2&id=2602679432&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2602679432.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=240509169（专辑署名：秦椒㝽 / 三国杀；公司栏：杭州游卡网络技术有限公司）",
+   "note": "专辑简介：「《三国杀移动版》曹髦武将主题曲」。"
+  },
+  {
+   "id": "ne-2149892162",
+   "title": "大宝Disco",
+   "general": "界徐盛",
+   "general_source": "专辑别名「2024界徐盛生日贺曲」",
+   "popularity": {
+    "comments": 130,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "活动曲（界徐盛生日贺曲 2024）",
+   "year": 2024,
+   "released": "2024-04-28",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "susu迪"
+    ],
+    "other": null
+   },
+   "album": "大宝Disco",
+   "page": "https://music.163.com/#/song?id=2149892162",
+   "album_page": "https://music.163.com/#/album?id=193720970",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2149892162&auto=0&height=66",
+   "duration_ms": 183833,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2149892162.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=193720970（专辑署名：三国杀 / susu迪；公司栏：游卡网络）",
+   "note": "专辑简介：「《三国杀移动版》专为庆祝界徐盛生日…」。"
+  },
+  {
+   "id": "ne-2149153328",
+   "title": "肃问",
+   "general": "神鲁肃",
+   "general_source": "专辑简介「三国杀神鲁肃角色主题曲」",
+   "popularity": {
+    "comments": 5809,
+    "pop": 30.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "武将主题曲（神鲁肃）",
+   "year": 2024,
+   "released": "2024-04-25",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "聂昕怡_Nxy"
+    ],
+    "other": "专辑简介：制作人 吴姝霆；作曲 白羽淇；作词 曲宵彤、张鹏鹏、郭彪"
+   },
+   "album": "肃问",
+   "page": "https://music.163.com/#/song?id=2149153328",
+   "album_page": "https://music.163.com/#/album?id=193436558",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2149153328&auto=0&height=66",
+   "duration_ms": 225000,
+   "audio": "https://music.163.com/song/media/outer/url?id=2149153328.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2149153328.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 3600813,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "肃问（伴奏）",
+     "page": "https://music.163.com/#/song?id=2149152435",
+     "embed": "https://music.163.com/outchain/player?type=2&id=2149152435&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2149152435.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=193436558（专辑署名：三国杀 / 聂昕怡_Nxy；公司栏：空）",
+   "note": "专辑简介：「三国杀神鲁肃角色主题曲」。来源未写明属于哪个服务器。"
+  },
+  {
+   "id": "ne-2123237808",
+   "title": "将星独具",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": 74,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2024,
+   "released": "2024-02-01",
+   "credits": {
+    "performers": [
+     "音频怪物",
+     "三畿道",
+     "三国杀"
+    ],
+    "other": null
+   },
+   "album": "将星独具",
+   "page": "https://music.163.com/#/song?id=2123237808",
+   "album_page": "https://music.163.com/#/album?id=184918585",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2123237808&auto=0&height=66",
+   "duration_ms": 209332,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2123237808.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=184918585（专辑署名：音频怪物 / 三畿道 / 三国杀；公司栏：TME）",
+   "note": "专辑没有简介；除挂在「三国杀」账号名下外，用途、服务器都没有来源说明。"
+  },
+  {
+   "id": "ne-2085770783",
+   "title": "仲谋",
+   "general": "谋孙权",
+   "general_source": "专辑别名「三国杀移动版谋孙权主题曲」",
+   "popularity": {
+    "comments": 1091,
+    "pop": 80.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "武将主题曲（谋孙权）",
+   "year": 2023,
+   "released": "2023-09-28",
+   "credits": {
+    "performers": [
+     "王朝1982",
+     "三国杀"
+    ],
+    "other": null
+   },
+   "album": "仲谋",
+   "page": "https://music.163.com/#/song?id=2085770783",
+   "album_page": "https://music.163.com/#/album?id=175659094",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2085770783&auto=0&height=66",
+   "duration_ms": 175892,
+   "audio": "https://music.163.com/song/media/outer/url?id=2085770783.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2085770783.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 2815417,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=175659094（专辑署名：王朝1982 / 三国杀；公司栏：Global Savage Generation(GSG)）",
+   "note": "专辑别名：「三国杀移动版谋孙权主题曲」。"
+  },
+  {
+   "id": "ne-2073797881",
+   "title": "热爱",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": 10205,
+    "pop": 45.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "周年主题曲（十五周年）",
+   "year": 2023,
+   "released": "2023-08-18",
+   "credits": {
+    "performers": [
+     "张紫宁",
+     "三国杀",
+     "飞升音乐VisionMusic"
+    ],
+    "other": null
+   },
+   "album": "热爱",
+   "page": "https://music.163.com/#/song?id=2073797881",
+   "album_page": "https://music.163.com/#/album?id=172520963",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2073797881&auto=0&height=66",
+   "duration_ms": 237500,
+   "audio": "https://music.163.com/song/media/outer/url?id=2073797881.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2073797881.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 3800964,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "热爱 (伴奏)",
+     "page": "https://music.163.com/#/song?id=2073798876",
+     "embed": "https://music.163.com/outchain/player?type=2&id=2073798876&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2073798876.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=172520963（专辑署名：张紫宁 / 三国杀 / 飞升音乐VisionMusic；公司栏：杭州游卡网络技术有限公司）",
+   "note": "专辑别名：「三国杀十五周年主题曲」——指三国杀这个 IP 的十五周年，不是「三国杀十周年」客户端；来源未写明属于哪个服务器。"
+  },
+  {
+   "id": "ne-1860572872",
+   "title": "傲视群雄",
+   "general": "留赞",
+   "general_source": "专辑简介「腾格尔化身三国杀知名武将——“东吴歌王”留赞」",
+   "popularity": {
+    "comments": 1196,
+    "pop": 65.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "周年庆主题曲（2021）",
+   "year": 2021,
+   "released": "2021-07-10",
+   "credits": {
+    "performers": [
+     "腾格尔",
+     "W8VES",
+     "沙一汀EL",
+     "三国杀"
+    ],
+    "other": "专辑简介：两首 remix 与独立电子音乐人 7Gram 合作"
+   },
+   "album": "傲视群雄",
+   "page": "https://music.163.com/#/song?id=1860572872",
+   "album_page": "https://music.163.com/#/album?id=130234947",
+   "embed": "https://music.163.com/outchain/player?type=2&id=1860572872&auto=0&height=66",
+   "duration_ms": 220683,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1860572872.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "Future bounce版",
+     "title": "傲视群雄 (Future bounce版)",
+     "page": "https://music.163.com/#/song?id=1860568034",
+     "embed": "https://music.163.com/outchain/player?type=2&id=1860568034&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1860568034.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    },
+    {
+     "label": "国潮电音版",
+     "title": "傲视群雄 (国潮电音版)",
+     "page": "https://music.163.com/#/song?id=1860572873",
+     "embed": "https://music.163.com/outchain/player?type=2&id=1860572873&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1860572873.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    },
+    {
+     "label": "伴奏版",
+     "title": "傲视群雄(伴奏版)",
+     "page": "https://music.163.com/#/song?id=1860568035",
+     "embed": "https://music.163.com/outchain/player?type=2&id=1860568035&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1860568035.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=130234947（专辑署名：腾格尔 / W8VES / 沙一汀EL / 三国杀；公司栏：空）",
+   "note": "专辑别名：「《三国杀》周年庆音乐特辑」，网易云上没写服务器；「移动版」出自机核网用户投稿文章 https://www.gcores.com/articles/201551（单一来源）。"
+  },
+  {
+   "id": "ne-1962363373",
+   "title": "新定军山(三国杀周年庆主题曲)",
+   "general": "黄忠",
+   "general_source": "专辑简介「天助黄忠成功劳…老将黄忠，烈弓战马」；曲名本身没有写武将",
+   "popularity": {
+    "comments": 1938,
+    "pop": 90.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "周年庆主题曲（2022）",
+   "year": 2022,
+   "released": "2022-07-09",
+   "credits": {
+    "performers": [
+     "戴荃",
+     "蓝天"
+    ],
+    "other": "专辑简介：音乐制作人 刘晓洪；游卡网络出品；乐动时代文化制作发行"
+   },
+   "album": "新定军山(三国杀周年庆主题曲)",
+   "page": "https://music.163.com/#/song?id=1962363373",
+   "album_page": "https://music.163.com/#/album?id=147821088",
+   "embed": "https://music.163.com/outchain/player?type=2&id=1962363373&auto=0&height=66",
+   "duration_ms": 264000,
+   "audio": "https://music.163.com/song/media/outer/url?id=1962363373.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1962363373.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 4224813,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "新定军山(伴奏)",
+     "page": "https://music.163.com/#/song?id=1962364194",
+     "embed": "https://music.163.com/outchain/player?type=2&id=1962364194&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1962364194.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    },
+    {
+     "label": "和声伴奏",
+     "title": "新定军山(和声伴奏)",
+     "page": "https://music.163.com/#/song?id=1962364202",
+     "embed": "https://music.163.com/outchain/player?type=2&id=1962364202&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1962364202.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=147821088（专辑署名：戴荃 / 蓝天；公司栏：空）",
+   "note": "网易云专辑标题只写「三国杀周年庆主题曲」，且不在「三国杀」账号名下（挂在歌手戴荃、蓝天名下）；「移动版 2022 周年庆」出自机核网用户投稿文章 https://www.gcores.com/articles/201551（单一来源）。"
+  },
+  {
+   "id": "ne-2108860820",
+   "title": "落子江山",
+   "general": "神荀彧",
+   "general_source": "专辑简介「书写汉臣荀彧谋略传奇…三国杀神荀彧年终限定动皮-匡汉延祚」",
+   "popularity": {
+    "comments": 1312,
+    "pop": 85.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "活动主题曲（2023 年终福利季）；皮肤（神荀彧·匡汉延祚）",
+   "year": 2023,
+   "released": "2023-12-18",
+   "credits": {
+    "performers": [
+     "井胧"
+    ],
+    "other": "专辑简介：音乐制作人 刘晓洪；游卡网络出品；乐动时代文化制作发行"
+   },
+   "album": "落子江山",
+   "page": "https://music.163.com/#/song?id=2108860820",
+   "album_page": "https://music.163.com/#/album?id=181197065",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2108860820&auto=0&height=66",
+   "duration_ms": 230800,
+   "audio": "https://music.163.com/song/media/outer/url?id=2108860820.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2108860820.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 3693741,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "落子江山（伴奏）",
+     "page": "https://music.163.com/#/song?id=2108859843",
+     "embed": "https://music.163.com/outchain/player?type=2&id=2108859843&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2108859843.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    },
+    {
+     "label": "和声伴奏",
+     "title": "落子江山（和声伴奏）",
+     "page": "https://music.163.com/#/song?id=2108859930",
+     "embed": "https://music.163.com/outchain/player?type=2&id=2108859930&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2108859930.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=181197065（专辑署名：井胧；公司栏：空）",
+   "note": "专辑别名：「三国杀移动版年终福利季主题曲」。不在「三国杀」账号名下（挂在歌手井胧名下）。"
+  },
+  {
+   "id": "ne-1965304575",
+   "title": "《三国杀十周年》创玩节主题曲·将战三国",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": 179,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "shizhounian"
+   ],
+   "context": "活动主题曲（创玩节）",
+   "year": 2022,
+   "released": "2022-07-24",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "《三国杀十周年》创玩节主题曲·将战三国",
+   "page": "https://music.163.com/#/song?id=1965304575",
+   "album_page": "https://music.163.com/#/album?id=148340093",
+   "embed": "https://music.163.com/outchain/player?type=2&id=1965304575&auto=0&height=66",
+   "duration_ms": 206818,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1965304575.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [
+    {
+     "label": "伴奏",
+     "title": "《三国杀十周年》创玩节主题曲·将战三国 (伴奏)",
+     "page": "https://music.163.com/#/song?id=1965304577",
+     "embed": "https://music.163.com/outchain/player?type=2&id=1965304577&auto=0&height=66",
+     "audio": null,
+     "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1965304577.mp3",
+     "audio_ok": null,
+     "audio_type": null,
+     "audio_length": null
+    }
+   ],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=148340093（专辑署名：群星；公司栏：星戈文化）",
+   "note": "专辑标题：「《三国杀十周年》创玩节主题曲·将战三国」；简介：「30位武将台词改编与18位原声CV演绎」。署名「群星」、公司「星戈文化」，不在官方账号名下，上传者身份未能核实。"
+  },
+  {
+   "id": "ne-2011101778",
+   "title": "鸦铃吟 - 神·甘宁主题曲",
+   "general": "神·甘宁",
+   "general_source": "曲名「鸦铃吟 - 神·甘宁主题曲」",
+   "popularity": {
+    "comments": 61,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "shizhounian"
+   ],
+   "context": "武将主题曲 / PV 配乐（神甘宁）",
+   "year": 2022,
+   "released": "2022-11-11",
+   "credits": {
+    "performers": [
+     "三国杀一将成名官方"
+    ],
+    "other": null
+   },
+   "album": "鸦铃吟 - 神·甘宁主题曲",
+   "page": "https://music.163.com/#/song?id=2011101778",
+   "album_page": "https://music.163.com/#/album?id=157452604",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2011101778&auto=0&height=66",
+   "duration_ms": 122197,
+   "audio": "https://music.163.com/song/media/outer/url?id=2011101778.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2011101778.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 1956141,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=157452604（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "专辑简介写明「三国杀十周年」。"
+  },
+  {
+   "id": "ne-2006467045",
+   "title": "神裁义使 - 神·张飞主题曲",
+   "general": "神·张飞",
+   "general_source": "曲名「神裁义使 - 神·张飞主题曲」",
+   "popularity": {
+    "comments": 71,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "shizhounian"
+   ],
+   "context": "武将主题曲（神张飞）；周年庆武将",
+   "year": 2022,
+   "released": "2022-12-16",
+   "credits": {
+    "performers": [
+     "大都督DOZ李岩恒",
+     "李炎欣Master7ee"
+    ],
+    "other": null
+   },
+   "album": "神裁义使 - 神·张飞主题曲",
+   "page": "https://music.163.com/#/song?id=2006467045",
+   "album_page": "https://music.163.com/#/album?id=156448221",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2006467045&auto=0&height=66",
+   "duration_ms": 174782,
+   "audio": "https://music.163.com/song/media/outer/url?id=2006467045.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2006467045.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 2797485,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=156448221（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "专辑简介写明「三国杀十周年的周年庆武将【神·张飞】」。"
+  },
+  {
+   "id": "ne-2039124775",
+   "title": "天青瓷语 - 曹金玉主题曲",
+   "general": "曹金玉",
+   "general_source": "曲名「天青瓷语 - 曹金玉主题曲」",
+   "popularity": {
+    "comments": 57,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "shizhounian"
+   ],
+   "context": "武将 / 皮肤 PV 配乐（曹金玉·青花瓷皮肤系列）",
+   "year": 2023,
+   "released": "2023-04-14",
+   "credits": {
+    "performers": [
+     "三国杀一将成名官方"
+    ],
+    "other": null
+   },
+   "album": "天青瓷语 - 曹金玉主题曲",
+   "page": "https://music.163.com/#/song?id=2039124775",
+   "album_page": "https://music.163.com/#/album?id=163624205",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2039124775&auto=0&height=66",
+   "duration_ms": 94866,
+   "audio": "https://music.163.com/song/media/outer/url?id=2039124775.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2039124775.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 1518765,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=163624205（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "专辑简介写明「《三国杀十周年》」。"
+  },
+  {
+   "id": "ne-2063173388",
+   "title": "六出祁山 一将成名 - 武·诸葛亮主题曲",
+   "general": "武·诸葛亮",
+   "general_source": "曲名「六出祁山 一将成名 - 武·诸葛亮主题曲」",
+   "popularity": {
+    "comments": 45,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "武将主题曲（武诸葛亮）",
+   "year": 2023,
+   "released": "2023-07-12",
+   "credits": {
+    "performers": [
+     "三国杀一将成名官方"
+    ],
+    "other": null
+   },
+   "album": "六出祁山 一将成名 - 武·诸葛亮主题曲",
+   "page": "https://music.163.com/#/song?id=2063173388",
+   "album_page": "https://music.163.com/#/album?id=169292824",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2063173388&auto=0&height=66",
+   "duration_ms": 83552,
+   "audio": "https://music.163.com/song/media/outer/url?id=2063173388.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2063173388.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 1337901,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=169292824（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "账号是「三国杀一将成名官方」，该账号其余专辑有 4 张写明「三国杀十周年」，但这一张的简介没有写服务器。"
+  },
+  {
+   "id": "ne-2069938746",
+   "title": "燃尽锋芒 - SCL赛事主题曲",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": 9,
+    "pop": 10.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "赛事主题曲（SCL）",
+   "year": 2023,
+   "released": "2023-08-03",
+   "credits": {
+    "performers": [
+     "饶佳伟",
+     "三国杀一将成名官方"
+    ],
+    "other": null
+   },
+   "album": "燃尽锋芒 - SCL赛事主题曲",
+   "page": "https://music.163.com/#/song?id=2069938746",
+   "album_page": "https://music.163.com/#/album?id=171116600",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2069938746&auto=0&height=66",
+   "duration_ms": 182442,
+   "audio": "https://music.163.com/song/media/outer/url?id=2069938746.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2069938746.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 2919981,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=171116600（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "同上：简介没有写服务器。"
+  },
+  {
+   "id": "ne-2107899113",
+   "title": "赤壁上的一把火-谋周瑜主题曲",
+   "general": "谋周瑜",
+   "general_source": "曲名「赤壁上的一把火-谋周瑜主题曲」",
+   "popularity": {
+    "comments": 189,
+    "pop": 50.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "shizhounian"
+   ],
+   "context": "武将主题曲（谋周瑜）",
+   "year": 2023,
+   "released": "2023-12-16",
+   "credits": {
+    "performers": [
+     "三国杀一将成名官方",
+     "KBShinya"
+    ],
+    "other": null
+   },
+   "album": "赤壁上的一把火-谋周瑜主题曲",
+   "page": "https://music.163.com/#/song?id=2107899113",
+   "album_page": "https://music.163.com/#/album?id=180944898",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2107899113&auto=0&height=66",
+   "duration_ms": 180062,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2107899113.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=180944898（专辑署名：三国杀一将成名官方 / KBShinya；公司栏：游卡网络）",
+   "note": "专辑简介：「2023年三国杀十周年谋周瑜主题曲」。"
+  },
+  {
+   "id": "ne-2111736368",
+   "title": "金甲破阵 忠义仁勇 - 黄金甲·赵云主题曲",
+   "general": "赵云",
+   "general_source": "曲名「…黄金甲·赵云主题曲」——「黄金甲」是皮肤名，武将是赵云",
+   "popularity": {
+    "comments": 9,
+    "pop": 15.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "皮肤主题曲（黄金甲·赵云）",
+   "year": 2023,
+   "released": "2023-12-25",
+   "credits": {
+    "performers": [
+     "三国杀一将成名官方"
+    ],
+    "other": null
+   },
+   "album": "金甲破阵 忠义仁勇 - 黄金甲·赵云主题曲",
+   "page": "https://music.163.com/#/song?id=2111736368",
+   "album_page": "https://music.163.com/#/album?id=181815536",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2111736368&auto=0&height=66",
+   "duration_ms": 85166,
+   "audio": "https://music.163.com/song/media/outer/url?id=2111736368.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2111736368.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 1363629,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=181815536（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "同上：简介没有写服务器。"
+  },
+  {
+   "id": "ne-2131018594",
+   "title": "冢虎行 - 谋·司马懿主题曲",
+   "general": "谋·司马懿",
+   "general_source": "曲名「冢虎行 - 谋·司马懿主题曲」",
+   "popularity": {
+    "comments": 118,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "武将主题曲（谋司马懿）",
+   "year": 2024,
+   "released": "2024-02-29",
+   "credits": {
+    "performers": [
+     "三国杀一将成名官方"
+    ],
+    "other": null
+   },
+   "album": "谋定天下",
+   "page": "https://music.163.com/#/song?id=2131018594",
+   "album_page": "https://music.163.com/#/album?id=187450019",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2131018594&auto=0&height=66",
+   "duration_ms": 225323,
+   "audio": "https://music.163.com/song/media/outer/url?id=2131018594.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2131018594.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 3606189,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=187450019（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "同上：简介没有写服务器。"
+  },
+  {
+   "id": "ne-2609158268",
+   "title": "网 - 谋·贾诩主题曲",
+   "general": "谋·贾诩",
+   "general_source": "曲名「网 - 谋·贾诩主题曲」",
+   "popularity": {
+    "comments": 47,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "武将主题曲（谋贾诩）",
+   "year": 2024,
+   "released": "2024-07-18",
+   "credits": {
+    "performers": [
+     "李内向",
+     "三国杀一将成名官方"
+    ],
+    "other": null
+   },
+   "album": "晦谋独善",
+   "page": "https://music.163.com/#/song?id=2609158268",
+   "album_page": "https://music.163.com/#/album?id=242485304",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2609158268&auto=0&height=66",
+   "duration_ms": 229611,
+   "audio": "https://music.163.com/song/media/outer/url?id=2609158268.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2609158268.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 3674925,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=242485304（专辑署名：三国杀一将成名官方；公司栏：空）",
+   "note": "同上：简介没有写服务器。"
+  },
+  {
+   "id": "ne-2653867337",
+   "title": "鏖战赤壁",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 10.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "年度音乐会（2024）现场 / 改编曲目",
+   "year": 2024,
+   "released": "2024-12-07",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "陈禹TONY_MS"
+    ],
+    "other": null
+   },
+   "album": "三国杀移动版 2024年度音乐会专辑",
+   "page": "https://music.163.com/#/song?id=2653867337",
+   "album_page": "https://music.163.com/#/album?id=256077867",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653867337&auto=0&height=66",
+   "duration_ms": 301017,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867337.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+  },
+  {
+   "id": "ne-2653867338",
+   "title": "军争三国（民乐版）",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 10.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "年度音乐会（2024）现场 / 改编曲目",
+   "year": 2024,
+   "released": "2024-12-07",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "陈禹TONY_MS"
+    ],
+    "other": null
+   },
+   "album": "三国杀移动版 2024年度音乐会专辑",
+   "page": "https://music.163.com/#/song?id=2653867338",
+   "album_page": "https://music.163.com/#/album?id=256077867",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653867338&auto=0&height=66",
+   "duration_ms": 244523,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867338.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+  },
+  {
+   "id": "ne-2653865812",
+   "title": "斗·转（智定乾坤）",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 10.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "年度音乐会（2024）现场 / 改编曲目",
+   "year": 2024,
+   "released": "2024-12-07",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "陈禹TONY_MS"
+    ],
+    "other": null
+   },
+   "album": "三国杀移动版 2024年度音乐会专辑",
+   "page": "https://music.163.com/#/song?id=2653865812",
+   "album_page": "https://music.163.com/#/album?id=256077867",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653865812&auto=0&height=66",
+   "duration_ms": 377647,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653865812.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+  },
+  {
+   "id": "ne-2653867339",
+   "title": "烈火昭心",
+   "general": "司马昭",
+   "general_source": "推断：专辑简介点名其中有「司马昭主题曲」，七首里只有《烈火昭心》对得上；简介没有逐曲说明",
+   "popularity": {
+    "comments": null,
+    "pop": 15.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "年度音乐会（2024）现场 / 改编曲目",
+   "year": 2024,
+   "released": "2024-12-07",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "陈禹TONY_MS"
+    ],
+    "other": null
+   },
+   "album": "三国杀移动版 2024年度音乐会专辑",
+   "page": "https://music.163.com/#/song?id=2653867339",
+   "album_page": "https://music.163.com/#/album?id=256077867",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653867339&auto=0&height=66",
+   "duration_ms": 277438,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867339.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+  },
+  {
+   "id": "ne-2653867340",
+   "title": "三国杀游戏背景歌曲",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 5.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "年度音乐会（2024）现场 / 改编曲目",
+   "year": 2024,
+   "released": "2024-12-07",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "陈禹TONY_MS"
+    ],
+    "other": null
+   },
+   "album": "三国杀移动版 2024年度音乐会专辑",
+   "page": "https://music.163.com/#/song?id=2653867340",
+   "album_page": "https://music.163.com/#/album?id=256077867",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653867340&auto=0&height=66",
+   "duration_ms": 186782,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867340.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+  },
+  {
+   "id": "ne-2653865813",
+   "title": "三国杀主题曲dance",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 15.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "年度音乐会（2024）现场 / 改编曲目",
+   "year": 2024,
+   "released": "2024-12-07",
+   "credits": {
+    "performers": [
+     "三国杀",
+     "陈禹TONY_MS"
+    ],
+    "other": null
+   },
+   "album": "三国杀移动版 2024年度音乐会专辑",
+   "page": "https://music.163.com/#/song?id=2653865813",
+   "album_page": "https://music.163.com/#/album?id=256077867",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653865813&auto=0&height=66",
+   "duration_ms": 133355,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653865813.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+  },
+  {
+   "id": "ne-2653865814",
+   "title": "三国杀人气歌曲串烧",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 10.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "mobile"
+   ],
+   "context": "年度音乐会（2024）现场 / 改编曲目",
+   "year": 2024,
+   "released": "2024-12-07",
+   "credits": {
+    "performers": [
+     "海南聆听合唱团（LinkChoir)",
+     "三国杀"
+    ],
+    "other": null
+   },
+   "album": "三国杀移动版 2024年度音乐会专辑",
+   "page": "https://music.163.com/#/song?id=2653865814",
+   "album_page": "https://music.163.com/#/album?id=256077867",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2653865814&auto=0&height=66",
+   "duration_ms": 620129,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653865814.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+  },
+  {
+   "id": "ne-2615398218",
+   "title": "怒火颂",
+   "general": "曹髦",
+   "general_source": "专辑标题「【曹髦角色印象曲】无畏道心 怒火颂歌」",
+   "popularity": {
+    "comments": 74,
+    "pop": 15.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": "武将印象曲（曹髦）",
+   "year": 2024,
+   "released": "2024-08-08",
+   "credits": {
+    "performers": [
+     "熊猫五分裤",
+     "三国杀"
+    ],
+    "other": null
+   },
+   "album": "【曹髦角色印象曲】无畏道心 怒火颂歌",
+   "page": "https://music.163.com/#/song?id=2615398218",
+   "album_page": "https://music.163.com/#/album?id=244409691",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2615398218&auto=0&height=66",
+   "duration_ms": 178913,
+   "audio": "https://music.163.com/song/media/outer/url?id=2615398218.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2615398218.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 2863533,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=244409691（专辑署名：熊猫五分裤；公司栏：空）",
+   "note": "专辑标题：「【曹髦角色印象曲】无畏道心 怒火颂歌」。专辑挂在创作者熊猫五分裤名下、公司栏为空，简介是创作者自述；算作官方发行的依据只有一条：官方账号「三国杀」是这首歌的署名艺人之一，歌也列在该账号的歌曲列表里。它不是曹髦的武将主题曲（那是《道心无畏》）。来源未写明属于哪个服务器。"
+  },
+  {
+   "id": "ne-2005581467",
+   "title": "争流（三国杀OL全民公开赛•周年庆主题曲）",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": 73,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [
+    "ol"
+   ],
+   "context": "赛事 / 周年庆主题曲（三国杀OL 全民公开赛，2022）",
+   "year": 2022,
+   "released": "2022-12-09",
+   "credits": {
+    "performers": [
+     "小田叔"
+    ],
+    "other": "专辑简介：版权 杭州游卡网络技术有限公司；作曲 / 编曲 小田叔；管弦乐配器 王宇轩；古琴编配 戴茹、平怡、薄克礼（特邀）；古琴演奏 戴茹"
+   },
+   "album": "争流",
+   "page": "https://music.163.com/#/song?id=2005581467",
+   "album_page": "https://music.163.com/#/album?id=156229760",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2005581467&auto=0&height=66",
+   "duration_ms": 177446,
+   "audio": "https://music.163.com/song/media/outer/url?id=2005581467.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2005581467.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 2840109,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=156229760（专辑署名：小田叔；公司栏：空）",
+   "note": "曲名：「争流（三国杀OL全民公开赛•周年庆主题曲）」；专辑简介称是《三国杀OL》周年庆期间的「全民公开赛·周年庆专属赛事BGM」，作者小田叔是「三国杀初代OL主题曲、背景音乐作曲」。不在官方账号名下（挂在小田叔名下，公司栏为空），「版权 杭州游卡」是上传者在简介里的自述，属单一来源。不是某个武将的歌。"
+  }
+ ],
+ "uncertain": [
+  {
+   "id": "ne-33789445",
+   "title": "长安",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 60.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789445",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789445&auto=0&height=66",
+   "duration_ms": 154128,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789445.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789446",
+   "title": "长坂坡",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789446",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789446&auto=0&height=66",
+   "duration_ms": 143281,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789446.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789447",
+   "title": "貂蝉",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789447",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789447&auto=0&height=66",
+   "duration_ms": 133877,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789447.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789448",
+   "title": "凤仪亭",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 15.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789448",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789448&auto=0&height=66",
+   "duration_ms": 122566,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789448.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789449",
+   "title": "华容道",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789449",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789449&auto=0&height=66",
+   "duration_ms": 137012,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789449.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789451",
+   "title": "江南",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789451",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789451&auto=0&height=66",
+   "duration_ms": 98602,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789451.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789452",
+   "title": "千里走单骑",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789452",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789452&auto=0&height=66",
+   "duration_ms": 140042,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789452.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789454",
+   "title": "三国杀",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "破烂小仙"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789454",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789454&auto=0&height=66",
+   "duration_ms": 168963,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789454.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789455",
+   "title": "三国杀",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "周铁男"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789455",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789455&auto=0&height=66",
+   "duration_ms": 203311,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789455.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789456",
+   "title": "三国杀",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789456",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789456&auto=0&height=66",
+   "duration_ms": 102060,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789456.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789457",
+   "title": "三国杀主题曲",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 90.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "小田叔"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789457",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789457&auto=0&height=66",
+   "duration_ms": 221648,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789457.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-33789458",
+   "title": "舌战群儒",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 20.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-10-04",
+   "credits": {
+    "performers": [
+     "群星"
+    ],
+    "other": null
+   },
+   "album": "三国杀 原声音乐集",
+   "page": "https://music.163.com/#/song?id=33789458",
+   "album_page": "https://music.163.com/#/album?id=3263218",
+   "embed": "https://music.163.com/outchain/player?type=2&id=33789458&auto=0&height=66",
+   "duration_ms": 163840,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=33789458.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=3263218（专辑署名：群星；公司栏：空）",
+   "reason": "网易云专辑《三国杀 原声音乐集》（标注 2009-10-04，公司栏「游卡桌游」，署名「群星」）。曲名（长安、长坂坡、华容道…）像早期配乐，但专辑没有简介，上传者不是官方账号，其中还混有翻唱 / 同名歌曲；是否官方原声、属于哪个服务器、在游戏里哪里播放，均无来源可证。"
+  },
+  {
+   "id": "ne-3325265635",
+   "title": "帝临 - 三国杀OL魔 · 曹操主题曲",
+   "general": "魔·曹操",
+   "general_source": "曲名「帝临 - 三国杀OL魔 · 曹操主题曲」（存疑条目，曲名是上传者自述）",
+   "popularity": {
+    "comments": null,
+    "pop": 15.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2025,
+   "released": "2025-12-05",
+   "credits": {
+    "performers": [
+     "赤壁回响"
+    ],
+    "other": null
+   },
+   "album": "帝临 - 三国杀OL魔 · 曹操主题曲",
+   "page": "https://music.163.com/#/song?id=3325265635",
+   "album_page": "https://music.163.com/#/album?id=353301761",
+   "embed": "https://music.163.com/outchain/player?type=2&id=3325265635&auto=0&height=66",
+   "duration_ms": 172202,
+   "audio": "https://music.163.com/song/media/outer/url?id=3325265635.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3325265635.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 2756397,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=353301761（专辑署名：赤壁回响；公司栏：空）",
+   "reason": "标题自称「三国杀OL魔·曹操主题曲」，但署名是「赤壁回响」，不是官方账号，公司栏为空；无法确认是官方作品。"
+  },
+  {
+   "id": "ne-3325272924",
+   "title": "帝临 - 三国杀OL魔 · 曹操主题曲 伴奏",
+   "general": "魔·曹操",
+   "general_source": "曲名「帝临 - 三国杀OL魔 · 曹操主题曲 伴奏」（存疑条目）",
+   "popularity": {
+    "comments": null,
+    "pop": 10.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2025,
+   "released": "2025-12-05",
+   "credits": {
+    "performers": [
+     "赤壁回响"
+    ],
+    "other": null
+   },
+   "album": "帝临 - 三国杀OL魔 · 曹操主题曲",
+   "page": "https://music.163.com/#/song?id=3325272924",
+   "album_page": "https://music.163.com/#/album?id=353301761",
+   "embed": "https://music.163.com/outchain/player?type=2&id=3325272924&auto=0&height=66",
+   "duration_ms": 170000,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3325272924.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=353301761（专辑署名：赤壁回响；公司栏：空）",
+   "reason": "标题自称「三国杀OL魔·曹操主题曲」，但署名是「赤壁回响」，不是官方账号，公司栏为空；无法确认是官方作品。"
+  },
+  {
+   "id": "ne-3325572812",
+   "title": "帝临",
+   "general": "魔·曹操",
+   "general_source": "专辑标题「帝临 - 三国杀OL魔 · 曹操主题曲」（存疑条目）",
+   "popularity": {
+    "comments": null,
+    "pop": 5.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2025,
+   "released": "2025-12-05",
+   "credits": {
+    "performers": [
+     "赤壁回响"
+    ],
+    "other": null
+   },
+   "album": "帝临 - 三国杀OL魔 · 曹操主题曲",
+   "page": "https://music.163.com/#/song?id=3325572812",
+   "album_page": "https://music.163.com/#/album?id=353301761",
+   "embed": "https://music.163.com/outchain/player?type=2&id=3325572812&auto=0&height=66",
+   "duration_ms": 133246,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3325572812.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=353301761（专辑署名：赤壁回响；公司栏：空）",
+   "reason": "标题自称「三国杀OL魔·曹操主题曲」，但署名是「赤壁回响」，不是官方账号，公司栏为空；无法确认是官方作品。"
+  },
+  {
+   "id": "ne-200435",
+   "title": "三国杀",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2009,
+   "released": "2009-12-02",
+   "credits": {
+    "performers": [
+     "周铁男"
+    ],
+    "other": null
+   },
+   "album": "三国杀",
+   "page": "https://music.163.com/#/song?id=200435",
+   "album_page": "https://music.163.com/#/album?id=20146",
+   "embed": "https://music.163.com/outchain/player?type=2&id=200435&auto=0&height=66",
+   "duration_ms": 199722,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=200435.mp3",
+   "audio_ok": false,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=20146（专辑署名：周铁男；公司栏：空）",
+   "reason": "周铁男《三国杀》（2009，十三月唱片）。只知道与游戏同名，并被收进上面那张《原声音乐集》；与游戏的官方关系无来源说明。"
+  },
+  {
+   "id": "ne-1401248179",
+   "title": "三国杀(十周年纪念)",
+   "general": null,
+   "general_source": null,
+   "popularity": {
+    "comments": null,
+    "pop": 25.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2019,
+   "released": "2019-11-05",
+   "credits": {
+    "performers": [
+     "梨花三音"
+    ],
+    "other": null
+   },
+   "album": "三国杀十周年配乐重制",
+   "page": "https://music.163.com/#/song?id=1401248179",
+   "album_page": "https://music.163.com/#/album?id=82973751",
+   "embed": "https://music.163.com/outchain/player?type=2&id=1401248179&auto=0&height=66",
+   "duration_ms": 222986,
+   "audio": null,
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1401248179.mp3",
+   "audio_ok": null,
+   "audio_type": null,
+   "audio_length": null,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=82973751（专辑署名：梨花三音；公司栏：空）",
+   "reason": "梨花三音《三国杀(十周年纪念)》，专辑简介自述是玩家用古琴「复刻」的配乐（重制版），不是官方录音；且这里的「十周年」指桌游诞生十周年，不是「三国杀十周年」客户端。"
+  },
+  {
+   "id": "ne-2009224114",
+   "title": "长乐调——《三国杀OL》族吴苋角色曲",
+   "general": "族吴苋",
+   "general_source": "曲名「长乐调——《三国杀OL》族吴苋角色曲」（存疑条目，曲名是上传者自述）",
+   "popularity": {
+    "comments": null,
+    "pop": 5.0,
+    "fetched": "2026-12-09"
+   },
+   "servers": [],
+   "context": null,
+   "year": 2022,
+   "released": "2022-12-24",
+   "credits": {
+    "performers": [
+     "千叶豆福"
+    ],
+    "other": null
+   },
+   "album": "长乐调",
+   "page": "https://music.163.com/#/song?id=2009224114",
+   "album_page": "https://music.163.com/#/album?id=157134122",
+   "embed": "https://music.163.com/outchain/player?type=2&id=2009224114&auto=0&height=66",
+   "duration_ms": 234000,
+   "audio": "https://music.163.com/song/media/outer/url?id=2009224114.mp3",
+   "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2009224114.mp3",
+   "audio_ok": true,
+   "audio_type": "audio/mpeg; charset=UTF-8",
+   "audio_length": 3744813,
+   "variants": [],
+   "source": "网易云音乐专辑页 https://music.163.com/#/album?id=157134122（专辑署名：千叶豆福；公司栏：空）",
+   "reason": "曲名自称「《三国杀OL》族吴苋角色曲」，但署名千叶豆福是个人账号，公司栏为空，专辑简介只有一句玩笑话（「蒸！蒸！…」），没有任何官方出品的说明；无法确认是官方作品还是同人曲。"
+  }
+ ],
+ "_requests": {
+  "wiki.biligame.com": {
+   "GET": 39,
+   "HEAD": 0,
+   "statuses": {
+    "200": 36,
+    "567": 3
+   }
+  },
+  "music.163.com": {
+   "GET": 118,
+   "HEAD": 43,
+   "statuses": {
+    "200": 118,
+    "302": 43
+   }
+  },
+  "web.sanguosha.com": {
+   "GET": 4,
+   "HEAD": 28,
+   "statuses": {
+    "404": 18,
+    "403": 2,
+    "200": 12
+   }
+  },
+  "api.bilibili.com": {
+   "GET": 1,
+   "HEAD": 0,
+   "statuses": {
+    "412": 1
+   }
+  },
+  "c.y.qq.com": {
+   "GET": 1,
+   "HEAD": 0,
+   "statuses": {
+    "200": 1
+   }
+  },
+  "m801.music.126.net": {
+   "GET": 0,
+   "HEAD": 9,
+   "statuses": {
+    "200": 9
+   }
+  },
+  "m701.music.126.net": {
+   "GET": 0,
+   "HEAD": 8,
+   "statuses": {
+    "200": 8
+   }
+  }
+ },
+ "_requests_by_run": [
+  {
+   "wiki.biligame.com": {
+    "GET": 39,
+    "HEAD": 0,
+    "statuses": {
+     "200": 36,
+     "567": 3
+    }
+   },
+   "music.163.com": {
+    "GET": 40,
+    "HEAD": 40,
+    "statuses": {
+     "200": 40,
+     "302": 40
+    }
+   },
+   "web.sanguosha.com": {
+    "GET": 4,
+    "HEAD": 28,
+    "statuses": {
+     "404": 18,
+     "403": 2,
+     "200": 12
+    }
+   },
+   "api.bilibili.com": {
+    "GET": 1,
+    "HEAD": 0,
+    "statuses": {
+     "412": 1
+    }
+   },
+   "c.y.qq.com": {
+    "GET": 1,
+    "HEAD": 0,
+    "statuses": {
+     "200": 1
+    }
+   },
+   "m801.music.126.net": {
+    "GET": 0,
+    "HEAD": 8,
+    "statuses": {
+     "200": 8
+    }
+   },
+   "m701.music.126.net": {
+    "GET": 0,
+    "HEAD": 6,
+    "statuses": {
+     "200": 6
+    }
+   }
+  },
+  {
+   "music.163.com": {
+    "GET": 78,
+    "HEAD": 3,
+    "statuses": {
+     "200": 78,
+     "302": 3
+    }
+   },
+   "m701.music.126.net": {
+    "GET": 0,
+    "HEAD": 2,
+    "statuses": {
+     "200": 2
+    }
+   },
+   "m801.music.126.net": {
+    "GET": 0,
+    "HEAD": 1,
+    "statuses": {
+     "200": 1
+    }
+   }
+  }
+ ]
+}
