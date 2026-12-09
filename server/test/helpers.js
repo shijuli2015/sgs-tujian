@@ -5,6 +5,20 @@ export const SPLIT_LAYOUT = ['zhu', 'zhong', 'zhong', 'zhong', 'nei', 'fan', 'fa
 export const INVALID_LAYOUT = ['zhu', 'zhu', 'zhong', 'zhong', 'nei', 'fan', 'fan', 'fan'];
 
 /**
+ * Layouts for tables of 2..7. Nothing is checked below 8, so these are
+ * deliberately odd: no zhu, several zhu, everyone on one team, teams seated
+ * together.
+ */
+export const SMALL_LAYOUTS = {
+  2: ['fan', 'fan'], // no zhu
+  3: ['zhu', 'zhu', 'nei'], // two zhu
+  4: ['zhu', 'zhong', 'nei', 'fan'],
+  5: ['zhong', 'nei', 'fan', 'fan', 'zhong'], // no zhu
+  6: ['zhu', 'zhong', 'zhu', 'nei', 'fan', 'fan'], // two zhu
+  7: ['zhu', 'zhong', 'zhong', 'zhong', 'nei', 'fan', 'fan'], // would be "split" at 8
+};
+
+/**
  * A fake shell around the pure machine: fake clock, deterministic RNG,
  * sequential tokens, and a record of everything each connection receives.
  */
@@ -82,16 +96,27 @@ export class Harness {
     return viewFor(this.state, conn.token, { now: this.now, connected: this.connected() });
   }
 
-  /** 8 seated players named P1..P8; players[0] is the host. */
-  seatEight() {
+  /**
+   * A full table of `n` players named P1..Pn; players[0] is the host, who
+   * sets the room size first when it is not the default 8.
+   */
+  seatAll(n = 8) {
     const players = [];
-    for (let i = 1; i <= 8; i += 1) {
+    for (let i = 1; i <= n; i += 1) {
       const c = this.connect();
       const r = this.send(c, { t: 'sit', seat: i, name: `P${i}` });
       if (r.error) throw new Error(`sit failed: ${r.error.code}`);
       players.push(c);
+      if (i === 1 && n !== 8) {
+        const cfg = this.send(c, { t: 'config', size: n });
+        if (cfg.error) throw new Error(`config failed: ${cfg.error.code}`);
+      }
     }
     return players;
+  }
+
+  seatEight() {
+    return this.seatAll(8);
   }
 
   submitRoles(players, layout) {
@@ -101,17 +126,17 @@ export class Harness {
     });
   }
 
-  /** Lobby -> draft with PASS_LAYOUT. */
-  toDraft() {
-    const players = this.seatEight();
+  /** Lobby -> draft. `layout` sets the table size; default is PASS_LAYOUT (8). */
+  toDraft(layout = PASS_LAYOUT) {
+    const players = this.seatAll(layout.length);
     this.send(players[0], { t: 'start' });
-    this.submitRoles(players, PASS_LAYOUT);
+    this.submitRoles(players, layout);
     return players;
   }
 
   /** Lobby -> play; seat i picks cands `s{i}-c1..c5`, main c1, backup c2. */
-  toPlay() {
-    const players = this.toDraft();
+  toPlay(layout = PASS_LAYOUT) {
+    const players = this.toDraft(layout);
     players.forEach((p, i) => {
       const list = slugs(i + 1);
       this.send(p, { t: 'candidates', list });

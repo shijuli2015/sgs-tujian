@@ -620,6 +620,9 @@ def publish_lines(out: Path, src: Path = LINES) -> None:
           f"{len(blob.encode('utf-8')) / 1024:.0f} KB -> {out / 'data' / 'lines.json'}")
 
 
+VIDEO_EMBEDS = {"bilibili", "youtube"}   # providers whose embed is a video player
+
+
 def publish_bgm(out: Path, src: Path = BGM) -> None:
     """Slim bgm/bgm.json down to what the /table/ music bar can play: site/data/bgm.json.
 
@@ -627,9 +630,14 @@ def publish_bgm(out: Path, src: Path = BGM) -> None:
     "year", "audio", "page"}]. "cdn" and "song" are what a browser can play straight from
     an https address: every `cdn_tracks` file (they carry no name, so they are titled
     BGM 1 ... and the player renames them on the device) and the `tracks` whose audio_ok
-    is true. The other `tracks` that have a page become "link": no audio, but `note` and
-    `embed`, the provider's own iframe player address exactly as the catalogue gives it
-    (https only, null when it has none; nothing is made up from the id). "song" and "link"
+    is true. The other `tracks` that have a page become "link": no audio, but `note`,
+    `embed` and `embed_provider`: the address of a provider's own iframe player for an
+    official upload of the song, exactly as the catalogue gives it (https only; nothing is
+    made up from an id), and the provider's key ("bilibili", "spotify"); with them
+    `embed_full`, true only when the catalogue says the player gives the whole song to a
+    visitor who is not signed in (false: a preview). All are null unless the
+    catalogue marks the entry embed_ok (it played in a real browser) AND embed_official
+    (the uploader is an official or credited account). "song" and "link"
     also carry `general`, the general a song belongs to, as a string or null. Links only,
     no audio is copied. Standard library only, so `--bgm-only` runs without card sources,
     like `--lines-only`.
@@ -680,9 +688,17 @@ def publish_bgm(out: Path, src: Path = BGM) -> None:
             res.append({"id": tid, "group": "link", "title": str(t["title"]).strip(), "credits": credits or None,
                         "year": t.get("year") if isinstance(t.get("year"), int) else None,
                         "audio": None, "page": page, "note": str(t.get("context") or "").strip() or None,
-                        "general": general(t), # tested 2026-12: the embedded player shows but plays none of these songs, so
-                        # the button is only offered for an entry the catalogue marks embed_ok
-                        "embed": https(t.get("embed")) if t.get("embed_ok") is True else None})
+                        "general": general(t), "embed": None, "embed_provider": None, "embed_full": None})
+            # the player is only offered when it was seen to play (embed_ok) and the upload is
+            # an official one (embed_official); a string provider key goes with it
+            embed, prov = https(t.get("embed")), t.get("embed_provider")
+            # the user wants music only: video players (e.g. Bilibili) are never published
+            if isinstance(prov, str) and prov.strip() in VIDEO_EMBEDS:
+                embed = None
+            if embed and t.get("embed_ok") is True and t.get("embed_official") is True \
+                    and isinstance(prov, str) and prov.strip():
+                res[-1]["embed"], res[-1]["embed_provider"] = embed, prov.strip()
+                res[-1]["embed_full"] = t.get("embed_full") is True
 
     (out / "data").mkdir(parents=True, exist_ok=True)
     blob = json.dumps(res, ensure_ascii=False, separators=(",", ":"))

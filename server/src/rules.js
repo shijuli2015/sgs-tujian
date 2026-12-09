@@ -1,7 +1,13 @@
 // Pure game rules. No Cloudflare APIs, no I/O, no clock.
 
 export const ROLES = ['zhu', 'zhong', 'nei', 'fan'];
-export const SEAT_COUNT = 8;
+export const MIN_SEATS = 2;
+export const MAX_SEATS = 8;
+export const DEFAULT_SEATS = 8;
+/** The only table size at which submitted identities are checked. */
+export const CHECKED_SEATS = 8;
+
+export const isRoomSize = (v) => Number.isInteger(v) && v >= MIN_SEATS && v <= MAX_SEATS;
 
 const REQUIRED = { zhu: 1, zhong: 3, nei: 1, fan: 3 };
 
@@ -14,7 +20,7 @@ export function teamOf(role) {
 
 /** True iff `roles` is exactly 8 valid roles: 1 zhu, 3 zhong, 1 nei, 3 fan. */
 export function checkComposition(roles) {
-  if (!Array.isArray(roles) || roles.length !== SEAT_COUNT) return false;
+  if (!Array.isArray(roles) || roles.length !== CHECKED_SEATS) return false;
   const count = { zhu: 0, zhong: 0, nei: 0, fan: 0 };
   for (const r of roles) {
     if (!Object.hasOwn(count, r)) return false;
@@ -45,8 +51,16 @@ export function hasFourInRow(teams) {
   return false;
 }
 
-/** Verdict for 8 submitted roles in seat order: 'invalid' | 'split' | 'pass'. */
+/**
+ * Verdict for the submitted roles in seat order: 'invalid' | 'split' | 'pass'.
+ *
+ * Only a table of exactly 8 is checked (composition, then four-in-a-row),
+ * exactly as before the table size became configurable. A table of 2..7 is
+ * never checked: whatever was submitted the verdict is 'pass', so 'invalid'
+ * and 'split' cannot occur there.
+ */
 export function judge(roles) {
+  if (roles.length !== CHECKED_SEATS) return 'pass';
   if (!checkComposition(roles)) return 'invalid';
   if (hasFourInRow(roles.map(teamOf))) return 'split';
   return 'pass';

@@ -5,6 +5,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
   createRoom,
+  migrateRoom,
   reduce,
   tick,
   viewFor,
@@ -117,7 +118,9 @@ export class Room extends DurableObject {
     const fast = env.DEV_FAST_CLOCK === '1' || env.DEV_FAST_CLOCK === 1 || env.DEV_FAST_CLOCK === true;
     this.minuteMs = fast ? 1000 : DEFAULT_MINUTE_MS;
     ctx.blockConcurrencyWhile(async () => {
-      this.room = (await ctx.storage.get('room')) ?? null;
+      // Rooms stored before the table size became configurable have no
+      // `size`; migrateRoom treats them as 8-seat rooms.
+      this.room = migrateRoom((await ctx.storage.get('room')) ?? null);
     });
   }
 

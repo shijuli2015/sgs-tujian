@@ -142,19 +142,33 @@ function wsRejected(url, headers) {
   });
 }
 
-/** Creates a room, seats 8 players, returns { code, players, all }. */
-async function seatedRoom(draftMinutes) {
+/**
+ * Creates a room and fills it with `size` players; returns { code, players, host }.
+ * A new room has 8 seats: for another size the host sits first and sends `config`.
+ */
+async function seatedRoom(draftMinutes, size = 8) {
   const code = await createRoom();
   const players = [];
-  for (let i = 1; i <= 8; i += 1) {
+  for (let i = 1; i <= size; i += 1) {
     const c = await new Client(`P${i}`).open(code);
     await c.next((m) => m.t === 'welcome', 'welcome');
+    const first = await c.nextState(() => true, 'first state');
+    if (i === 1) {
+      assert.equal(first.size, 8, 'a new room has 8 seats');
+      assert.equal(first.seats.length, 8);
+    }
     c.send({ t: 'sit', seat: i, name: `玩家${i}` });
     await c.nextState((s) => s.you.seat === i, `seated at ${i}`);
     players.push(c);
+    if (i === 1 && size !== 8) {
+      c.send({ t: 'config', size });
+      await c.nextState((s) => s.size === size && s.seats.length === size, `size ${size} applied`);
+    }
   }
   const host = players[0];
   assert.equal(host.state.you.isHost, true);
+  assert.equal(host.state.size, size);
+  assert.equal(host.state.seats.length, size);
   if (draftMinutes !== undefined) {
     host.send({ t: 'config', draftMinutes });
     await host.nextState((s) => s.draftMinutes === draftMinutes, 'config applied');
@@ -233,6 +247,8 @@ await scenario('HTTP: create room, CORS preflight, origin rules, unknown room 40
   const st = await ok.nextState(() => true, 'first state');
   assert.equal(st.code, code);
   assert.equal(st.phase, 'lobby');
+  assert.equal(st.size, 8);
+  assert.equal(st.seats.length, 8);
   ok.close();
 });
 
@@ -415,6 +431,186 @@ await scenario('draft deadline: a player who never locks is filled by the server
   host.send({ t: 'reset' });
   await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'lobby', 'lobby after reset')));
   assert.ok(players[3].state.seats.every((x, j) => x.name === `玩家${j + 1}` && x.main === null));
+  for (const c of players) c.close();
+});
+
+await scenario('size 4: config, 4 sit, unchecked identities pass, 4 locks, deploy, end, again', async () => {
+  // Below 8 nothing is checked: this layout has two zhu and no zhong.
+  const ROLES4 = ['zhu', 'fan', 'zhu', 'nei'];
+  const code = await createRoom();
+  const truth = {};
+  for (let i = 1; i <= 4; i += 1) truth[i] = { role: null, slugs: [] };
+
+  const host = await new Client('P1').open(code);
+  await host.next((m) => m.t === 'welcome', 'welcome');
+  host.send({ t: 'sit', seat: 1, name: '玩家1' });
+  await host.nextState((s) => s.you.seat === 1, 'host seated');
+  const p6 = await new Client('P6').open(code);
+  await p6.next((m) => m.t === 'welcome', 'welcome');
+  p6.send({ t: 'sit', seat: 6, name: '六号' });
+  await p6.nextState((s) => s.you.seat === 6, 'seat 6 taken');
+
+  // config: bad values, non-host, shrink refused while seat 6 is occupied
+  host.send({ t: 'config', size: 9 });
+  await host.nextError('bad_request');
+  host.send({ t: 'config' });
+  await host.nextError('bad_request');
+  p6.send({ t: 'config', size: 4 });
+  await p6.nextError('not_host');
+  host.send({ t: 'config', size: 4 });
+  const refused = await host.nextError('bad_request');
+  assert.match(refused.msg, /6/);
+  assert.equal(host.state.size, 8);
+  p6.send({ t: 'leave' });
+  await host.nextState((s) => s.seats[5].name === null, 'seat 6 empty');
+  host.send({ t: 'config', size: 4, draftMinutes: 2 });
+  await Promise.all(
+    [host, p6].map((c) => c.nextState((s) => s.size === 4 && s.seats.length === 4 && s.draftMinutes === 2, 'size 4')),
+  );
+
+  // seats 5..8 no longer exist
+  p6.send({ t: 'sit', seat: 6, name: '六号' });
+  await p6.nextError('bad_request');
+  host.send({ t: 'start' });
+  await host.nextError('bad_request'); // 1 of 4 seated
+
+  const players = [host];
+  p6.label = 'P2';
+  p6.send({ t: 'sit', seat: 2, name: '玩家2' });
+  await p6.nextState((s) => s.you.seat === 2, 'seated at 2');
+  players.push(p6);
+  for (let i = 3; i <= 4; i += 1) {
+    const c = await new Client(`P${i}`).open(code);
+    await c.next((m) => m.t === 'welcome', 'welcome');
+    c.send({ t: 'sit', seat: i, name: `玩家${i}` });
+    await c.nextState((s) => s.you.seat === i, `seated at ${i}`);
+    players.push(c);
+  }
+  const fifth = await new Client('fifth').open(code);
+  await fifth.nextState((s) => s.seats.every((x) => x.name !== null), 'fifth sees 4 seated');
+  assert.equal(fifth.state.seats.length, 4);
+  fifth.send({ t: 'sit', seat: 2, name: '第五人' });
+  await fifth.nextError('room_full');
+  const everyone = [...players, fifth];
+
+  host.send({ t: 'start' });
+  await Promise.all(everyone.map((c) => c.nextState((s) => s.phase === 'identity' && s.round === 1, 'identity')));
+  host.send({ t: 'config', size: 5 });
+  await host.nextError('wrong_phase');
+
+  ROLES4.forEach((r, i) => (truth[i + 1].role = r));
+  for (let i = 0; i < 3; i += 1) players[i].send({ t: 'identity', role: ROLES4[i] });
+  await Promise.all(everyone.map((c) => c.nextState((s) => s.progress.identity === 3, '3/4 submitted')));
+  assert.equal(host.state.phase, 'identity');
+  assertViewsClean(players, [fifth], truth);
+  players[3].send({ t: 'identity', role: ROLES4[3] });
+  await Promise.all(everyone.map((c) => c.nextNotice('pass')));
+  await Promise.all(everyone.map((c) => c.nextState((s) => s.phase === 'draft', 'draft')));
+  for (const c of everyone) {
+    assert.equal(c.state.round, 1);
+    assert.equal(c.state.lastVerdict, 'pass');
+    assert.equal(c.inbox.some((m) => m.t === 'notice' && m.kind !== 'pass'), false, 'only a pass notice');
+    // both submitted zhu are public, nothing else
+    const shown = c.state.seats.filter((x) => x.role !== null && x.seat !== c.state.you.seat);
+    assert.deepEqual(
+      shown.map((x) => [x.seat, x.role]),
+      [[1, 'zhu'], [3, 'zhu']].filter(([seat]) => seat !== c.state.you.seat),
+      `${c.label} public roles`,
+    );
+  }
+  assertViewsClean(players, [fifth], truth);
+
+  for (const [i, c] of players.entries()) {
+    truth[i + 1].slugs = cands(i + 1);
+    c.send({ t: 'candidates', list: cands(i + 1) });
+    c.send({ t: 'lock', main: cands(i + 1)[0], backup: cands(i + 1)[1] });
+    if (i === 2) {
+      await Promise.all(everyone.map((x) => x.nextState((s) => s.progress.locked === 3, '3/4 locked')));
+      assert.equal(host.state.phase, 'draft');
+      assertViewsClean(players, [fifth], truth);
+    }
+  }
+  await Promise.all(everyone.map((c) => c.nextState((s) => s.phase === 'play', 'play')));
+  for (const c of everyone) {
+    assert.equal(c.state.seats.length, 4);
+    assert.equal(c.state.progress.locked, 4);
+    c.state.seats.forEach((x, j) => assert.equal(x.main, cands(j + 1)[0]));
+    assert.equal(c.inbox.some((m) => m.t === 'notice' && m.kind === 'timeout'), false);
+  }
+  assertViewsClean(players, [fifth], truth);
+
+  players[3].send({ t: 'deploy' });
+  await Promise.all(everyone.map((c) => c.nextState((s) => s.seats[3].deployed === true, 'seat 4 deployed')));
+  assertViewsClean(players, [fifth], truth);
+  players[3].send({ t: 'say', general: cands(4)[1], skill: '测试', text: '台词' });
+  const said = await players[0].next((m) => m.t === 'said', 'said');
+  assert.deepEqual(said, { t: 'said', seat: 4, general: cands(4)[1], skill: '测试', text: '台词' });
+
+  host.send({ t: 'end' });
+  await Promise.all(everyone.map((c) => c.nextState((s) => s.phase === 'ended', 'ended')));
+  for (const c of everyone) {
+    c.state.seats.forEach((x, j) => {
+      assert.equal(x.role, ROLES4[j]);
+      assert.equal(x.backup, cands(j + 1)[1]);
+    });
+  }
+  host.send({ t: 'again' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'identity' && s.round === 2, 'again')));
+  assert.equal(players[3].state.size, 4);
+  assert.equal(players[3].state.you.seat, 4);
+  host.send({ t: 'reset' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'lobby', 'lobby')));
+  assert.equal(players[3].state.size, 4);
+  for (const c of everyone) c.close();
+});
+
+await scenario('size 6: a layout that would be "split" at 8 passes unchecked; no zhu at all also passes', async () => {
+  const { players, host } = await seatedRoom(1, 6);
+  // Teams seated in two blocks: nothing below 8 is checked.
+  const BLOCKS = ['zhu', 'zhong', 'zhong', 'nei', 'fan', 'fan'];
+  const NO_ZHU = ['fan', 'fan', 'nei', 'zhong', 'zhong', 'fan'];
+  const truth = {};
+  for (let i = 1; i <= 6; i += 1) truth[i] = { role: null, slugs: [] };
+
+  host.send({ t: 'start' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'identity', 'identity')));
+  BLOCKS.forEach((r, i) => (truth[i + 1].role = r));
+  await submitRoles(players, BLOCKS);
+  await Promise.all(players.map((c) => c.nextNotice('pass')));
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'draft', 'draft')));
+  for (const c of players) {
+    assert.equal(c.state.round, 1);
+    assert.equal(c.state.seats.length, 6);
+    assert.equal(c.state.seats[0].role, 'zhu');
+    assert.equal(c.inbox.some((m) => m.t === 'notice' && m.kind !== 'pass'), false);
+  }
+  assertViewsClean(players, [], truth);
+
+  // back to the lobby and round 2 with no zhu: passes, and no role is public
+  host.send({ t: 'reset' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'lobby', 'lobby')));
+  host.send({ t: 'start' });
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'identity' && s.round === 2, 'identity 2')));
+  NO_ZHU.forEach((r, i) => (truth[i + 1].role = r));
+  await submitRoles(players, NO_ZHU);
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'draft' && s.round === 2, 'draft 2')));
+  for (const c of players) {
+    assert.equal(c.state.lastVerdict, 'pass');
+    assert.ok(c.state.seats.every((x) => x.role === null || x.seat === c.state.you.seat), `${c.label} sees a role`);
+  }
+  assertViewsClean(players, [], truth);
+
+  // nobody locks: the (fast) timer ends the draft for all 6
+  const window = host.state.deadline - host.state.now;
+  assert.ok(window <= 5000, `deadline is ${window} ms away: start the server with "npm run dev:fast"`);
+  players[0].send({ t: 'candidates', list: cands(1) });
+  truth[1].slugs = cands(1);
+  await Promise.all(players.map((c) => c.nextNotice('timeout')));
+  await Promise.all(players.map((c) => c.nextState((s) => s.phase === 'play', 'play')));
+  assert.ok(cands(1).includes(players[3].state.seats[0].main));
+  assert.equal(players[3].state.seats[5].main, null);
+  assert.equal(players[3].state.progress.locked, 6);
+  assertViewsClean(players, [], truth);
   for (const c of players) c.close();
 });
 

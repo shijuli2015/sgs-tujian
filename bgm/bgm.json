@@ -1,7 +1,7 @@
 {
- "_source": "① 游戏 CDN https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/ （只发 HEAD）；② 网易云音乐公开接口与页面 https://music.163.com/ （账号「三国杀」「三国杀一将成名官方」及相关专辑）；③ 机核网用户投稿文章 https://www.gcores.com/articles/201551 （仅用于两首歌的「移动版」归属）。三国杀 BWIKI https://wiki.biligame.com/sgs/ 查过，没有任何音乐 / BGM 页面。",
+ "_source": "① 游戏 CDN https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/ （只发 HEAD）；② 网易云音乐公开接口与页面 https://music.163.com/ （账号「三国杀」「三国杀一将成名官方」及相关专辑）；③ 机核网用户投稿文章 https://www.gcores.com/articles/201551 （仅用于两首歌的「移动版」归属）。三国杀 BWIKI https://wiki.biligame.com/sgs/ 查过，没有任何音乐 / BGM 页面。④ 哔哩哔哩视频页 https://www.bilibili.com/video/<BV 号>（官方账号「三国杀」「三国杀一将成名」的投稿，只读页面里的元数据，用于 embed_* 字段）。⑤ Spotify 公开网页 https://open.spotify.com/track/<id>、/album/<id>（艺人「三国杀」名下的发行，只读页面里的元数据）；苹果的公开搜索接口 https://itunes.apple.com/search（只查到《将星独具》一首）。",
  "_fetched": "2026-12-09",
- "_note": "音乐著作权归《三国杀》的权利人（杭州游卡网络技术有限公司）及各词曲作者、演唱者所有。本文件只有链接和元数据，不含任何音频；没有下载、保存或转码过任何音频文件，对音频地址只发过 HEAD 请求。audio_ok / audio_type / audio_length 只对实际检查过的地址填写，其余为 null。",
+ "_note": "音乐著作权归《三国杀》的权利人（杭州游卡网络技术有限公司）及各词曲作者、演唱者所有。本文件只有链接和元数据，不含任何音频；没有下载、保存或转码过任何音频文件，对音频地址只发过 HEAD 请求。audio_ok / audio_type / audio_length 只对实际检查过的地址填写，其余为 null。embed 是视频站自己的外链播放器地址，指向官方账号上传的视频；没有下载、保存或转码过任何视频，也没有取过任何视频或音频的直接地址。",
  "_schema": "见 bgm/README.md",
  "_popularity": "popularity 是「很火」的替代量，两个数都来自网易云音乐未登录即可访问的公开接口，抓取日期见各条 fetched：comments = 该歌曲评论区的评论总数（接口 api/v1/resource/comments/R_SO_4_<歌曲id> 返回的 total）；pop = 专辑接口里每首歌自带的热度值（0–100，网易云自己算的，算法不公开，粒度是 5）。comments 只取了 tracks 里非音乐会专辑的主曲目，其余为 null（没取，不是 0）。这两个数只代表网易云一个平台，不代表歌在游戏内或别的平台的热度；目录没有按它排序。",
  "cdn_tracks": [
@@ -201,13 +201,25 @@
    "album": "千古风流",
    "page": "https://music.163.com/#/song?id=3396944202",
    "album_page": "https://music.163.com/#/album?id=383162766",
-   "embed": "https://music.163.com/outchain/player?type=2&id=3396944202&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1SwT463EjE&autoplay=0",
    "duration_ms": 210000,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3396944202.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=3396944202&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV1SwT463EjE",
+   "embed_title": "【三国杀×娄艺潇】势·周瑜角色曲全网上线！",
+   "embed_duration_s": 226,
+   "embed_published": "2026-07-03",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1SwT463EjE：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「【三国杀×娄艺潇】势·周瑜角色曲全网上线！」没有写歌名；按演唱者、武将和发布日期（专辑前一天）对应到《千古风流》。视频比音源长 16 秒",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:08（总长 03:46）；片头字幕写着「千古风流 三国杀周年庆势周瑜角色曲」",
    "variants": [
     {
      "label": "人声伴奏",
@@ -258,13 +270,25 @@
    "album": "天地唯颂我名",
    "page": "https://music.163.com/#/song?id=3380909031",
    "album_page": "https://music.163.com/#/album?id=375818891",
-   "embed": "https://music.163.com/outchain/player?type=2&id=3380909031&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1eM9aB1E5D&autoplay=0",
    "duration_ms": 221864,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3380909031.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=3380909031&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV1eM9aB1E5D",
+   "embed_title": "中央民族乐团艺术家齐奏，神马超主题曲《天地唯颂我名》!",
+   "embed_duration_s": 223,
+   "embed_published": "2026-04-30",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1eM9aB1E5D：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「…神马超主题曲《天地唯颂我名》!」（中央民族乐团演奏版 MV）",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:09（总长 03:43）",
    "variants": [
     {
      "label": "纯享版",
@@ -316,13 +340,25 @@
    "album": "为每一位将军的势不可挡",
    "page": "https://music.163.com/#/song?id=3322775850",
    "album_page": "https://music.163.com/#/album?id=352318537",
-   "embed": "https://music.163.com/outchain/player?type=2&id=3322775850&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV11Q2YBSEnw&autoplay=0",
    "duration_ms": 236521,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=3322775850.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=3322775850&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV11Q2YBSEnw",
+   "embed_title": "【三国杀X洛天依】破次元联动曲上线",
+   "embed_duration_s": 237,
+   "embed_published": "2025-12-05",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV11Q2YBSEnw：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「【三国杀X洛天依】破次元联动曲上线」没有写歌名；按演唱者、发布日期（专辑后一天）和时长（都是 237 秒）对应",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:07（总长 03:57）",
    "variants": [
     {
      "label": "伴奏",
@@ -376,13 +412,39 @@
    "album": "狂骨",
    "page": "https://music.163.com/#/song?id=2722488258",
    "album_page": "https://music.163.com/#/album?id=277279844",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2722488258&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/31rdwEWzbxd2pMAy2J3I3o",
    "duration_ms": 237169,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2722488258.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2722488258&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "三国杀, Shin",
+   "embed_page": "https://open.spotify.com/track/31rdwEWzbxd2pMAy2J3I3o",
+   "embed_title": "狂骨",
+   "embed_duration_s": 237,
+   "embed_published": "2025-07-10",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/31rdwEWzbxd2pMAy2J3I3o：署名「三国杀, Shin」，专辑页版权行「© 2025 杭州游卡网络技术有限公司 / ℗ 2025 杭州游卡网络技术有限公司」，时长 237 秒、发行日期 2025-07-10，与网易云上的官方发行一致。署名里有艺人「三国杀」，专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
+   "embed_video": {
+    "provider": "bilibili",
+    "uploader": "三国杀",
+    "page": "https://www.bilibili.com/video/BV17HuTz9EN2",
+    "title": "三国杀 X 苏见信 | 周年庆主题曲《狂骨》MV高燃上线，魏某在此，且来锤炼！",
+    "duration_s": 251,
+    "published": "2025-07-10",
+    "official": true,
+    "source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV17HuTz9EN2：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「三国杀 X 苏见信 | 周年庆主题曲《狂骨》MV…」，与专辑同日发布",
+    "full": true,
+    "ok": true,
+    "tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:10（总长 04:11）",
+    "embed": "https://player.bilibili.com/player.html?bvid=BV17HuTz9EN2&autoplay=0"
+   },
    "variants": [
     {
      "label": "伴奏",
@@ -423,13 +485,25 @@
    "album": "大宝Style",
    "page": "https://music.163.com/#/song?id=2699369658",
    "album_page": "https://music.163.com/#/album?id=270291670",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2699369658&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1vvGXzpEkn&autoplay=0",
    "duration_ms": 205714,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2699369658.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2699369658&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV1vvGXzpEkn",
+   "embed_title": "共襄盛诞 | 2025界徐盛生日贺曲《大宝Style》MV",
+   "embed_duration_s": 148,
+   "embed_published": "2025-04-29",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1vvGXzpEkn：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「共襄盛诞 | 2025界徐盛生日贺曲《大宝Style》MV」。MV 只有 148 秒，比音源（206 秒）短",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:46 走到 00:56（总长 02:28）",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=270291670（专辑署名：三国杀 / 辛博阳；公司栏：游卡网络）",
    "note": "专辑简介：「2025界徐盛生日贺曲」。来源未写明属于哪个服务器（2024 年的同系列《大宝Disco》写明是移动版）。"
@@ -460,13 +534,25 @@
    "album": "少年游",
    "page": "https://music.163.com/#/song?id=2679279238",
    "album_page": "https://music.163.com/#/album?id=264195260",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2679279238&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1L19gYhEH8&autoplay=0",
    "duration_ms": 156241,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2679279238.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2679279238&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV1L19gYhEH8",
+   "embed_title": "【三国杀移动版】老友季玩家共创主题曲《少年游》MV",
+   "embed_duration_s": 162,
+   "embed_published": "2025-02-27",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1L19gYhEH8：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「【三国杀移动版】老友季玩家共创主题曲《少年游》MV」",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:07（总长 02:42）",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=264195260（专辑署名：三国杀 / 辛雯；公司栏：游卡网络）",
    "note": "专辑简介：「《三国杀移动版》老友季」。"
@@ -497,13 +583,37 @@
    "album": "听我昭心",
    "page": "https://music.163.com/#/song?id=2653382483",
    "album_page": "https://music.163.com/#/album?id=255915787",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653382483&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/71wqtJFmoOqorQvIb0WBvU",
    "duration_ms": 204000,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653382483.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_related": [
+    {
+     "page": "https://www.bilibili.com/video/BV1kYBPYnE2g",
+     "uploader": "三国杀",
+     "note": "官方账号发的是《听我昭心》remix 版（100 秒），不是这首歌的原版，没有用"
+    },
+    {
+     "page": "https://www.bilibili.com/video/BV1R6q5YaEja",
+     "uploader": "三国杀",
+     "note": "年度音乐会完整版回放（39 分钟）里有现场版，不是单曲视频"
+    }
+   ],
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653382483&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "Lithium Done, 三国杀",
+   "embed_page": "https://open.spotify.com/track/71wqtJFmoOqorQvIb0WBvU",
+   "embed_title": "听我昭心（《三国杀移动版》司马昭武将主题曲）",
+   "embed_duration_s": 204,
+   "embed_published": "2024-12-06",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/71wqtJFmoOqorQvIb0WBvU：署名「Lithium Done, 三国杀」，专辑页版权行「© 2024 网易云音乐 / ℗ 2024 网易云音乐」，时长 204 秒、发行日期 2024-12-06，与网易云上的官方发行一致。署名里有艺人「三国杀」，专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；在牌桌页（http://127.0.0.1:8001）的沙箱 iframe 里真实点击：有「试听」标记，播放键变暂停键，进度环前进；只有试听片段；听不到声音，只确认了进度",
    "variants": [
     {
      "label": "伴奏",
@@ -546,13 +656,25 @@
    "album": "道心无畏",
    "page": "https://music.163.com/#/song?id=2602677022",
    "album_page": "https://music.163.com/#/album?id=240509169",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2602677022&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1zb421n7BB&autoplay=0",
    "duration_ms": 198435,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2602677022.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2602677022&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "可靠de伏特加",
+   "embed_page": "https://www.bilibili.com/video/BV1zb421n7BB",
+   "embed_title": "【三国杀\\曹髦武将主题曲】少年天子，道心无畏！",
+   "embed_duration_s": 202,
+   "embed_published": "2024-07-11",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1zb421n7BB：上传者「可靠de伏特加」，页面上的认证说明「bilibili 知名UP主」；联合投稿名单：UP主「可靠de伏特加」（bilibili 知名UP主）、赞助商「三国杀」（三国杀移动版 手游官方账号）、演唱「秦椒㝽先生」（bilibili 知名音乐UP主）。上传者本人不是官方账号；算作官方的依据是官方账号和署名歌手都在联合投稿名单里。视频标题「【三国杀\\曹髦武将主题曲】少年天子，道心无畏！」。联合投稿（staff，多个账号共同署名的投稿）：投稿人是 UP 主「可靠de伏特加」（视频制作），官方账号「三国杀」列为赞助商，署名歌手「秦椒㝽先生」列为演唱",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:07（总长 03:22）",
    "variants": [
     {
      "label": "伴奏",
@@ -595,13 +717,25 @@
    "album": "大宝Disco",
    "page": "https://music.163.com/#/song?id=2149892162",
    "album_page": "https://music.163.com/#/album?id=193720970",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2149892162&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1sZ42177Sh&autoplay=0",
    "duration_ms": 183833,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2149892162.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2149892162&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV1sZ42177Sh",
+   "embed_title": "⚡大 宝 disco ⚡",
+   "embed_duration_s": 187,
+   "embed_published": "2024-04-29",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1sZ42177Sh：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「⚡大 宝 disco ⚡」，发布于专辑次日，时长相近（187 / 184 秒）",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:07（总长 03:07）",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=193720970（专辑署名：三国杀 / susu迪；公司栏：游卡网络）",
    "note": "专辑简介：「《三国杀移动版》专为庆祝界徐盛生日…」。"
@@ -678,13 +812,32 @@
    "album": "将星独具",
    "page": "https://music.163.com/#/song?id=2123237808",
    "album_page": "https://music.163.com/#/album?id=184918585",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2123237808&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/1M9c0JItQzLrKVeS18WUaT",
    "duration_ms": 209332,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2123237808.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_related": [
+    {
+     "page": "https://music.apple.com/us/album/1728582484?i=1728582485",
+     "uploader": "Apple Music：Audio monster & 三畿道",
+     "note": "Apple Music（美国区）上也有这一首；同样只能试听，页面用的是 Spotify"
+    }
+   ],
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2123237808&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "音频怪物, 三畿道, 三国杀",
+   "embed_page": "https://open.spotify.com/track/1M9c0JItQzLrKVeS18WUaT",
+   "embed_title": "将星独具",
+   "embed_duration_s": 209,
+   "embed_published": "2024-02-01",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/1M9c0JItQzLrKVeS18WUaT：署名「音频怪物, 三畿道, 三国杀」，专辑页版权行「© 2024 游卡网络 / ℗ 2024 游卡网络」，时长 209 秒、发行日期 2024-02-01，与网易云上的官方发行一致。署名里有艺人「三国杀」，专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=184918585（专辑署名：音频怪物 / 三畿道 / 三国杀；公司栏：TME）",
    "note": "专辑没有简介；除挂在「三国杀」账号名下外，用途、服务器都没有来源说明。"
@@ -802,13 +955,25 @@
    "album": "傲视群雄",
    "page": "https://music.163.com/#/song?id=1860572872",
    "album_page": "https://music.163.com/#/album?id=130234947",
-   "embed": "https://music.163.com/outchain/player?type=2&id=1860572872&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1hy4y1K7f1&autoplay=0",
    "duration_ms": 220683,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1860572872.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=1860572872&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV1hy4y1K7f1",
+   "embed_title": "三国杀周年庆主题曲MV纯享版",
+   "embed_duration_s": 221,
+   "embed_published": "2021-07-10",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1hy4y1K7f1：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「三国杀周年庆主题曲MV纯享版」，简介第一行「傲视群雄 (三国杀周年庆主题曲)」，与专辑同日发布",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:07（总长 03:41）",
    "variants": [
     {
      "label": "Future bounce版",
@@ -991,13 +1156,25 @@
    "album": "《三国杀十周年》创玩节主题曲·将战三国",
    "page": "https://music.163.com/#/song?id=1965304575",
    "album_page": "https://music.163.com/#/album?id=148340093",
-   "embed": "https://music.163.com/outchain/player?type=2&id=1965304575&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1Ua411M7qA&autoplay=0",
    "duration_ms": 206818,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=1965304575.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=1965304575&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀一将成名",
+   "embed_page": "https://www.bilibili.com/video/BV1Ua411M7qA",
+   "embed_title": "【三国杀战歌起】30位武将台词改编+18位原声CV演绎超燃战歌！DNA动了！",
+   "embed_duration_s": 207,
+   "embed_published": "2022-07-22",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1Ua411M7qA：上传者「三国杀一将成名」，页面上的认证说明「三国杀一将成名官方账号」。视频标题「【三国杀战歌起】30位武将台词改编+18位原声CV演绎超燃战歌！」没有写歌名；简介称「《三国杀十周年》首期群像曲」，发布于专辑前两天，时长相同（207 秒）",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:07（总长 03:27）",
    "variants": [
     {
      "label": "伴奏",
@@ -1358,16 +1535,35 @@
    "album": "三国杀移动版 2024年度音乐会专辑",
    "page": "https://music.163.com/#/song?id=2653867337",
    "album_page": "https://music.163.com/#/album?id=256077867",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653867337&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/4KgztSb7k0gof101t2ZCVc",
    "duration_ms": 301017,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867337.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653867337&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "陈禹TONY_MS",
+   "embed_page": "https://open.spotify.com/track/4KgztSb7k0gof101t2ZCVc",
+   "embed_title": "鏖战赤壁",
+   "embed_duration_s": 301,
+   "embed_published": "2024-12-07",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/4KgztSb7k0gof101t2ZCVc：署名「陈禹TONY_MS」，专辑页版权行「© 2024 网易云音乐 / ℗ 2024 网易云音乐」，时长 301 秒、发行日期 2024-12-07，与网易云上的官方发行一致。专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
-   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。",
+   "embed_related": [
+    {
+     "page": "https://www.bilibili.com/video/BV1R6q5YaEja",
+     "uploader": "三国杀",
+     "note": "年度音乐会完整版回放（39 分钟），整场一个视频，没有分曲；没有用来嵌入"
+    }
+   ]
   },
   {
    "id": "ne-2653867338",
@@ -1395,16 +1591,35 @@
    "album": "三国杀移动版 2024年度音乐会专辑",
    "page": "https://music.163.com/#/song?id=2653867338",
    "album_page": "https://music.163.com/#/album?id=256077867",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653867338&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/4uc60bDcXF3BZMluF9KZbn",
    "duration_ms": 244523,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867338.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653867338&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "陈禹TONY_MS",
+   "embed_page": "https://open.spotify.com/track/4uc60bDcXF3BZMluF9KZbn",
+   "embed_title": "军争三国 - 民乐版",
+   "embed_duration_s": 245,
+   "embed_published": "2024-12-07",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/4uc60bDcXF3BZMluF9KZbn：署名「陈禹TONY_MS」，专辑页版权行「© 2024 网易云音乐 / ℗ 2024 网易云音乐」，时长 245 秒、发行日期 2024-12-07，与网易云上的官方发行一致。专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
-   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。",
+   "embed_related": [
+    {
+     "page": "https://www.bilibili.com/video/BV1R6q5YaEja",
+     "uploader": "三国杀",
+     "note": "年度音乐会完整版回放（39 分钟），整场一个视频，没有分曲；没有用来嵌入"
+    }
+   ]
   },
   {
    "id": "ne-2653865812",
@@ -1432,16 +1647,35 @@
    "album": "三国杀移动版 2024年度音乐会专辑",
    "page": "https://music.163.com/#/song?id=2653865812",
    "album_page": "https://music.163.com/#/album?id=256077867",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653865812&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/2pKsbbome4EBWEcldu7FSo",
    "duration_ms": 377647,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653865812.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653865812&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "陈禹TONY_MS",
+   "embed_page": "https://open.spotify.com/track/2pKsbbome4EBWEcldu7FSo",
+   "embed_title": "斗·转（智定乾坤）",
+   "embed_duration_s": 378,
+   "embed_published": "2024-12-07",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/2pKsbbome4EBWEcldu7FSo：署名「陈禹TONY_MS」，专辑页版权行「© 2024 网易云音乐 / ℗ 2024 网易云音乐」，时长 378 秒、发行日期 2024-12-07，与网易云上的官方发行一致。专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
-   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。",
+   "embed_related": [
+    {
+     "page": "https://www.bilibili.com/video/BV1R6q5YaEja",
+     "uploader": "三国杀",
+     "note": "年度音乐会完整版回放（39 分钟），整场一个视频，没有分曲；没有用来嵌入"
+    }
+   ]
   },
   {
    "id": "ne-2653867339",
@@ -1469,16 +1703,35 @@
    "album": "三国杀移动版 2024年度音乐会专辑",
    "page": "https://music.163.com/#/song?id=2653867339",
    "album_page": "https://music.163.com/#/album?id=256077867",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653867339&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/75dZn5FQDNaXU1krSf0EoH",
    "duration_ms": 277438,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867339.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653867339&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "陈禹TONY_MS",
+   "embed_page": "https://open.spotify.com/track/75dZn5FQDNaXU1krSf0EoH",
+   "embed_title": "烈火昭心",
+   "embed_duration_s": 277,
+   "embed_published": "2024-12-07",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/75dZn5FQDNaXU1krSf0EoH：署名「陈禹TONY_MS」，专辑页版权行「© 2024 网易云音乐 / ℗ 2024 网易云音乐」，时长 277 秒、发行日期 2024-12-07，与网易云上的官方发行一致。专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
-   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。",
+   "embed_related": [
+    {
+     "page": "https://www.bilibili.com/video/BV1R6q5YaEja",
+     "uploader": "三国杀",
+     "note": "年度音乐会完整版回放（39 分钟），整场一个视频，没有分曲；没有用来嵌入"
+    }
+   ]
   },
   {
    "id": "ne-2653867340",
@@ -1506,13 +1759,37 @@
    "album": "三国杀移动版 2024年度音乐会专辑",
    "page": "https://music.163.com/#/song?id=2653867340",
    "album_page": "https://music.163.com/#/album?id=256077867",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653867340&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/4SoWH6kKz3IPxYmswJWTW9",
    "duration_ms": 186782,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653867340.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_related": [
+    {
+     "page": "https://www.bilibili.com/video/BV1R6q5YaEja",
+     "uploader": "三国杀",
+     "note": "年度音乐会完整版回放（39 分钟），整场一个视频，没有分曲；没有用来嵌入"
+    },
+    {
+     "page": "https://www.bilibili.com/video/BV1YwqAYfEjc",
+     "uploader": "三国杀",
+     "note": "「【三国杀移动版年度音乐会】MVP结算画面」（182 秒），可能是这一首（187 秒），无法确认，没有用"
+    }
+   ],
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653867340&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "陈禹TONY_MS",
+   "embed_page": "https://open.spotify.com/track/4SoWH6kKz3IPxYmswJWTW9",
+   "embed_title": "三国杀游戏背景歌曲",
+   "embed_duration_s": 187,
+   "embed_published": "2024-12-07",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/4SoWH6kKz3IPxYmswJWTW9：署名「陈禹TONY_MS」，专辑页版权行「© 2024 网易云音乐 / ℗ 2024 网易云音乐」，时长 187 秒、发行日期 2024-12-07，与网易云上的官方发行一致。专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
    "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
@@ -1543,16 +1820,35 @@
    "album": "三国杀移动版 2024年度音乐会专辑",
    "page": "https://music.163.com/#/song?id=2653865813",
    "album_page": "https://music.163.com/#/album?id=256077867",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653865813&auto=0&height=66",
+   "embed": "https://open.spotify.com/embed/track/2ltN0k3aYux1REmmoK20iX",
    "duration_ms": 133355,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653865813.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653865813&auto=0&height=66",
+   "embed_provider": "spotify",
+   "embed_uploader": "陈禹TONY_MS",
+   "embed_page": "https://open.spotify.com/track/2ltN0k3aYux1REmmoK20iX",
+   "embed_title": "三国杀主题曲dance",
+   "embed_duration_s": 133,
+   "embed_published": "2024-12-07",
+   "embed_official": true,
+   "embed_source": "Spotify 曲目页 https://open.spotify.com/track/2ltN0k3aYux1REmmoK20iX：署名「陈禹TONY_MS」，专辑页版权行「© 2024 网易云音乐 / ℗ 2024 网易云音乐」，时长 133 秒、发行日期 2024-12-07，与网易云上的官方发行一致。专辑在 Spotify 艺人「三国杀」的页面上列出。页面标明美国区可听。",
+   "embed_full": false,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
-   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
+   "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。",
+   "embed_related": [
+    {
+     "page": "https://www.bilibili.com/video/BV1R6q5YaEja",
+     "uploader": "三国杀",
+     "note": "年度音乐会完整版回放（39 分钟），整场一个视频，没有分曲；没有用来嵌入"
+    }
+   ]
   },
   {
    "id": "ne-2653865814",
@@ -1580,13 +1876,32 @@
    "album": "三国杀移动版 2024年度音乐会专辑",
    "page": "https://music.163.com/#/song?id=2653865814",
    "album_page": "https://music.163.com/#/album?id=256077867",
-   "embed": "https://music.163.com/outchain/player?type=2&id=2653865814&auto=0&height=66",
+   "embed": "https://player.bilibili.com/player.html?bvid=BV1EbqcYYEu3&autoplay=0",
    "duration_ms": 620129,
    "audio": null,
    "audio_rule_url": "https://music.163.com/song/media/outer/url?id=2653865814.mp3",
    "audio_ok": false,
    "audio_type": null,
    "audio_length": null,
+   "embed_related": [
+    {
+     "page": "https://open.spotify.com/track/1Bmcfka01eAmuptMu04sng",
+     "uploader": "Spotify：陈禹TONY_MS",
+     "note": "Spotify 上也有；未登录只能试听；这一条的 Spotify 播放器没有实测，所以没有填进 embed"
+    }
+   ],
+   "embed_netease": "https://music.163.com/outchain/player?type=2&id=2653865814&auto=0&height=66",
+   "embed_provider": "bilibili",
+   "embed_uploader": "三国杀",
+   "embed_page": "https://www.bilibili.com/video/BV1EbqcYYEu3",
+   "embed_title": "【三国杀移动版年度音乐会】人气之音",
+   "embed_duration_s": 616,
+   "embed_published": "2024-12-09",
+   "embed_official": true,
+   "embed_source": "哔哩哔哩视频页 https://www.bilibili.com/video/BV1EbqcYYEu3：上传者「三国杀」，页面上的认证说明「三国杀移动版 手游官方账号」。视频标题「【三国杀移动版年度音乐会】人气之音」，简介「三国杀历年热门歌曲《将星独具》《傲视群雄》《新定军山》《道心无畏》串烧」，时长相近（616 / 620 秒）。是现场录像，不是专辑音源",
+   "embed_full": true,
+   "embed_ok": true,
+   "embed_tested": "2026-12-09：外链播放器在页面里正常载入；点播放后进度从 00:04 走到 00:07（总长 10:16）",
    "variants": [],
    "source": "网易云音乐专辑页 https://music.163.com/#/album?id=256077867（专辑署名：陈禹TONY_MS / 三国杀；公司栏：从心组）",
    "note": "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；各曲在游戏内哪里播放，来源没有说。"
@@ -2287,11 +2602,11 @@
    }
   },
   "music.163.com": {
-   "GET": 118,
-   "HEAD": 43,
+   "GET": 129,
+   "HEAD": 50,
    "statuses": {
-    "200": 118,
-    "302": 43
+    "200": 129,
+    "302": 50
    }
   },
   "web.sanguosha.com": {
@@ -2329,6 +2644,27 @@
    "HEAD": 8,
    "statuses": {
     "200": 8
+   }
+  },
+  "www.bilibili.com": {
+   "GET": 29,
+   "HEAD": 0,
+   "statuses": {
+    "200": 29
+   }
+  },
+  "itunes.apple.com": {
+   "GET": 13,
+   "HEAD": 0,
+   "statuses": {
+    "200": 13
+   }
+  },
+  "open.spotify.com": {
+   "GET": 14,
+   "HEAD": 0,
+   "statuses": {
+    "200": 14
    }
   }
  },
@@ -2409,6 +2745,46 @@
     "HEAD": 1,
     "statuses": {
      "200": 1
+    }
+   }
+  },
+  {
+   "www.bilibili.com": {
+    "GET": 24,
+    "HEAD": 0,
+    "statuses": {
+     "200": 24
+    }
+   },
+   "itunes.apple.com": {
+    "GET": 13,
+    "HEAD": 0,
+    "statuses": {
+     "200": 13
+    }
+   },
+   "open.spotify.com": {
+    "GET": 14,
+    "HEAD": 0,
+    "statuses": {
+     "200": 14
+    }
+   }
+  },
+  {
+   "music.163.com": {
+    "GET": 11,
+    "HEAD": 7,
+    "statuses": {
+     "200": 11,
+     "302": 7
+    }
+   },
+   "www.bilibili.com": {
+    "GET": 5,
+    "HEAD": 0,
+    "statuses": {
+     "200": 5
     }
    }
   }

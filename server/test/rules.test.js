@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkComposition, hasFourInRow, judge, fillTimeout, teamOf } from '../src/rules.js';
+import { ROLES, checkComposition, hasFourInRow, judge, fillTimeout, teamOf } from '../src/rules.js';
 
 // Deterministic RNG from a list of floats (cycles).
 const seq = (...xs) => {
@@ -69,6 +69,54 @@ test('judge: invalid before split, split, pass', () => {
   assert.equal(judge(['zhu', 'zhong', 'zhong', 'fan', 'zhong', 'nei', 'fan', 'fan']), 'pass');
   // Wrong counts in a layout that would also be four-in-a-row: reported as invalid.
   assert.equal(judge(['zhu', 'zhu', 'zhong', 'zhong', 'nei', 'fan', 'fan', 'fan']), 'invalid');
+});
+
+/** Every assignment of the 4 roles to n seats. */
+function* allRoleLayouts(n) {
+  const total = 4 ** n;
+  for (let code = 0; code < total; code += 1) {
+    const roles = [];
+    let c = code;
+    for (let i = 0; i < n; i += 1) {
+      roles.push(ROLES[c & 3]);
+      c >>= 2;
+    }
+    yield roles;
+  }
+}
+
+test('judge: tables of 2..7 are never checked - every one of the 4^N assignments passes', () => {
+  for (let n = 2; n <= 7; n += 1) {
+    let seen = 0;
+    for (const roles of allRoleLayouts(n)) {
+      assert.equal(judge(roles), 'pass', roles.join(','));
+      seen += 1;
+    }
+    assert.equal(seen, 4 ** n);
+  }
+  assert.equal(judge(['fan', 'fan']), 'pass');
+  assert.equal(judge(['zhu', 'zhu', 'zhu']), 'pass');
+  assert.equal(judge(['zhu', 'zhong', 'zhong', 'zhong', 'nei', 'fan', 'fan']), 'pass');
+});
+
+test('judge at 8 is the original rule on all 4^8 assignments', () => {
+  // Independent restatement of the fixed-8 rules.
+  const reference = (roles) => {
+    const n = (r) => roles.filter((x) => x === r).length;
+    if (n('zhu') !== 1 || n('zhong') !== 3 || n('nei') !== 1 || n('fan') !== 3) return 'invalid';
+    const team = roles.map((r) => (r === 'zhu' || r === 'zhong' ? 'A' : 'B')).join('');
+    const ring = team + team.slice(0, 3);
+    return ring.includes('AAAA') || ring.includes('BBBB') ? 'split' : 'pass';
+  };
+  const tally = { invalid: 0, split: 0, pass: 0 };
+  for (const roles of allRoleLayouts(8)) {
+    const got = judge(roles);
+    assert.equal(got, reference(roles), roles.join(','));
+    tally[got] += 1;
+  }
+  // 8 seats for zhu x 7 for nei x C(6,3) = 20 ways to place the zhong = 1120
+  // valid; 8 split team layouts x 4 zhu seats x 4 nei seats = 128 are split.
+  assert.deepEqual(tally, { invalid: 4 ** 8 - 1120, split: 128, pass: 992 });
 });
 
 test('fillTimeout: nothing chosen, enough candidates', () => {

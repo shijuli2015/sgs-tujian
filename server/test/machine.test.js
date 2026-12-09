@@ -18,6 +18,7 @@ test('hello: issues a token, replies welcome then state', () => {
   assert.equal(c.inbox[1].you.seat, null);
   assert.equal(c.inbox[1].hostSeat, null);
   assert.equal(c.inbox[1].seats.length, 8);
+  assert.equal(c.inbox[1].size, 8);
   assert.equal(c.inbox[1].round, 0);
   assert.equal(c.inbox[1].draftMinutes, 10);
 });
@@ -149,8 +150,10 @@ test('config: host only, 1..30 integers', () => {
   for (const v of [0, 31, 2.5, '5', null, undefined]) {
     assert.equal(errCode(h.send(a, { t: 'config', draftMinutes: v })), 'bad_request', String(v));
   }
+  assert.equal(errCode(h.send(a, { t: 'config' })), 'bad_request');
   assert.equal(errCode(h.send(a, { t: 'config', draftMinutes: 30 })), null);
   assert.equal(h.view(b).draftMinutes, 30);
+  assert.equal(h.view(b).size, 8); // untouched when absent
   const unseated = h.connect();
   assert.equal(errCode(h.send(unseated, { t: 'config', draftMinutes: 5 })), 'not_host');
 });
@@ -201,6 +204,7 @@ test('wrong_phase matrix', () => {
     sit: ['lobby'],
     leave: ['lobby'],
     config: ['lobby'],
+    configSize: ['lobby'],
     kick: ['lobby'],
     start: ['lobby'],
     identity: ['identity'],
@@ -214,6 +218,7 @@ test('wrong_phase matrix', () => {
     sit: { t: 'sit', seat: 1, name: 'P1' },
     leave: { t: 'leave' },
     config: { t: 'config', draftMinutes: 5 },
+    configSize: { t: 'config', size: 8 },
     kick: { t: 'kick', seat: 2 },
     start: { t: 'start' },
     identity: { t: 'identity', role: 'zhu' },
@@ -746,6 +751,7 @@ test('state message has exactly the protocol fields', () => {
     'round',
     'hostSeat',
     'draftMinutes',
+    'size',
     'deadline',
     'now',
     'progress',

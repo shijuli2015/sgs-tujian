@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import gzip
 import hashlib
+import html
 import json
 import os
 import sys
@@ -121,6 +123,9 @@ class Fetcher:
                            "refused": "non-text content type, body not read"}
                 else:
                     raw = r.read(4_000_000)
+                    # 有的站点（哔哩哔哩）不管请求头，一律返回 gzip 压缩的正文
+                    if (r.headers.get("Content-Encoding") or "").lower() == "gzip" or raw[:2] == bytes((0x1F, 0x8B)):
+                        raw = gzip.decompress(raw)
                     res = {"url": url, "status": r.status, "type": ctype,
                            "body": raw.decode("utf-8", "replace")}
         except urllib.error.HTTPError as e:
@@ -327,12 +332,224 @@ GENERALS = {
     3325272924: ("魔·曹操", "曲名「帝临 - 三国杀OL魔 · 曹操主题曲 伴奏」（存疑条目）"),
     3325572812: ("魔·曹操", "专辑标题「帝临 - 三国杀OL魔 · 曹操主题曲」（存疑条目）"),
 }
+# ---------------------------------------------------------------------------
+# 第 3 轮：官方视频（网易云不让外站播放的那 20 首，改用视频站自己的外链播放器）。
+# 歌曲 id -> (BV 号, 对应关系的依据 / 备注)。只收官方账号（或署名歌手参与的联合投稿）的视频；
+# 上传者、认证说明、时长、发布日期都在 build 时从视频页（缓存）里读，不写在表里。
+# 视频是怎么找到的：网页搜索 + 官方视频页自带的「相关视频」列表；没有用哔哩哔哩的搜索接口。
+# ---------------------------------------------------------------------------
+BILI_PAGE = "https://www.bilibili.com/video/%s"
+BILI_EMBED = "https://player.bilibili.com/player.html?bvid=%s&autoplay=0"
+# 认证说明（official_verify）里出现这些字样的上传者算官方账号
+BILI_OFFICIAL = {"三国杀": "三国杀移动版 手游官方账号", "三国杀一将成名": "三国杀一将成名官方账号"}
+VIDEOS = {
+    2722488258: ("BV17HuTz9EN2", "视频标题「三国杀 X 苏见信 | 周年庆主题曲《狂骨》MV…」，与专辑同日发布"),
+    3396944202: ("BV1SwT463EjE", "视频标题「【三国杀×娄艺潇】势·周瑜角色曲全网上线！」没有写歌名；"
+                                 "按演唱者、武将和发布日期（专辑前一天）对应到《千古风流》。视频比音源长 16 秒"),
+    3380909031: ("BV1eM9aB1E5D", "视频标题「…神马超主题曲《天地唯颂我名》!」（中央民族乐团演奏版 MV）"),
+    3322775850: ("BV11Q2YBSEnw", "视频标题「【三国杀X洛天依】破次元联动曲上线」没有写歌名；"
+                                 "按演唱者、发布日期（专辑后一天）和时长（都是 237 秒）对应"),
+    2699369658: ("BV1vvGXzpEkn", "视频标题「共襄盛诞 | 2025界徐盛生日贺曲《大宝Style》MV」。MV 只有 148 秒，比音源（206 秒）短"),
+    2679279238: ("BV1L19gYhEH8", "视频标题「【三国杀移动版】老友季玩家共创主题曲《少年游》MV」"),
+    2602677022: ("BV1zb421n7BB", "视频标题「【三国杀\\曹髦武将主题曲】少年天子，道心无畏！」。"
+                                 "联合投稿（staff，多个账号共同署名的投稿）：投稿人是 UP 主「可靠de伏特加」（视频制作），"
+                                 "官方账号「三国杀」列为赞助商，署名歌手「秦椒㝽先生」列为演唱"),
+    2149892162: ("BV1sZ42177Sh", "视频标题「⚡大 宝 disco ⚡」，发布于专辑次日，时长相近（187 / 184 秒）"),
+    1860572872: ("BV1hy4y1K7f1", "视频标题「三国杀周年庆主题曲MV纯享版」，简介第一行「傲视群雄 (三国杀周年庆主题曲)」，与专辑同日发布"),
+    1965304575: ("BV1Ua411M7qA", "视频标题「【三国杀战歌起】30位武将台词改编+18位原声CV演绎超燃战歌！」没有写歌名；"
+                                 "简介称「《三国杀十周年》首期群像曲」，发布于专辑前两天，时长相同（207 秒）"),
+    2653865814: ("BV1EbqcYYEu3", "视频标题「【三国杀移动版年度音乐会】人气之音」，简介「三国杀历年热门歌曲《将星独具》《傲视群雄》"
+                                 "《新定军山》《道心无畏》串烧」，时长相近（616 / 620 秒）。是现场录像，不是专辑音源"),
+}
+# 实测结果：BV 号 -> (embed_ok, 观察到的情况)。只有在真实浏览器里点了播放、看到进度在走的才是 True。
+# 测法：本机起 http://127.0.0.1:8001 的牌桌页，展开曲目，打开这一行的播放器，用真实鼠标点击播放器里的播放键，
+# 隔几秒截两次图看时间有没有走。听不到声音（截图看不出来），所以「在播放」指的是画面和进度在走。
+# 每个视频都没有出现登录提示、地区提示或广告；画面中间一直有一条「进入哔哩哔哩，观看更高清」的链接，不挡播放。
+_SEEN = "外链播放器在页面里正常载入；点播放后进度从 %s 走到 %s（总长 %s）"
+VIDEO_TESTS: dict = {
+    "BV17HuTz9EN2": (True, _SEEN % ("00:04", "00:10", "04:11")),
+    "BV1SwT463EjE": (True, _SEEN % ("00:04", "00:08", "03:46") + "；片头字幕写着「千古风流 三国杀周年庆势周瑜角色曲」"),
+    "BV1eM9aB1E5D": (True, _SEEN % ("00:04", "00:09", "03:43")),
+    "BV11Q2YBSEnw": (True, _SEEN % ("00:04", "00:07", "03:57")),
+    "BV1vvGXzpEkn": (True, _SEEN % ("00:46", "00:56", "02:28")),
+    "BV1L19gYhEH8": (True, _SEEN % ("00:04", "00:07", "02:42")),
+    "BV1zb421n7BB": (True, _SEEN % ("00:04", "00:07", "03:22")),
+    "BV1sZ42177Sh": (True, _SEEN % ("00:04", "00:07", "03:07")),
+    "BV1hy4y1K7f1": (True, _SEEN % ("00:04", "00:07", "03:41")),
+    "BV1Ua411M7qA": (True, _SEEN % ("00:04", "00:07", "03:27")),
+    "BV1EbqcYYEu3": (True, _SEEN % ("00:04", "00:07", "10:16")),
+}
+VIDEO_TEST_DATE = "2026-12-09"
+# 找到了但没有用来嵌入的相关视频：歌曲 id -> [(视频页, 上传者, 说明)]
+RELATED = {
+    2653382483: [("BV1kYBPYnE2g", "三国杀", "官方账号发的是《听我昭心》remix 版（100 秒），不是这首歌的原版，没有用"),
+                 ("BV1R6q5YaEja", "三国杀", "年度音乐会完整版回放（39 分钟）里有现场版，不是单曲视频")],
+}
+CONCERT_REPLAY = ("BV1R6q5YaEja", "三国杀", "年度音乐会完整版回放（39 分钟），整场一个视频，没有分曲；没有用来嵌入")
+CONCERT_RELATED = {
+    2653867340: [("BV1YwqAYfEjc", "三国杀", "「【三国杀移动版年度音乐会】MVP结算画面」（182 秒），可能是这一首（187 秒），无法确认，没有用")],
+}
+# ---------------------------------------------------------------------------
+# 第 3 轮（续）：别的平台。没有官方视频的歌，改用 Spotify 的外链播放器（官方嵌入方式）。
+# 歌曲 id -> (Spotify 曲目 id, Spotify 专辑 id)。曲名、署名、时长、发行日期、版权行在 build 时从
+# Spotify 的公开网页（缓存）里读。曲目是从 Spotify 上艺人「三国杀」(20vR8XZF5sPJ7QoUJhKib1) 的页面顺着找到的。
+# 未登录 Spotify 时这个播放器只给试听片段，所以 embed_full = False。
+# ---------------------------------------------------------------------------
+SPOTIFY_TRACK = "https://open.spotify.com/track/%s"
+SPOTIFY_ALBUM = "https://open.spotify.com/album/%s"
+SPOTIFY_EMBED = "https://open.spotify.com/embed/track/%s"
+SPOTIFY_ARTIST_SGS = "20vR8XZF5sPJ7QoUJhKib1"
+SPOTIFY = {
+    2722488258: ("31rdwEWzbxd2pMAy2J3I3o", "1ZuZxZv0dV2C7slzzw5L5A"),   # 狂骨
+    2653382483: ("71wqtJFmoOqorQvIb0WBvU", "4n1G2SllJAHUcqzoS5d18K"),   # 听我昭心
+    2123237808: ("1M9c0JItQzLrKVeS18WUaT", "53CTwDwHvH0MLlZPCiZzmA"),   # 将星独具
+    2653867337: ("4KgztSb7k0gof101t2ZCVc", "2EFa3PVzLeJHMw6yNly8mh"),   # 鏖战赤壁
+    2653867338: ("4uc60bDcXF3BZMluF9KZbn", "2EFa3PVzLeJHMw6yNly8mh"),   # 军争三国（民乐版）
+    2653865812: ("2pKsbbome4EBWEcldu7FSo", "2EFa3PVzLeJHMw6yNly8mh"),   # 斗·转（智定乾坤）
+    2653867339: ("75dZn5FQDNaXU1krSf0EoH", "2EFa3PVzLeJHMw6yNly8mh"),   # 烈火昭心
+    2653867340: ("4SoWH6kKz3IPxYmswJWTW9", "2EFa3PVzLeJHMw6yNly8mh"),   # 三国杀游戏背景歌曲
+    2653865813: ("2ltN0k3aYux1REmmoK20iX", "2EFa3PVzLeJHMw6yNly8mh"),   # 三国杀主题曲dance
+}
+# 实测结果：Spotify 曲目 id -> (embed_ok, 观察到的情况)
+# 2026-12-09 在草稿目录里的测试页（http://127.0.0.1:8002，沙箱 sandbox iframe，属性与牌桌页相同）里逐个真实点击。
+_SP_SEEN = ("未登录；沙箱 iframe 里能加载，卡片上有「试听」标记；真实点击播放键后变成暂停键，进度环在 4 秒和 9 秒两次截图之间前进；"
+            "只有试听片段，不是完整歌曲；暂停后卡片会盖上一层「加入 Spotify」的提示（可以点 × 关掉）；听不到声音，只确认了进度")
+SPOTIFY_TESTS: dict = {tid: (True, _SP_SEEN) for tid in (
+    "31rdwEWzbxd2pMAy2J3I3o", "1M9c0JItQzLrKVeS18WUaT", "4KgztSb7k0gof101t2ZCVc", "4uc60bDcXF3BZMluF9KZbn",
+    "2pKsbbome4EBWEcldu7FSo", "75dZn5FQDNaXU1krSf0EoH", "4SoWH6kKz3IPxYmswJWTW9", "2ltN0k3aYux1REmmoK20iX")}
+SPOTIFY_TESTS["71wqtJFmoOqorQvIb0WBvU"] = (True, "未登录；在牌桌页（http://127.0.0.1:8001）的沙箱 iframe 里真实点击：有「试听」标记，"
+                                           "播放键变暂停键，进度环前进；只有试听片段；听不到声音，只确认了进度")
+# 已经有官方视频、另外在别的平台也找到的（只记录，不嵌入）：歌曲 id -> [(页面, 平台 / 署名, 说明)]
+ELSEWHERE = {
+    2653865814: [("https://open.spotify.com/track/1Bmcfka01eAmuptMu04sng", "Spotify：陈禹TONY_MS",
+                  "Spotify 上也有；未登录只能试听；这一条的 Spotify 播放器没有实测，所以没有填进 embed")],
+    2123237808: [("https://music.apple.com/us/album/1728582484?i=1728582485", "Apple Music：Audio monster & 三畿道",
+                  "Apple Music（美国区）上也有这一首；同样只能试听，页面用的是 Spotify")],
+}
 POPULARITY_NOTE = (
     "popularity 是「很火」的替代量，两个数都来自网易云音乐未登录即可访问的公开接口，抓取日期见各条 fetched："
     "comments = 该歌曲评论区的评论总数（接口 api/v1/resource/comments/R_SO_4_<歌曲id> 返回的 total）；"
     "pop = 专辑接口里每首歌自带的热度值（0–100，网易云自己算的，算法不公开，粒度是 5）。"
     "comments 只取了 tracks 里非音乐会专辑的主曲目，其余为 null（没取，不是 0）。"
     "这两个数只代表网易云一个平台，不代表歌在游戏内或别的平台的热度；目录没有按它排序。")
+
+
+def _bili_video(f: "Fetcher", bvid: str) -> dict:
+    """读视频页里内嵌的页面数据（window.__INITIAL_STATE__），只取元数据（metadata）。"""
+    res = f.get(BILI_PAGE % bvid)
+    body = res.get("body") or ""
+    a = body.find("window.__INITIAL_STATE__=")
+    if a < 0:
+        raise SystemExit("video page %s not readable: %s" % (bvid, res.get("status")))
+    st = json.JSONDecoder().raw_decode(body, a + len("window.__INITIAL_STATE__="))[0]
+    v, up = st.get("videoData") or {}, st.get("upData") or {}
+    if v.get("bvid") != bvid:
+        raise SystemExit("video page %s has no video data (%s)" % (bvid, (st.get("error") or {}).get("message")))
+    return {
+        "title": v.get("title"), "uploader": (v.get("owner") or {}).get("name"),
+        "uploader_id": (v.get("owner") or {}).get("mid"),
+        "verify": (up.get("official_verify") or {}).get("desc") or "",
+        "duration": v.get("duration"),
+        "published": datetime.date.fromtimestamp(v["pubdate"]).isoformat() if v.get("pubdate") else None,
+        "staff": [(x.get("title"), x.get("name"), ((x.get("official") or {}).get("title") or ""))
+                  for x in (v.get("staff") or [])],
+    }
+
+
+def _meta(body: str, name: str) -> str:
+    """网页 <meta property="…" content="…"> 里的一个值（没有就是空串）。"""
+    key = '<meta property="%s" content="' % name
+    a = body.find(key)
+    if a < 0:
+        key = '<meta name="%s" content="' % name
+        a = body.find(key)
+    if a < 0:
+        return ""
+    a += len(key)
+    return html.unescape(body[a:body.find('"', a)])
+
+
+def _spotify_fields(f: "Fetcher", e: dict, sid: int) -> None:
+    tid, aid = SPOTIFY[sid]
+    t = f.get(SPOTIFY_TRACK % tid).get("body") or ""
+    al = f.get(SPOTIFY_ALBUM % aid).get("body") or ""
+    title, desc = _meta(t, "og:title"), _meta(t, "og:description")
+    if not title or ("/track/%s" % tid) not in al:
+        raise SystemExit("spotify track %s not readable, or not on album %s" % (tid, aid))
+    marks = sorted({html.unescape(al[i:i + 60].split("<")[0].split('"')[0]).strip()
+                    for i in range(len(al)) if al[i] in "©℗"})
+    us = 'og:restrictions:country:allowed" content="US"' in t
+    by_sgs = ("artist/" + SPOTIFY_ARTIST_SGS) in t and "music:musician" in t and \
+        ('music:musician" content="https://open.spotify.com/artist/%s"' % SPOTIFY_ARTIST_SGS) in t
+    ok, seen = SPOTIFY_TESTS.get(tid, (False, "没有测"))
+    e["embed_netease"] = e["embed"]
+    e["embed"] = SPOTIFY_EMBED % tid
+    e["embed_provider"] = "spotify"
+    e["embed_uploader"] = desc.split(" · ")[0]
+    e["embed_page"] = SPOTIFY_TRACK % tid
+    e["embed_title"] = title
+    e["embed_duration_s"] = int(_meta(t, "music:duration") or 0) or None
+    e["embed_published"] = _meta(t, "music:release_date") or None
+    # 官方发行的依据：曲名、署名、时长、发行日期与网易云上的官方发行一致，并且挂在 Spotify 艺人「三国杀」名下
+    same = e["embed_duration_s"] == round((e.get("duration_ms") or 0) / 1000) and e["embed_published"] == e.get("released")
+    e["embed_official"] = bool(same)
+    e["embed_source"] = (
+        "Spotify 曲目页 %s：署名「%s」，专辑页版权行「%s」，时长 %s 秒、发行日期 %s，%s网易云上的官方发行%s。"
+        "%s在 Spotify 艺人「三国杀」的页面上列出。%s" % (
+            SPOTIFY_TRACK % tid, e["embed_uploader"], " / ".join(marks) or "无", e["embed_duration_s"], e["embed_published"],
+            "与" if same else "与", "一致" if same else "不一致",
+            "署名里有艺人「三国杀」，专辑" if by_sgs else "专辑",
+            "页面标明美国区可听。" if us else "页面没有标明美国区可听。"))
+    e["embed_full"] = False
+    e["embed_ok"] = ok is True
+    e["embed_tested"] = "%s：%s" % (VIDEO_TEST_DATE, seen)
+
+
+def _video_fields(f: "Fetcher", e: dict, sid: int) -> None:
+    """给一条曲目补上官方视频的字段；表里没有这首歌就只补「相关视频」（如果有）。"""
+    rel = [{"page": BILI_PAGE % bv, "uploader": who, "note": note}
+           for bv, who, note in list(RELATED.get(sid, [])) + list(CONCERT_RELATED.get(sid, []))]
+    rel += [{"page": page, "uploader": who, "note": note} for page, who, note in ELSEWHERE.get(sid, [])]
+    if rel:
+        e["embed_related"] = rel
+    if sid not in VIDEOS:
+        if sid in SPOTIFY:
+            _spotify_fields(f, e, sid)
+        return
+    bvid, why = VIDEOS[sid]
+    v = _bili_video(f, bvid)
+    want = BILI_OFFICIAL.get(v["uploader"])
+    official = bool(want) and v["verify"] == want
+    src = "哔哩哔哩视频页 %s：上传者「%s」，页面上的认证说明「%s」" % (BILI_PAGE % bvid, v["uploader"], v["verify"] or "无")
+    if not official:
+        # 联合投稿：官方账号或署名歌手在 staff 名单里
+        staff_off = [x for x in v["staff"] if BILI_OFFICIAL.get(x[1]) == x[2]]
+        performers = e["credits"]["performers"]
+        staff_art = [x for x in v["staff"] if x[0] == "演唱" and any(p in x[1] or x[1] in p for p in performers)]
+        official = bool(staff_off) and bool(staff_art)
+        src += "；联合投稿名单：" + "、".join("%s「%s」%s" % (x[0], x[1], "（%s）" % x[2] if x[2] else "") for x in v["staff"])
+        if official:
+            src += "。上传者本人不是官方账号；算作官方的依据是官方账号和署名歌手都在联合投稿名单里"
+    ok, seen = VIDEO_TESTS.get(bvid, (False, "没有测"))
+    e["embed_netease"] = e["embed"]
+    e["embed"] = BILI_EMBED % bvid
+    e["embed_provider"] = "bilibili"
+    e["embed_uploader"] = v["uploader"]
+    e["embed_page"] = BILI_PAGE % bvid
+    e["embed_title"] = v["title"]
+    e["embed_duration_s"] = v["duration"]
+    e["embed_published"] = v["published"]
+    e["embed_official"] = official
+    e["embed_source"] = src + "。" + why
+    e["embed_full"] = True
+    e["embed_ok"] = ok is True
+    e["embed_tested"] = "%s：%s" % (VIDEO_TEST_DATE, seen)
+    if sid in SPOTIFY:
+        # 用户后来只要音频、不要视频：视频的记录挪到 embed_video 里留作数据，embed 换成 Spotify 的音频播放器
+        e["embed_video"] = {k[6:]: e[k] for k in list(e) if k.startswith("embed_") and k not in ("embed_netease", "embed_related")}
+        e["embed_video"]["embed"] = e["embed"]
+        e["embed"] = e["embed_netease"]
+        _spotify_fields(f, e, sid)
 
 
 def _ne_album(f: "Fetcher", aid: int) -> dict:
@@ -419,7 +636,7 @@ def build(cache: str, out_path: str, offline_heads: bool = False) -> None:
 
     # 2) 网易云音乐上的官方发行
     def song_entry(al: dict, s: dict, servers, context, credits, note, variants, src, do_head=True,
-                   comments=False):
+                   comments=False, videos=True):
         ar = [x["name"] for x in s.get("ar", [])]
         g = GENERALS.get(s["id"], (None, None))
         e = {
@@ -433,10 +650,22 @@ def build(cache: str, out_path: str, offline_heads: bool = False) -> None:
             "embed": NE_EMBED % s["id"], "duration_ms": s.get("dt"),
         }
         e.update(_check_ne(f, s["id"], do_head))
+        if videos:
+            _video_fields(f, e, s["id"])
         e["variants"] = variants
         e["source"] = src
         e["note"] = note
         return e
+
+    def _with_replay(make):
+        # 音乐会曲目：没有单曲视频的，把整场回放记在 embed_related 里（只记录，不嵌入）
+        def wrapped(*a, **k):
+            e = make(*a, **k)
+            if e.get("embed_provider") != "bilibili":
+                bv, who, note = CONCERT_REPLAY
+                e["embed_related"] = [{"page": BILI_PAGE % bv, "uploader": who, "note": note}] + e.get("embed_related", [])
+            return e
+        return wrapped
 
     def album_entry(aid, main, servers, context, credits, note, var):
         a = _ne_album(f, aid)
@@ -456,7 +685,7 @@ def build(cache: str, out_path: str, offline_heads: bool = False) -> None:
     a = _ne_album(f, CONCERT[0])
     al = a["album"]
     for s in a["songs"]:
-        tracks.append(song_entry(
+        tracks.append(_with_replay(song_entry)(
             al, s, ["mobile"], "年度音乐会（2024）现场 / 改编曲目", None,
             "专辑标题写明「三国杀移动版」。专辑简介称其中有「经典旋律」，并点名《鏖战赤壁》《军争三国》《斗·转》和司马昭主题曲；"
             "各曲在游戏内哪里播放，来源没有说。", [],
@@ -473,7 +702,7 @@ def build(cache: str, out_path: str, offline_heads: bool = False) -> None:
             e = song_entry(al, s, [], None, None, None, [],
                            "网易云音乐专辑页 %s（专辑署名：%s；公司栏：%s）" % (
                                NE_ALBUM % aid, " / ".join(x["name"] for x in al.get("artists", [])), al.get("company") or "空"),
-                           do_head=s["id"] in heads)
+                           do_head=s["id"] in heads, videos=False)
             del e["note"]
             e["reason"] = reason
             uncertain.append(e)
@@ -482,11 +711,17 @@ def build(cache: str, out_path: str, offline_heads: bool = False) -> None:
         "_source": "① 游戏 CDN https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/ （只发 HEAD）；"
                    "② 网易云音乐公开接口与页面 https://music.163.com/ （账号「三国杀」「三国杀一将成名官方」及相关专辑）；"
                    "③ 机核网用户投稿文章 " + GCORES + " （仅用于两首歌的「移动版」归属）。"
-                   "三国杀 BWIKI https://wiki.biligame.com/sgs/ 查过，没有任何音乐 / BGM 页面。",
+                   "三国杀 BWIKI https://wiki.biligame.com/sgs/ 查过，没有任何音乐 / BGM 页面。"
+                   "④ 哔哩哔哩视频页 https://www.bilibili.com/video/<BV 号>（官方账号「三国杀」「三国杀一将成名」的投稿，"
+                   "只读页面里的元数据，用于 embed_* 字段）。"
+                   "⑤ Spotify 公开网页 https://open.spotify.com/track/<id>、/album/<id>（艺人「三国杀」名下的发行，只读页面里的元数据）；"
+                   "苹果的公开搜索接口 https://itunes.apple.com/search（只查到《将星独具》一首）。",
         "_fetched": "2026-12-09",
         "_note": "音乐著作权归《三国杀》的权利人（杭州游卡网络技术有限公司）及各词曲作者、演唱者所有。"
                  "本文件只有链接和元数据，不含任何音频；没有下载、保存或转码过任何音频文件，"
-                 "对音频地址只发过 HEAD 请求。audio_ok / audio_type / audio_length 只对实际检查过的地址填写，其余为 null。",
+                 "对音频地址只发过 HEAD 请求。audio_ok / audio_type / audio_length 只对实际检查过的地址填写，其余为 null。"
+                 "embed 是视频站自己的外链播放器地址，指向官方账号上传的视频；没有下载、保存或转码过任何视频，"
+                 "也没有取过任何视频或音频的直接地址。",
         "_schema": "见 bgm/README.md",
         "_popularity": POPULARITY_NOTE,
         "cdn_tracks": cdn,

@@ -24,6 +24,7 @@
     invalid: "有人填错身份，请全部重新提交",
     split: "四连座，重开：重发身份牌后再提交",
     pass: "裁决通过，开始选将",
+    passSmall: "身份已收齐，开始选将",      // 2-7 players: nothing was checked, so no "裁决"
     timeout: "选将时间到，没锁定的已由系统补齐"
   };
   var DEFAULT_API = "http://localhost:8787";
@@ -36,6 +37,15 @@
   var BGM_GROUPS = [["cdn", "游戏内 BGM"], ["song", "官方主题曲"]];
   var BGM_NAME_MAX = 16;
   var EMBED_SANDBOX = "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox";
+  // what a framed player may ask the browser for; autoplay is deliberately not in it
+  var EMBED_ALLOW = "fullscreen; encrypted-media; picture-in-picture";
+  // The players this page will frame: [key, name on the row, the one address shape accepted,
+  // kind]. Bilibili: its stock outside player for one video (BV id = "BV1" + 9 base58
+  // characters), never autoplaying; a 16:9 video. Spotify: its embed for one track (22
+  // base62 characters); a 152 px audio card that plays only a preview to someone not signed in.
+  var EMBEDS = [
+    ["spotify", "Spotify", /^https:\/\/open\.spotify\.com\/embed\/track\/[0-9A-Za-z]{22}$/, "audio"]
+  ];
   var DUCK = 0.25;          // how far the music drops while a voice line plays on this device
   var STALL_MS = 15000;     // a track that has not started by then counts as failed
 
@@ -65,12 +75,32 @@
     return api.replace(/^http/i, "ws") + "/rooms/" + encodeURIComponent(code) + "/ws";
   }
 
-  // Where a seat sits in the grid so that 1..8 run clockwise, as around the real table.
-  // 4 columns: 1 2 3 4 / 8 7 6 5.   2 columns: 1 2 / 8 3 / 7 4 / 6 5.
-  function seatPos(seat, cols) {
-    if (cols === 4) return seat <= 4 ? { row: 1, col: seat } : { row: 2, col: 9 - seat };
+  // How many seats a room has: `size` from the server, else (a server from before 2-8
+  // players) the length of `seats`, else 8.
+  function tableSize(state) {
+    var n = state && typeof state.size === "number" ? state.size
+      : state && Array.isArray(state.seats) ? state.seats.length : 8;
+    return n === Math.floor(n) && n >= 2 && n <= 8 ? n : 8;
+  }
+
+  // Columns of the wide (two-row) layout for n seats: the top row holds ceil(n/2).
+  // Two players sit side by side in one row.
+  function seatCols(n) { return n <= 2 ? 2 : Math.ceil(n / 2); }
+
+  // Where a seat sits in the grid so that 1..n run clockwise, as around the real table,
+  // with seat n next to (under) seat 1. `cols` names the layout, n defaults to 8.
+  // 4, wide, two rows: the top row runs left to right, the bottom row right to left.
+  //    n=8: 1 2 3 4 / 8 7 6 5    n=5: 1 2 3 / 5 4 _    n=3: 1 2 / 3 _    n=2: 1 2
+  // 2, phones, two columns: 1 top left, then down the right column and back up the left.
+  //    n=8: 1 2 / 8 3 / 7 4 / 6 5    n=5: 1 2 / 5 3 / 4 _    n=3: 1 2 / 3 _
+  function seatPos(seat, cols, n) {
+    if (!(n >= 1)) n = 8;
+    if (cols === 4) {
+      var top = n <= 2 ? n : Math.ceil(n / 2);
+      return seat <= top ? { row: 1, col: seat } : { row: 2, col: n + 1 - seat };
+    }
     if (seat === 1) return { row: 1, col: 1 };
-    return seat <= 5 ? { row: seat - 1, col: 2 } : { row: 10 - seat, col: 1 };
+    return seat <= Math.floor(n / 2) + 1 ? { row: seat - 1, col: 2 } : { row: n + 2 - seat, col: 1 };
   }
 
   // Milliseconds left, by the server's clock: `offset` is server now minus local now,
@@ -182,9 +212,11 @@
   }
 
   // A `said` from the server, checked and trimmed; null when it is not usable.
-  function cleanSaid(m) {
+  // `size` is the number of seats at this table (8 when not given).
+  function cleanSaid(m, size) {
     var seat = m && m.seat;
-    if (typeof seat !== "number" || seat < 1 || seat > 8 || seat !== Math.floor(seat)) return null;
+    if (!(size >= 1)) size = 8;
+    if (typeof seat !== "number" || seat < 1 || seat > size || seat !== Math.floor(seat)) return null;
     var text = clip(m.text, 120);
     if (!text) return null;
     return { seat: seat, general: clip(m.general, 80), skill: clip(m.skill, 20), text: text };
@@ -212,15 +244,36 @@
     return res;
   }
 
-  // The only address this page will ever put in an iframe: NetEase's own outchain player,
-  // exactly as the catalogue gives it. Anything else -> "" and the row keeps just its link.
+  // Which of EMBEDS an address belongs to ("bilibili"), or "" when it matches none.
+  function embedProvider(url) {
+    var t = String(url == null ? "" : url), hit = "";
+    EMBEDS.forEach(function (p) { if (!hit && p[2].test(t)) hit = p[0]; });
+    return hit;
+  }
+
+  // The only addresses this page will ever put in an iframe: the players in EMBEDS, exactly
+  // as the catalogue gives them. Anything else -> "" and the row keeps just its link.
+  // (NetEase's outchain player used to be allowed; it showed but played none of these songs.)
   function embedUrl(url) {
-    var t = String(url == null ? "" : url);
-    return /^https:\/\/music\.163\.com\/outchain\/player\?[A-Za-z0-9=&_.-]+$/.test(t) ? t : "";
+    return embedProvider(url) ? String(url) : "";
+  }
+
+  function embedName(provider) {
+    var name = "";
+    EMBEDS.forEach(function (p) { if (p[0] === provider) name = p[1]; });
+    return name;
+  }
+
+  // "video" (a 16:9 player), "audio" (a short card) or "" for a provider this page does not frame.
+  function embedKind(provider) {
+    var kind = "";
+    EMBEDS.forEach(function (p) { if (p[0] === provider) kind = p[3]; });
+    return kind;
   }
 
   // Songs the audio element cannot play (NetEase refuses the outer file link): listed
-  // with a link to their own page and, when the catalogue has one, NetEase's embedded player.
+  // with a link to their own page and, when the catalogue has one, the official video's
+  // embedded player. Rows with a player come first; otherwise the published order is kept.
   function linkBgm(list) {
     var seen = {}, res = [], web = /^https:\/\/[^\s"'<>]+$/i;
     (Array.isArray(list) ? list : []).forEach(function (t) {
@@ -230,9 +283,12 @@
       seen[id] = true;
       res.push({ id: id, title: clip(t.title, 60), credits: clip(t.credits, 80),
                  year: typeof t.year === "number" ? t.year : null, note: clip(t.note, 60),
-                 general: clip(t.general, 40), page: page, embed: embedUrl(t.embed) });
+                 general: clip(t.general, 40), page: page, embed: embedUrl(t.embed),
+                 provider: embedProvider(t.embed),
+                 // only an explicit true counts as "plays the whole song without signing in"
+                 full: !!embedUrl(t.embed) && t.embed_full === true });
     });
-    return res;
+    return res.filter(function (t) { return t.embed; }).concat(res.filter(function (t) { return !t.embed; }));
   }
 
   // The name shown for a track: the one this device gave it, else the published title.
@@ -261,9 +317,9 @@
   }
 
   var pure = {
-    cleanBgm: cleanBgm, linkBgm: linkBgm, embedUrl: embedUrl, bgmName: bgmName, bgmStep: bgmStep,
+    cleanBgm: cleanBgm, linkBgm: linkBgm, embedUrl: embedUrl, embedProvider: embedProvider, embedName: embedName, embedKind: embedKind, bgmName: bgmName, bgmStep: bgmStep,
     clip: clip, voiceSkills: voiceSkills, voiceChoice: voiceChoice, pickLine: pickLine, cleanSaid: cleanSaid,
-    normCode: normCode, cleanApi: cleanApi, pickApi: pickApi, wsUrl: wsUrl, seatPos: seatPos,
+    normCode: normCode, cleanApi: cleanApi, pickApi: pickApi, wsUrl: wsUrl, seatPos: seatPos, seatCols: seatCols, tableSize: tableSize,
     remaining: remaining, clock: clock, backoff: backoff, viewOf: viewOf, seatedCount: seatedCount,
     validName: validName, findCard: findCard, resolveSlots: resolveSlots,
     mainInfo: mainInfo, backupInfo: backupInfo
@@ -300,7 +356,7 @@
   // background music, see buildBgm(). Only vol, mode, last, open and names are stored.
   var B = {
     el: null, audio: null, list: null, linkList: null,
-    tracks: [], links: [], embed: "",               // embed: id of the link row whose NetEase player is open
+    tracks: [], links: [], embed: "",               // embed: id of the link row whose video player is open
     state: 0,                           // data/bgm.json: 0 not asked, 1 loading, 2 ready, -1 failed
     want: false,                                    // play was tapped before the list arrived
     cur: "", status: "idle",                        // idle | loading | playing | paused
@@ -504,14 +560,16 @@
     if (m.t === "welcome") {
       if (m.token) lsSet(tokenKey(), String(m.token));
     } else if (m.t === "state") {
-      if (!m.seats || !m.you) return;
+      if (!Array.isArray(m.seats) || !m.you) return;
+      m.size = tableSize(m);                           // a server from before 2-8 players sends none
       S = m;
       offset = (typeof m.now === "number" ? m.now : Date.now()) - Date.now();
       conn = "open";
       attempts = 0;
       render();
     } else if (m.t === "notice") {
-      if (NOTICE[m.kind]) toast(NOTICE[m.kind], m.kind === "pass" ? "good" : "bad");
+      var small = m.kind === "pass" && S && S.size !== 8;
+      if (NOTICE[m.kind]) toast(small ? NOTICE.passSmall : NOTICE[m.kind], m.kind === "pass" ? "good" : "bad");
     } else if (m.t === "said") {
       onSaid(m);
     } else if (m.t === "error") {
@@ -582,15 +640,15 @@
     return '<section class="filters t-home">' +
       (note ? '<p class="t-banner bad">' + esc(note) + "</p>" : "") +
       '<div class="t-home-row"><button type="button" class="t-btn primary big" data-act="create">创建牌局</button>' +
-        '<span class="muted">创建后把链接发给同桌，8 个人各自用手机打开。</span></div>' +
+        '<span class="muted">创建后把链接发给同桌，各自用手机打开。2–8 人都能开，人数由房主在大厅里定。</span></div>' +
       '<form class="t-home-row" id="t-join">' +
         '<label for="t-code">已有房间码</label>' +
         '<input class="gen-input t-code" id="t-code" maxlength="4" autocomplete="off" autocapitalize="characters" ' +
           'spellcheck="false" placeholder="如 K7QM" enterkeyhint="go">' +
         '<button type="submit" class="t-btn">进入</button>' +
       "</form>" +
-      '<p class="muted t-small">流程：入座 → 各自上报实体身份牌 → 服务器检查四连座 → 限时选将 → 8 人桌。' +
-        "身份、备用武将和落选武将只有本人看得到。</p>" +
+      '<p class="muted t-small">流程：入座 → 各自上报实体身份牌 → 限时选将 → 同看一张牌桌。' +
+        "满 8 人时服务器会检查身份人数和四连座，2–7 人不检查。身份、备用武将和落选武将只有本人看得到。</p>" +
       "</section>";
   }
 
@@ -608,19 +666,22 @@
   }
 
   function bannerHTML() {
-    var p = S.phase, v = S.lastVerdict;
-    if (p === "identity" && v === "invalid") {
+    var p = S.phase, v = S.lastVerdict, full = S.size === 8;     // only a table of 8 is checked
+    if (full && p === "identity" && v === "invalid") {
       return '<div class="t-banner bad" role="alert"><b>有人填错了</b>人数不是 1 主 3 忠 1 内 3 反。' +
         "请所有人对照自己的身份牌重新提交。</div>";
     }
-    if (p === "identity" && v === "split") {
+    if (full && p === "identity" && v === "split") {
       return '<div class="t-banner bad" role="alert"><b>四连座，重开</b>有一队 4 人座位相连。' +
         "请收回并重发实体身份牌，然后所有人重新提交。</div>";
     }
     if (p === "draft" && v === "pass") {
-      var lord = S.seats.filter(function (s) { return s.role === "zhu"; })[0];
-      return '<div class="t-banner good"><b>裁决通过</b>座位没有被劈成两半。' +
-        (lord ? "主公是 " + esc(seatLabel(lord.seat)) + "。" : "") + "</div>";
+      // every seat that reported 主公 is public now: exactly one at 8, any number below 8
+      var lords = S.seats.filter(function (s) { return s.role === "zhu"; })
+        .map(function (s) { return esc(seatLabel(s.seat)); }).join("、");
+      return '<div class="t-banner good">' +
+        (full ? "<b>裁决通过</b>座位没有被劈成两半。" : "<b>身份已收齐</b>开始选将。") +
+        (lords ? "主公是 " + lords + "。" : "") + "</div>";
     }
     if (p === "ended") {
       return '<div class="t-banner good"><b>牌局结束</b>所有身份和备用武将已揭晓。</div>';
@@ -633,12 +694,12 @@
     if (p === "lobby") {
       n = seatedCount(S);
       return '<section class="filters"><div class="frow">' +
-        '<span class="t-count">已入座 <b>' + n + "/8</b></span>" +
+        '<span class="t-count">已入座 <b>' + n + "/" + S.size + "</b></span>" +
         (you.seat
           ? '<button type="button" class="chip" data-act="rename" data-fk="rename">改昵称</button>' +
             '<button type="button" class="chip" data-act="leave" data-fk="leave">离座</button>'
           : '<span class="muted">点一个空座位入座，座次要和实际座位一致。</span>') +
-        '<span class="muted t-push">选将时长 ' + S.draftMinutes + " 分钟" +
+        '<span class="muted t-push">' + S.size + " 人局，选将时长 " + S.draftMinutes + " 分钟" +
           (you.isHost ? "" : "，等房主开始") + "</span>" +
         "</div></section>";
     }
@@ -646,11 +707,13 @@
       return '<section class="filters"><p class="muted t-plain">牌局已经开始，你不在座位上，只能看到公开的内容。</p></section>';
     }
     if (p === "identity") {
-      var prog = '<span class="t-count">已提交 <b>' + S.progress.identity + "/8</b></span>";
+      var prog = '<span class="t-count">已提交 <b>' + S.progress.identity + "/" + S.size + "</b></span>";
+      var small = S.size !== 8;                        // 2-7 players: the server checks nothing
       if (you.role) {
         return '<section class="filters t-id"><div class="frow">' +
           '<span>你已提交：<b class="t-role r-' + you.role + '">' + ROLE_NAME[you.role] + "</b></span>" +
-          '<span class="muted">等其他人提交，齐了自动裁决。</span><span class="t-push">' + prog + "</span>" +
+          '<span class="muted">' + (small ? "等其他人提交，齐了直接选将。" : "等其他人提交，齐了自动裁决。") +
+          '</span><span class="t-push">' + prog + "</span>" +
           "</div></section>";
       }
       return '<section class="filters t-id">' +
@@ -662,12 +725,13 @@
         '<div class="frow"><button type="button" class="t-btn primary" data-act="identity" data-fk="identity"' +
           (ui.role ? "" : " disabled") + ">提交身份</button>" +
           '<span class="muted">提交后不能更改。</span></div>' +
+        (small ? '<p class="muted t-small t-idnote">' + S.size + " 人局不做身份检查，全员提交后直接选将。</p>" : "") +
         "</section>";
     }
     if (p === "draft") {
       return '<section class="filters t-draftbar"><div class="frow">' +
         '<span class="t-clock" id="t-clock" aria-label="剩余时间"></span>' +
-        '<span class="t-count">已锁定 <b>' + S.progress.locked + "/8</b></span>" +
+        '<span class="t-count">已锁定 <b>' + S.progress.locked + "/" + S.size + "</b></span>" +
         '<span class="muted t-push">' + (you.locked
           ? "你已锁定，等其他人选完或时间到。"
           : "时间到没锁定的，由系统从候选里补齐。") + "</span>" +
@@ -692,9 +756,9 @@
       '.webp" alt="' + esc(c.name) + '" decoding="async"></a>';
   }
 
-  function seatHTML(s, mode) {
+  function seatHTML(s, mode, n) {
     var you = me(), p = S.phase, mine = you.seat === s.seat, taken = s.name != null;
-    var p4 = seatPos(s.seat, 4), p2 = seatPos(s.seat, 2);
+    var p4 = seatPos(s.seat, 4, n), p2 = seatPos(s.seat, 2, n);
     var cls = "seat tseat" + (mine ? " me" : "") + (taken ? "" : " vacant") +
       (taken && !s.connected ? " off" : "") + (s.role ? " id-" + s.role : "");
     var head = '<header class="seat-head"><span class="seat-no">' + s.seat + "</span>" +
@@ -748,8 +812,9 @@
   function seatsHTML() {
     var p = S.phase;
     var mode = p === "lobby" ? "lobby" : (p === "play" || p === "ended" ? "table" : "roster");
-    return '<div class="tseats m-' + mode + '">' +
-      S.seats.map(function (s) { return seatHTML(s, mode); }).join("") + "</div>" +
+    var n = S.seats.length;                            // laid out by what is actually drawn
+    return '<div class="tseats m-' + mode + '" data-n="' + n + '" style="--w:' + seatCols(n) + '">' +
+      S.seats.map(function (s) { return seatHTML(s, mode, n); }).join("") + "</div>" +
       '<p class="muted t-small">座位按顺时针排列，和实际牌桌一致。' +
         (mode === "table" ? "" : "圆点表示是否在线。") + "</p>";
   }
@@ -856,8 +921,9 @@
   }
 
   function onSaid(m) {
-    var c = cleanSaid(m);
-    if (!c || !S) return;
+    if (!S) return;
+    var c = cleanSaid(m, S.seats.length);
+    if (!c) return;
     var s = S.seats[c.seat - 1];
     bubbles[c.seat] = { skill: c.skill, text: c.text, until: Date.now() + BUBBLE_MS };
     said.unshift({ seat: c.seat, name: s && s.name ? s.name : "", general: c.general, skill: c.skill, text: c.text });
@@ -872,8 +938,8 @@
   // HTML, so a line neither redraws the table nor moves anything in it. Called again
   // after every redraw and when a bubble is due to fade or go.
   function paintBubbles() {
-    var now = Date.now();
-    for (var seat = 1; seat <= 8; seat++) {
+    var now = Date.now(), n = S ? S.seats.length : 0;
+    for (var seat = 1; seat <= n; seat++) {
       var b = bubbles[seat];
       if (b && now >= b.until + FADE_MS) { delete bubbles[seat]; b = null; }
       var stage = R.seats.querySelector('.m-table [data-s="' + seat + '"] .tseat-stage');
@@ -1001,7 +1067,7 @@
     a.loop = B.mode === "one";
     bgmVolume();
     if (fresh) { B.stale = false; B.played = false; a.src = t.audio; }
-    B.embed = "";                                      // one thing at a time: the NetEase player goes
+    B.embed = "";                                      // one thing at a time: the video player goes
     try { p = a.play(); } catch (e) { p = null; }
     // AbortError: cut off by a newer choice or by pause. A file that cannot be fetched or
     // decoded also arrives as an `error` event, which is where it is handled.
@@ -1089,7 +1155,7 @@
     if (next) bgmStart(next, true);
   }
 
-  // NetEase's player for one link row: open it (and only it), or close it again. The
+  // The official video's player for one link row: open it (and only it), or close it again. The
   // frame is somebody else's page, so nothing here can start, stop, skip or quieten it;
   // closing takes the iframe out of the document, which is the only way to silence it.
   function bgmEmbed(id) {
@@ -1144,29 +1210,43 @@
   // The link rows are a region of their own, so that the open iframe is only rebuilt
   // when a player is opened or closed, never because the audio element changed state.
   // The iframe exists only while B.embed names its row: none before a tap, none after 关闭.
-  // sandbox: scripts + its own origin are what the player needs to run and fetch the song;
-  // popups (escaping the sandbox) let its "open in NetEase" links work. It gets no
-  // top-navigation, forms, downloads or modals.
+  // sandbox: scripts + its own origin are what the player needs to run and fetch the video;
+  // popups (escaping the sandbox) let its "watch on the site" links work. It gets no
+  // top-navigation, forms, downloads or modals. `allow` (EMBED_ALLOW) lets it go fullscreen
+  // and play protected media; it is never given autoplay, and no referrer is sent.
+  // Three groups: official videos to play here, songs with an audio card that only
+  // previews unless the listener is signed in to that service, then the rows that only link out.
+  function bgmLinkRow(t) {
+    var open = B.embed === t.id && !!t.embed, name = embedName(t.provider), video = embedKind(t.provider) === "video";
+    var verb = video ? "在这里看" : "在这里听";
+    var tag = !t.embed ? "" : video ? name + "视频" : name + (t.full ? "" : " 试听");
+    var sub = [tag, t.general, t.note, t.credits, t.year].filter(Boolean).join(" · ");
+    return '<li class="t-bgm-item link' + (open ? " on" : "") + '">' +
+      '<div class="t-bgm-pick"><b>' + esc(t.title) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" +
+      (t.embed ? '<button type="button" class="linkbtn t-bgm-here" data-b="embed" data-id="' + esc(t.id) + '" data-fk="bgm-embed-' +
+        esc(t.id) + '" aria-expanded="' + open + '" aria-label="' + (open ? "关闭 " : verb + " ") + esc(t.title) + '">' +
+        (open ? "关闭" : verb) + "</button>" : "") +
+      '<a class="linkbtn" href="' + esc(t.page) + '" target="_blank" rel="noopener noreferrer" aria-label="去网易云听 ' +
+        esc(t.title) + '">' + (t.embed ? "网易云 ↗" : "去网易云听 ↗") + "</a>" +
+      (open ? '<div class="t-bgm-embed ' + (video ? "video" : "audio") + '"><iframe src="' + esc(t.embed) + '" title="' + esc(name) +
+        (video ? "官方视频：" : " 播放器：") + esc(t.title) +
+        '" loading="lazy" referrerpolicy="no-referrer" allow="' + EMBED_ALLOW + '" allowfullscreen sandbox="' + EMBED_SANDBOX +
+        '"></iframe></div>' : "") +
+      "</li>";
+  }
+
   function bgmLinksHTML() {
     if (B.state !== 2 || !B.links.length) return "";
-    var hasEmbed = B.links.some(function (t) { return !!t.embed; });
-    return '<h3 class="t-bgm-group">' + (hasEmbed ? "网易云播放器" : "只能去网易云听") + '</h3>' +
-      (hasEmbed ? '<p class="muted t-bgm-hint">网易云自己的播放器，这里的按钮管不到它。有的歌只给试听或要会员，按了不响请点「去网易云听」。</p>'
-                : '<p class="muted t-bgm-hint">这些歌网易云不让外站播放，点开会跳到网易云。</p>') +
-      '<ul class="t-bgm-items">' + B.links.map(function (t) {
-        var open = B.embed === t.id && !!t.embed;
-        var sub = [t.general, t.note, t.credits, t.year].filter(Boolean).join(" · ");
-        return '<li class="t-bgm-item link' + (open ? " on" : "") + '">' +
-          '<div class="t-bgm-pick"><b>' + esc(t.title) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" +
-          (t.embed ? '<button type="button" class="linkbtn t-bgm-here" data-b="embed" data-id="' + esc(t.id) + '" data-fk="bgm-embed-' +
-            esc(t.id) + '" aria-expanded="' + open + '" aria-label="' + (open ? "关闭 " : "在这里听 ") + esc(t.title) + '">' +
-            (open ? "关闭" : "在这里听") + "</button>" : "") +
-          '<a class="linkbtn" href="' + esc(t.page) + '" target="_blank" rel="noopener noreferrer" aria-label="去网易云听 ' +
-            esc(t.title) + '">去网易云听 ↗</a>' +
-          (open ? '<div class="t-bgm-embed"><iframe src="' + esc(t.embed) + '" title="网易云音乐播放器：' + esc(t.title) +
-            '" loading="lazy" referrerpolicy="no-referrer" sandbox="' + EMBED_SANDBOX + '"></iframe></div>' : "") +
-          "</li>";
-      }).join("") + "</ul>";
+    var video = B.links.filter(function (t) { return t.embed && embedKind(t.provider) === "video"; });
+    var audio = B.links.filter(function (t) { return t.embed && embedKind(t.provider) !== "video"; });
+    var rest = B.links.filter(function (t) { return !t.embed; });
+    var group = function (label, hint, rows) {
+      return rows.length ? '<h3 class="t-bgm-group">' + label + '</h3><p class="muted t-bgm-hint">' + hint + "</p>" +
+        '<ul class="t-bgm-items">' + rows.map(bgmLinkRow).join("") + "</ul>" : "";
+    };
+    return group("官方视频", "点「在这里看」打开官方上传的视频，要在视频里再点一下播放。下面的播放键和音量管不到它，点「关闭」才会停。", video) +
+      group("Spotify 试听", "点「在这里听」打开 Spotify 的播放器。没登录 Spotify 只能试听一小段，登录后才是整首。下面的播放键和音量管不到它，点「关闭」才会停。", audio) +
+      group("只能去网易云听", "这些歌网易云不让外站播放，别的平台也没找到能嵌进来的，点开会跳到网易云。", rest);
   }
 
   // The bar shows once this device is in a room, and stays while a track is loaded.
@@ -1186,7 +1266,7 @@
       : B.state === 1 ? "正在加载曲目…"
       : B.status === "loading" ? "加载中…"
       : B.status === "playing" ? "播放中"
-      : B.embed ? "网易云播放器开着"
+      : B.embed ? "别家的播放器开着，要在它里面点播放"
       : B.status === "paused" ? "已暂停"
       : t && B.failed[t.id] ? "这首暂时放不了"
       : "点 ▶ 播放，只在这部手机上响";
@@ -1259,7 +1339,7 @@
         '<label class="t-bgm-vol"><span>音量</span><input type="range" id="t-bgm-vol" min="0" max="100" step="1" value="' +
           Math.round(B.vol * 100) + '"></label>' +
         '<div class="t-bgm-list"><div class="t-bgm-tracks"></div><div class="t-bgm-links" hidden></div></div>' +
-        '<p class="muted t-bgm-note">音乐直接取自三国杀网页版和网易云音乐，本站不存音频。只在这部手机上响，别人听不到。</p>' +
+        '<p class="muted t-bgm-note">音乐直接取自三国杀网页版和网易云音乐，试听来自 Spotify 上的官方发布，本站不存音频。只在这部手机上响，别人听不到。</p>' +
       "</div>" +
       '<div class="t-bgm-row">' +
         '<button type="button" class="t-bgm-play" data-b="toggle" aria-label="播放背景音乐">▶︎</button>' +
@@ -1325,13 +1405,17 @@
     if (!me().isHost) return "";
     var p = S.phase, main = "";
     if (p === "lobby") {
-      var n = seatedCount(S), m = S.draftMinutes;
-      main = '<span class="t-step">选将时长 ' +
+      var n = seatedCount(S), m = S.draftMinutes, size = S.size;
+      main = '<span class="t-step">人数 ' +
+        '<button type="button" class="chip" data-act="size" data-d="-1" data-fk="size-"' + (size <= 2 ? " disabled" : "") + ' aria-label="减一人">−</button>' +
+        "<b>" + size + " 人</b>" +
+        '<button type="button" class="chip" data-act="size" data-d="1" data-fk="size+"' + (size >= 8 ? " disabled" : "") + ' aria-label="加一人">＋</button></span>' +
+        '<span class="t-step">选将时长 ' +
         '<button type="button" class="chip" data-act="min" data-d="-1" data-fk="min-"' + (m <= 1 ? " disabled" : "") + ' aria-label="减一分钟">−</button>' +
         "<b>" + m + " 分钟</b>" +
         '<button type="button" class="chip" data-act="min" data-d="1" data-fk="min+"' + (m >= 30 ? " disabled" : "") + ' aria-label="加一分钟">＋</button></span>' +
-        '<button type="button" class="t-btn primary" data-act="start" data-fk="start"' + (n === 8 ? "" : " disabled") + ">" +
-        (n === 8 ? "开始" : "开始（还差 " + (8 - n) + " 人）") + "</button>";
+        '<button type="button" class="t-btn primary" data-act="start" data-fk="start"' + (n === size ? "" : " disabled") + ">" +
+        (n === size ? "开始" : "开始（还差 " + (size - n) + " 人）") + "</button>";
     } else if (p === "play") {
       main = '<button type="button" class="t-btn primary" data-act="end" data-fk="end">结束并揭晓</button>';
     } else if (p === "ended") {
@@ -1647,8 +1731,13 @@
       var m = Math.min(30, Math.max(1, S.draftMinutes + (+b.dataset.d)));
       return m === S.draftMinutes ? null : send({ t: "config", draftMinutes: m });
     }
+    if (act === "size") {
+      var size = Math.min(8, Math.max(2, S.size + (+b.dataset.d)));
+      // shrinking below an occupied seat is refused by the server, whose message names the seats
+      return size === S.size ? null : send({ t: "config", size: size });
+    }
     if (act === "start") {
-      return confirmSend("开始报身份？", "8 人已就座。开始后不能再换座位，请先发好实体身份牌。", "开始", { t: "start" });
+      return confirmSend("开始报身份？", S.size + " 人已就座。开始后不能再换座位和改人数，请先发好实体身份牌。", "开始", { t: "start" });
     }
     if (act === "role") { ui.role = b.dataset.role; return render(); }
     if (act === "identity") {

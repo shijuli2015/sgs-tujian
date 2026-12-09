@@ -10,7 +10,7 @@
 // tick(state, ctx) -> same shape, fires the draft deadline.
 // viewFor(state, token, { now, connected }) -> the per-viewer `state` message.
 
-import { ROLES, SEAT_COUNT, judge, fillTimeout } from './rules.js';
+import { ROLES, DEFAULT_SEATS, isRoomSize, judge, fillTimeout } from './rules.js';
 
 export const IDLE_MS = 24 * 60 * 60 * 1000;
 export const DEFAULT_MINUTE_MS = 60 * 1000;
@@ -39,12 +39,26 @@ export function createRoom(code, now) {
     round: 0,
     hostToken: null,
     draftMinutes: 10,
+    size: DEFAULT_SEATS,
     deadline: null,
     lastVerdict: null,
-    seats: Array.from({ length: SEAT_COUNT }, () => null),
+    seats: Array.from({ length: DEFAULT_SEATS }, () => null),
     tokens: [],
     lastActivity: now,
   };
+}
+
+/**
+ * Brings a stored room up to the current shape. Rooms saved before the table
+ * size became configurable have no `size`: they are 8-seat rooms. Returns the
+ * same object when nothing needs changing.
+ */
+export function migrateRoom(room) {
+  if (room === null || typeof room !== 'object') return room;
+  if (isRoomSize(room.size) && room.seats.length === room.size) return room;
+  const size = isRoomSize(room.size) ? room.size : DEFAULT_SEATS;
+  const seats = Array.from({ length: size }, (_, i) => room.seats[i] ?? null);
+  return { ...room, size, seats };
 }
 
 function emptySeat(token, name) {
@@ -72,7 +86,7 @@ function clearGame(seat) {
 const seatIndex = (state, token) =>
   token == null ? -1 : state.seats.findIndex((s) => s !== null && s.token === token);
 const seatedCount = (state) => state.seats.filter((s) => s !== null).length;
-const isSeatNumber = (v) => Number.isInteger(v) && v >= 1 && v <= SEAT_COUNT;
+const isSeatNumber = (state, v) => Number.isInteger(v) && v >= 1 && v <= state.size;
 
 function fail(state, code, detail) {
   return {
@@ -137,6 +151,7 @@ export function reduce(state, token, msg, ctx) {
     return fail(state, 'bad_request');
   }
   const now = ctx.now;
+  state = migrateRoom(state);
   const s = structuredClone(state);
   const events = [];
   let outToken = null;
@@ -168,10 +183,11 @@ export function reduce(state, token, msg, ctx) {
   switch (msg.t) {
     case 'sit': {
       const name = cleanName(msg.name);
-      if (!isSeatNumber(msg.seat) || name === null) return fail(state, 'bad_request');
-      // Seats never change outside the lobby, so an unseated person facing 8
-      // occupied seats is told the room is full whatever the phase.
-      if (me < 0 && seatedCount(s) >= SEAT_COUNT) return fail(state, 'room_full');
+      if (!isSeatNumber(s, msg.seat) || name === null) return fail(state, 'bad_request');
+      // Seats never change outside the lobby, so an unseated person facing a
+      // table whose seats are all occupied is told the room is full whatever
+      // the phase.
+      if (me < 0 && seatedCount(s) >= s.size) return fail(state, 'room_full');
       if (s.phase !== 'lobby') return fail(state, 'wrong_phase');
       const target = msg.seat - 1;
       const occupant = s.seats[target];
@@ -195,17 +211,41 @@ export function reduce(state, token, msg, ctx) {
     }
 
     case 'config': {
-      if (!Number.isInteger(msg.draftMinutes) || msg.draftMinutes < 1 || msg.draftMinutes > 30) {
+      // Either or both of `draftMinutes` and `size`; every field that is
+      // present must be valid, and nothing is applied unless all of it can be.
+      const hasMinutes = msg.draftMinutes !== undefined;
+      const hasSize = msg.size !== undefined;
+      if (!hasMinutes && !hasSize) return fail(state, 'bad_request');
+      if (
+        hasMinutes &&
+        (!Number.isInteger(msg.draftMinutes) || msg.draftMinutes < 1 || msg.draftMinutes > 30)
+      ) {
         return fail(state, 'bad_request');
       }
+      if (hasSize && !isRoomSize(msg.size)) return fail(state, 'bad_request');
       if (s.phase !== 'lobby') return fail(state, 'wrong_phase');
       if (!isHost) return fail(state, 'not_host');
-      s.draftMinutes = msg.draftMinutes;
+      if (hasSize && msg.size !== s.size) {
+        const blocking = [];
+        for (let i = msg.size; i < s.seats.length; i += 1) {
+          if (s.seats[i] !== null) blocking.push(i + 1);
+        }
+        if (blocking.length > 0) {
+          return fail(
+            state,
+            'bad_request',
+            `要改为 ${msg.size} 人，请先让 ${blocking.join('、')} 号位离座`,
+          );
+        }
+        s.seats = Array.from({ length: msg.size }, (_, i) => s.seats[i] ?? null);
+        s.size = msg.size;
+      }
+      if (hasMinutes) s.draftMinutes = msg.draftMinutes;
       return ok();
     }
 
     case 'kick': {
-      if (!isSeatNumber(msg.seat)) return fail(state, 'bad_request');
+      if (!isSeatNumber(s, msg.seat)) return fail(state, 'bad_request');
       if (s.phase !== 'lobby') return fail(state, 'wrong_phase');
       if (!isHost) return fail(state, 'not_host');
       if (s.seats[msg.seat - 1] !== null) vacate(s, msg.seat - 1);
@@ -215,7 +255,7 @@ export function reduce(state, token, msg, ctx) {
     case 'start': {
       if (s.phase !== 'lobby') return fail(state, 'wrong_phase');
       if (!isHost) return fail(state, 'not_host');
-      if (seatedCount(s) !== SEAT_COUNT) return fail(state, 'bad_request', '需要 8 人就座才能开始');
+      if (seatedCount(s) !== s.size) return fail(state, 'bad_request', `需要 ${s.size} 人就座才能开始`);
       enterIdentity(s);
       s.lastVerdict = null;
       return ok();
@@ -356,6 +396,7 @@ function enterIdentity(s) {
 
 /** Fires the draft deadline if it has passed. Called from the alarm. */
 export function tick(state, ctx) {
+  state = migrateRoom(state);
   if (state.phase !== 'draft' || state.deadline === null || ctx.now < state.deadline) {
     return { state, changed: false, token: null, events: [] };
   }
@@ -385,6 +426,7 @@ export function isExpired(state, now) {
  * the viewer's own. `connected` is a Set of tokens with a live socket.
  */
 export function viewFor(state, token, { now, connected }) {
+  state = migrateRoom(state);
   const me = seatIndex(state, token);
   const mine = me >= 0 ? state.seats[me] : null;
   const settled = state.phase === 'play' || state.phase === 'ended';
@@ -428,6 +470,7 @@ export function viewFor(state, token, { now, connected }) {
     round: state.round,
     hostSeat: hostIdx >= 0 ? hostIdx + 1 : null,
     draftMinutes: state.draftMinutes,
+    size: state.size,
     deadline: state.phase === 'draft' ? state.deadline : null,
     now,
     progress: {

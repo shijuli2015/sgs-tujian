@@ -12,6 +12,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Harness, PASS_LAYOUT, SPLIT_LAYOUT, INVALID_LAYOUT, slugs } from './helpers.js';
+import { reduce } from '../src/machine.js';
 
 const ROLE_STRINGS = ['zhu', 'zhong', 'nei', 'fan'];
 
@@ -66,8 +67,10 @@ function assertNoLeak(state, viewerToken, msg, universe, label) {
     assert.equal(n, allowed, `${label}: role "${role}" appears ${n}x, allowed ${allowed} (phase ${phase})`);
   }
 
-  // 4. structure: candidates only ever live in `you`
+  // 4. structure: candidates only ever live in `you`; one entry per seat of the table
   if (msg.t === 'state') {
+    assert.equal(msg.size, state.size, `${label}: size`);
+    assert.equal(msg.seats.length, state.size, `${label}: seats length`);
     for (const s of msg.seats) {
       assert.equal('candidates' in s, false, `${label}: candidates inside seats`);
       assert.equal('token' in s, false, `${label}: token inside seats`);
@@ -238,6 +241,115 @@ test('full game walk: no message to any connection leaks unrevealed data', () =>
   assert.ok(stats.checked > 800, `only ${stats.checked} messages checked`);
 });
 
+// Tables below 8 are not checked, so a game can run with no zhu or several.
+const NO_ZHU_5 = ['zhong', 'nei', 'fan', 'fan', 'zhong'];
+const TWO_ZHU_6 = ['zhu', 'zhong', 'nei', 'zhu', 'fan', 'fan'];
+const ONE_ZHU_3 = ['fan', 'nei', 'zhu'];
+const ALL_ZHU_2 = ['zhu', 'zhu'];
+
+for (const [name, layout, zhuSeats] of [
+  ['size 5, nobody is zhu', NO_ZHU_5, []],
+  ['size 6, two zhu', TWO_ZHU_6, [1, 4]],
+  ['size 3, one zhu', ONE_ZHU_3, [3]],
+  ['size 2, both zhu', ALL_ZHU_2, [1, 2]],
+]) {
+  test(`full game walk at ${name}: nothing unrevealed leaks`, () => {
+    const n = layout.length;
+    const h = new Harness();
+    const { stats, typed } = instrument(h);
+
+    // --- lobby: the room starts at 8 seats, the host shrinks it, then it fills up
+    const p = [];
+    for (let i = 1; i <= n; i += 1) {
+      const c = h.connect();
+      h.send(c, { t: 'sit', seat: i, name: `P${i}` });
+      p.push(c);
+      if (i === 1) {
+        assert.equal(h.send(c, { t: 'config', size: 1 }).error.code, 'bad_request');
+        assert.equal(h.send(c, { t: 'config', size: n, draftMinutes: 3 }).error, null);
+      }
+    }
+    const extra = h.connect();
+    assert.equal(h.send(extra, { t: 'sit', seat: 1, name: 'late' }).error.code, 'room_full');
+    assert.equal(h.send(extra, { t: 'sit', seat: n + 1, name: 'late' }).error.code, 'bad_request');
+    assert.equal(h.send(p[n - 1], { t: 'config', size: 8 }).error.code, 'not_host');
+    h.send(p[0], { t: 'start' });
+
+    // --- identity: no check below 8, the last submission passes; a reconnect on the way
+    h.send(p[0], { t: 'identity', role: layout[0] });
+    assert.equal(h.send(p[0], { t: 'identity', role: 'nei' }).error.code, 'already_submitted');
+    p[0].closed = true;
+    p[0] = h.connect(p[0].token);
+    for (let i = 1; i < n; i += 1) h.send(p[i], { t: 'identity', role: layout[i] });
+    assert.equal(h.state.lastVerdict, 'pass');
+    assert.equal(h.state.phase, 'draft');
+    assert.equal(h.state.round, 1);
+
+    // exactly the submitted zhu seats are public, to players and to the outsider alike
+    for (const [i, c] of [...p, extra].entries()) {
+      const shown = h.view(c).seats.filter((s) => s.role !== null && s.seat !== i + 1).map((s) => s.seat);
+      assert.deepEqual(shown, zhuSeats.filter((z) => z !== i + 1), `viewer ${i + 1}`);
+    }
+
+    // --- draft: candidates typed one at a time; seat 1 locks; the last seat types nothing
+    for (let i = 0; i < n - 1; i += 1) {
+      const list = slugs(i + 1).slice(0, i === 1 ? 1 : 5);
+      typed(i + 1, list);
+      for (let k = 1; k <= list.length; k += 1) h.send(p[i], { t: 'candidates', list: list.slice(0, k) });
+    }
+    h.send(p[0], { t: 'lock', main: slugs(1)[0], backup: slugs(1)[1] });
+    assert.equal(h.send(p[0], { t: 'candidates', list: [] }).error.code, 'locked');
+    assert.equal(h.send(p[1], { t: 'lock', main: slugs(1)[0], backup: slugs(2)[0] }).error.code, 'invalid_pick');
+    p[1].closed = true;
+    p[1] = h.connect(p[1].token);
+    const late = h.connect();
+    assert.equal(h.send(late, { t: 'candidates', list: ['a'] }).error.code, 'not_seated');
+    assert.equal(h.send(p[0], { t: 'config', size: 8 }).error.code, 'wrong_phase');
+
+    // --- deadline
+    h.now = h.state.deadline + 5;
+    assert.equal(h.tick().changed, true);
+    assert.equal(h.state.phase, 'play');
+    assert.equal(h.state.seats[n - 1].main, null);
+
+    // --- play: deploy, a refused deploy, a voice line, reconnect
+    h.send(p[0], { t: 'deploy' });
+    assert.equal(h.send(p[n - 1], { t: 'deploy' }).error.code, 'invalid_pick');
+    const hidden = reduce(h.state, p[1].token, { t: 'say', general: 'nope', skill: 's', text: 't' }, h.ctx());
+    assert.equal(hidden.events[0].msg.code, 'invalid_pick');
+    p[n - 1].closed = true;
+    p[n - 1] = h.connect(p[n - 1].token);
+
+    // --- ended, again (all lock this time), reset, and one more start
+    h.send(p[0], { t: 'end' });
+    assert.equal(h.state.phase, 'ended');
+    p[1].closed = true;
+    p[1] = h.connect(p[1].token);
+    h.send(p[0], { t: 'again' });
+    h.submitRoles(p, [...layout].reverse());
+    assert.equal(h.state.phase, 'draft');
+    for (let i = 0; i < n; i += 1) {
+      const list = [1, 2, 3].map((k) => `g2-s${i + 1}-pick${k}-x`);
+      typed(i + 1, list);
+      h.send(p[i], { t: 'candidates', list });
+      h.send(p[i], { t: 'lock', main: list[1], backup: list[2] });
+    }
+    assert.equal(h.state.phase, 'play');
+    h.send(p[n - 1], { t: 'deploy' });
+    h.send(p[0], { t: 'reset' });
+    assert.equal(h.state.phase, 'lobby');
+    assert.equal(h.state.size, n);
+    h.send(p[0], { t: 'start' });
+    h.submitRoles(p, layout);
+    h.send(p[0], { t: 'reset' });
+
+    for (const phase of ['lobby', 'identity', 'draft', 'play', 'ended']) {
+      assert.ok((stats.byPhase[phase] ?? 0) >= 2 * n, `too few messages checked in ${phase}`);
+    }
+    assert.ok(stats.checked > 40 * n, `only ${stats.checked} messages checked`);
+  });
+}
+
 test('every single-action successor of every walk state is leak-free for every viewer', () => {
   // A second, broader pass: at many points of a game, try every action from
   // every seat (most are rejected) and check whatever comes back.
@@ -246,6 +358,8 @@ test('every single-action successor of every walk state is leak-free for every v
     { t: 'sit', seat: 1, name: 'Z' },
     { t: 'leave' },
     { t: 'config', draftMinutes: 2 },
+    { t: 'config', size: 8 },
+    { t: 'config', size: 2 },
     { t: 'kick', seat: 3 },
     { t: 'start' },
     { t: 'identity', role: 'nei' },
@@ -256,64 +370,73 @@ test('every single-action successor of every walk state is leak-free for every v
     { t: 'again' },
     { t: 'reset' },
   ];
-  const stages = [
-    (h) => h.seatEight(),
-    (h) => {
-      const p = h.seatEight();
-      h.send(p[0], { t: 'start' });
-      for (let i = 0; i < 7; i += 1) h.send(p[i], { t: 'identity', role: PASS_LAYOUT[i] });
-      return p;
-    },
-    (h) => {
-      const p = h.toDraft();
-      for (let i = 0; i < 6; i += 1) h.send(p[i], { t: 'candidates', list: slugs(i + 1) });
-      for (let i = 0; i < 3; i += 1) h.send(p[i], { t: 'lock', main: slugs(i + 1)[0], backup: slugs(i + 1)[1] });
-      return p;
-    },
-    (h) => {
-      const p = h.toPlay();
-      h.send(p[2], { t: 'deploy' });
-      return p;
-    },
-    (h) => {
-      const p = h.toPlay();
-      h.send(p[0], { t: 'end' });
-      return p;
-    },
-  ];
-  let total = 0;
-  for (const stage of stages) {
-    for (let actor = 0; actor <= 8; actor += 1) {
-      for (const probe of probes) {
-        const h = new Harness();
-        const p = stage(h);
-        const ninth = h.connect();
-        const { stats, typed } = instrument(h);
-        for (let i = 1; i <= 8; i += 1) typed(i, slugs(i));
-        if (actor < 8) typed(actor + 1, ['probe-a-x', 'probe-b-x']);
-        const who = actor < 8 ? p[actor] : ninth;
-        h.send(who, probe);
-        // also the deadline, where relevant
-        if (h.state.phase === 'draft') {
-          h.now = h.state.deadline;
-          h.tick();
+  // The same sweep at 8 (checked table), at 5 with no zhu at all, and at 6
+  // with two zhu (tables below 8 are not checked, so both get through).
+  const layouts = [PASS_LAYOUT, NO_ZHU_5, TWO_ZHU_6];
+  const stagesFor = (layout) => {
+    const n = layout.length;
+    return [
+      (h) => h.seatAll(n),
+      (h) => {
+        const p = h.seatAll(n);
+        h.send(p[0], { t: 'start' });
+        for (let i = 0; i < n - 1; i += 1) h.send(p[i], { t: 'identity', role: layout[i] });
+        return p;
+      },
+      (h) => {
+        const p = h.toDraft(layout);
+        for (let i = 0; i < n - 2; i += 1) h.send(p[i], { t: 'candidates', list: slugs(i + 1) });
+        for (let i = 0; i < 3; i += 1) h.send(p[i], { t: 'lock', main: slugs(i + 1)[0], backup: slugs(i + 1)[1] });
+        return p;
+      },
+      (h) => {
+        const p = h.toPlay(layout);
+        h.send(p[2], { t: 'deploy' });
+        return p;
+      },
+      (h) => {
+        const p = h.toPlay(layout);
+        h.send(p[0], { t: 'end' });
+        return p;
+      },
+    ];
+  };
+  for (const layout of layouts) {
+    const n = layout.length;
+    let total = 0;
+    for (const stage of stagesFor(layout)) {
+      for (let actor = 0; actor <= n; actor += 1) {
+        for (const probe of probes) {
+          const h = new Harness();
+          const p = stage(h);
+          const extra = h.connect();
+          const { stats, typed } = instrument(h);
+          for (let i = 1; i <= n; i += 1) typed(i, slugs(i));
+          if (actor < n) typed(actor + 1, ['probe-a-x', 'probe-b-x']);
+          const who = actor < n ? p[actor] : extra;
+          h.send(who, probe);
+          // also the deadline, where relevant
+          if (h.state.phase === 'draft') {
+            h.now = h.state.deadline;
+            h.tick();
+          }
+          // and a final look from everybody
+          for (const c of [...p, extra]) {
+            assertNoLeak(h.state, c.token, h.view(c), instrumentUniverse(n, actor), 'final view');
+          }
+          total += stats.checked;
         }
-        // and a final look from everybody
-        for (const c of [...p, ninth]) {
-          assertNoLeak(h.state, c.token, h.view(c), instrumentUniverse(typed, actor), 'final view');
-        }
-        total += stats.checked;
       }
     }
+    assert.ok(total > 600, `size ${n}: only ${total} messages checked`);
   }
-  assert.ok(total > 1000, `only ${total} messages checked`);
 });
 
 // Rebuilds the slug universe used in the broad pass for the final-view check.
-function instrumentUniverse(_typed, actor) {
+function instrumentUniverse(n, actor) {
   const u = new Map();
-  for (let i = 1; i <= 8; i += 1) u.set(i, new Set(slugs(i)));
-  if (actor < 8) {
+  for (let i = 1; i <= n; i += 1) u.set(i, new Set(slugs(i)));
+  if (actor < n) {
     u.get(actor + 1).add('probe-a-x');
     u.get(actor + 1).add('probe-b-x');
   }
