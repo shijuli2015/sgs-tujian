@@ -1,4 +1,4 @@
-// General detail page: show each skill's voice lines (data/lines.json) under the skill text.
+// General detail page: show the general's voice lines (data/lines.json) in a panel of their own after the skills.
 // Self-contained on purpose (own styles, own fetch): detail pages are prebuilt and may carry an
 // older style.css, so nothing here depends on rules added to it later.
 (function () {
@@ -14,7 +14,8 @@
     ".vl button{flex:none;font:inherit;font-size:.85em;line-height:1.4;padding:0 8px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;opacity:.7;cursor:pointer}" +
     ".vl button:hover,.vl button[aria-pressed=true]{opacity:1}" +
     ".vl .vl-d{flex:none;font-size:.78em;padding:0 6px;border:1px dashed currentColor;border-radius:99px;opacity:.6}" +
-    ".vl-death h3{font-size:1em;margin:0}.vl-err{font-size:.85em;opacity:.7;margin-left:6px}";
+    ".vl-panel{margin-top:14px}.vl-row{display:flex;gap:12px;padding:6px 0;border-top:1px dashed rgba(128,128,128,.3)}.vl-row:first-of-type{border-top:0}" +
+    ".vl-n{flex:none;width:4.5em;font-weight:600;padding-top:3px}.vl-row .vl{margin:0;flex:1;min-width:0}.vl-err{font-size:.85em;opacity:.7;margin-left:6px}";
   var player = null, playing = null;
   function stop() {
     if (player) { player.pause(); player = null; }
@@ -34,16 +35,21 @@
     var st = document.createElement("style");
     st.textContent = css;
     document.head.appendChild(st);
-    var skills = e.skills || {}, bare = {};
+    // One separate panel after the skill list: a row per skill, in the page's skill order.
+    var skills = e.skills || {}, bare = {}, rows = [];
     Object.keys(skills).forEach(function (k) { bare[k.split(" ").pop()] = skills[k]; });   // "A 智迟" on a skill card
     Array.prototype.forEach.call(box.querySelectorAll(".skill"), function (sec) {
       var n = sec.querySelector(".skill-name"), name = n ? n.textContent.trim() : "";
       var lines = skills[name] || bare[name.split(" ").pop()];
-      if (Array.isArray(lines) && lines.length) sec.insertAdjacentHTML("beforeend", listHTML(lines));
+      if (Array.isArray(lines) && lines.length) rows.push('<div class="vl-row"><div class="vl-n">' + esc(name) + "</div>" + listHTML(lines) + "</div>");
     });
-    if (Array.isArray(e.death) && e.death.length) {
-      box.insertAdjacentHTML("beforeend", '<section class="skill vl-death"><h3><span class="skill-name">阵亡</span></h3>' + listHTML(e.death) + "</section>");
-    }
+    if (Array.isArray(e.death) && e.death.length) rows.push('<div class="vl-row"><div class="vl-n">阵亡</div>' + listHTML(e.death) + "</div>");
+    if (!rows.length) return;
+    var panel = document.createElement("div");
+    panel.className = "skills vl-panel";
+    panel.innerHTML = '<section class="skill"><h3><span class="skill-name">台词</span></h3>' + rows.join("") + "</section>";
+    box.parentNode.insertBefore(panel, box.nextSibling);
+    box = panel;
     box.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest(".vl button") : null;
       if (!b) return;
