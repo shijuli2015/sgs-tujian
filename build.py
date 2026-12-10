@@ -640,8 +640,9 @@ def publish_lines(out: Path, src: Path = LINES) -> None:
 
     n_skin = overlay(src.parent / "skins.json", False, False)
     n_draft = sum(overlay(f, True, True) for f in sorted((src.parent / "drafts").glob("part-*.json")))
+    n_manual = overlay(src.parent / "manual.json", False, False)   # lines the site owner asked for by name
     n_custom = overlay(src.parent / "custom.json", False, False)
-    print(f"lines: overlays applied to {n_skin} skills from skins, {n_draft} drafted, {n_custom} corrected")
+    print(f"lines: overlays applied to {n_skin} skills from skins, {n_draft} drafted, {n_manual} named by hand, {n_custom} corrected")
     review = ROOT / "templates" / "lines_review.html"
     if review.exists():
         (out / "lines").mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,123 @@
+{
+ "_note": "用户点名指定的台词（2026-12-09）。发布时排在皮肤台词和初稿之后、校对页导出的 custom.json 之前。音频地址均经 HEAD 确认存在；没有 audio 的是找不到可用文件，只发文字。陈宫用的是 chengong02 目录（chengong01 下的文件不存在），文字与声音是否对应没有听过。",
+ "chen-gong-yzej": {
+  "skills": {
+   "明策": [
+    {
+     "text": "如此，霸业可图也。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_MingCe_01.mp3"
+    },
+    {
+     "text": "如此，一击可擒也。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_MingCe_02.mp3"
+    }
+   ],
+   "智迟": [
+    {
+     "text": "如今之计，唯有退守，再做决断。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_01.mp3"
+    },
+    {
+     "text": "若吾早知如此……",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_02.mp3"
+    }
+   ]
+  }
+ },
+ "mo-cao-cao-sg": {
+  "skills": {
+   "A 智迟": [
+    {
+     "text": "如今之计，唯有退守，再做决断。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_01.mp3"
+    },
+    {
+     "text": "若吾早知如此……",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_02.mp3"
+    }
+   ],
+   "7 矢北": [
+    {
+     "text": "矢志于北，尽忠于国！"
+    },
+    {
+     "text": "命系袁氏，一心向北。"
+    }
+   ]
+  }
+ },
+ "li-ru-fdgs": {
+  "skills": {
+   "绝策": [
+    {
+     "text": "无用之人，死！"
+    },
+    {
+     "text": "哼！你走投无路了。"
+    }
+   ],
+   "焚城": [
+    {
+     "text": "我得不到的，你们也别想得到！"
+    },
+    {
+     "text": "让这一切都灰飞烟灭吧！哼哼哼哼……"
+    }
+   ],
+   "灭计": [
+    {
+     "text": "你能逃得出我的手掌心吗？"
+    },
+    {
+     "text": "宁错杀，毋放过。"
+    }
+   ]
+  }
+ },
+ "ju-shou-ldty": {
+  "skills": {
+   "矢北": [
+    {
+     "text": "矢志于北，尽忠于国！"
+    },
+    {
+     "text": "命系袁氏，一心向北。"
+    }
+   ]
+  }
+ },
+ "he-qi-jnk": {
+  "skills": {
+   "短兵": [
+    {
+     "text": "众将官，短刀出鞘！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dingfeng04/DingFeng_DuanBing_01.mp3"
+    },
+    {
+     "text": "短兵轻甲，也可取汝性命！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dingfeng04/DingFeng_DuanBing_02.mp3"
+    }
+   ],
+   "英姿": [
+    {
+     "text": "哈哈哈哈！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhouyu01/ZhouYu_YingZi_01.mp3"
+    },
+    {
+     "text": "汝等（给我）看好了！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhouyu01/ZhouYu_YingZi_02.mp3"
+    }
+   ],
+   "奋威": [
+    {
+     "text": "奋勇当先，威名远扬！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/ganningpo01/GanNingPo_FenWei_01.mp3"
+    },
+    {
+     "text": "哼！敢欺我东吴无人。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/ganningpo01/GanNingPo_FenWei_02.mp3"
+    }
+   ]
+  }
+ }
+}
