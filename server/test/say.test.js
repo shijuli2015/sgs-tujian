@@ -44,7 +44,7 @@ test('say: hidden backup is refused until deployed, then allowed', () => {
   let r = room.step(room.tokens[2], { t: 'say', general: 'b2', skill: 's', text: 't' });
   assert.equal(r.events[0].msg.code, 'invalid_pick');
   assert.equal(r.events[0].to, 'self');
-  room.step(room.tokens[2], { t: 'deploy' });
+  room.step(room.tokens[2], { t: 'die', killer: null });
   r = room.step(room.tokens[2], { t: 'say', general: 'b2', skill: 's', text: 't' });
   assert.equal(r.events[0].msg.t, 'said');
 });

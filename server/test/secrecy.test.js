@@ -6,7 +6,9 @@
 //   - a slug belonging to another seat may appear only if it is that seat's
 //     main (play/ended) or that seat's backup (deployed, or ended);
 //   - a role string may appear exactly as many times as the viewer is
-//     entitled to (own role, public zhu after pass, everything when ended);
+//     entitled to (own role, public zhu after pass, a seat that died or
+//     killed another seat during play, everything when ended); a table of 8
+//     also carries the two quota keys "zhu" and "fan" once each;
 //   - no other connection's token ever appears.
 
 import { test } from 'node:test';
@@ -61,7 +63,10 @@ function assertNoLeak(state, viewerToken, msg, universe, label) {
         if (idx === viewerSeat) allowed += 2; // you.role + own seat entry
         else if (ended) allowed += 1;
         else if (zhuPublic && role === 'zhu') allowed += 1;
+        else if (settled && seat.revealed) allowed += 1;
       });
+      // the keys of the public `quota: { zhu, fan }` at a table of 8
+      if (state.quota !== null && (role === 'zhu' || role === 'fan')) allowed += 1;
     }
     const n = countOf(json, `"${role}"`);
     assert.equal(n, allowed, `${label}: role "${role}" appears ${n}x, allowed ${allowed} (phase ${phase})`);
@@ -77,6 +82,8 @@ function assertNoLeak(state, viewerToken, msg, universe, label) {
       assert.equal('locked' in s, false, `${label}: per-seat locked flag`);
     }
     assert.equal(countOf(json, 'candidates'), 1, `${label}: candidates key count`);
+    assert.deepEqual(msg.quota, state.quota, `${label}: quota`);
+    assert.equal(countOf(json, '"revealed"'), 0, `${label}: internal flag`);
     assert.equal('hostToken' in msg, false);
     assert.equal('tokens' in msg, false);
   }
@@ -129,7 +136,7 @@ test('the oracle itself catches leaks', () => {
 
 test('full game walk: no message to any connection leaks unrevealed data', () => {
   const h = new Harness();
-  const { stats, typed } = instrument(h);
+  const { universe, stats, typed } = instrument(h);
 
   // --- lobby: 8 players, one observer who can never sit
   const p = h.seatEight();
@@ -193,13 +200,45 @@ test('full game walk: no message to any connection leaks unrevealed data', () =>
   assert.equal(h.state.seats[5].backup, null);
   assert.equal(h.state.seats[7].main, null);
 
-  // --- play: three deploys (one refused: no backup), reconnects
-  h.send(p[0], { t: 'deploy' });
-  h.send(p[3], { t: 'deploy' });
-  assert.equal(h.send(p[5], { t: 'deploy' }).error.code, 'invalid_pick');
+  // --- play: at 8 the old `deploy` is refused; deaths bring backups on by
+  // themselves or put the seat out, and reveal the dead seat plus its killer;
+  // the host undoes two; reconnects on the way
+  assert.equal(h.send(p[0], { t: 'deploy' }).error.code, 'use_die');
+  assert.equal(h.send(p[0], { t: 'die', killer: 2 }).error, null); // backup on, seats 1 and 2 revealed
+  assert.equal(h.send(p[3], { t: 'die', killer: null }).error, null); // backup on, seat 4 revealed
+  assert.equal(h.state.seats[2].revealed, false);
+  assert.equal(h.send(p[5], { t: 'die', killer: 7 }).error, null); // no backup: out, 6 and 7 revealed
+  assert.equal(h.state.seats[5].out, true);
   p[6].closed = true;
-  h.send(p[1], { t: 'deploy' });
+  assert.equal(h.send(p[1], { t: 'die', killer: 2 }).error, null); // own seat = no killer; fan quota now 0
   p[6] = h.connect(p[6].token);
+  assert.equal(h.send(p[7], { t: 'die', killer: 5 }).error, null); // out, 8 and 5 revealed
+  assert.equal(h.send(p[4], { t: 'revive', seat: 8 }).error.code, 'not_host');
+  assert.equal(h.send(p[0], { t: 'revive', seat: 8 }).error, null);
+  assert.equal(h.send(p[0], { t: 'revive', seat: 4 }).error, null);
+  assert.equal(h.send(p[0], { t: 'die', killer: null }).error, null); // backup already used: out
+  assert.equal(h.state.seats[0].out, true);
+  assert.deepEqual(h.state.quota, { zhu: 1, fan: 1 });
+  assert.deepEqual(h.state.seats.map((x) => x.revealed), [true, true, false, true, true, true, true, true]);
+
+  // --- the host turns the table (old seat 3 becomes seat 1) and later turns
+  // it back: the oracle's record of who typed what turns with it, and
+  // nothing new may show
+  const turn = (from) => {
+    const moved = new Map();
+    for (const [seatNo, set] of universe) moved.set(((seatNo - from + 8) % 8) + 1, set);
+    universe.clear();
+    for (const [seatNo, set] of moved) universe.set(seatNo, set);
+    assert.equal(h.send(p[0], { t: 'rotate', first: from }).error, null);
+  };
+  turn(3);
+  assert.equal(h.view(p[2]).you.seat, 1);
+  assert.equal(h.view(p[0]).you.seat, 7);
+  assert.equal(h.send(p[2], { t: 'die', killer: 2 }).error, null); // old seat 3 by old seat 4
+  p[4].closed = true;
+  p[4] = h.connect(p[4].token);
+  turn(7);
+  assert.equal(h.view(p[0]).you.seat, 1);
   assert.equal(h.send(p[4], { t: 'end' }).error.code, 'not_host');
 
   // --- ended, then a second game where all 8 lock
@@ -223,7 +262,7 @@ test('full game walk: no message to any connection leaks unrevealed data', () =>
     h.send(p[i], { t: 'lock', main: list[1], backup: list[2] });
   }
   assert.equal(h.state.phase, 'play');
-  h.send(p[7], { t: 'deploy' });
+  assert.equal(h.send(p[7], { t: 'die', killer: 3 }).error, null);
 
   // --- reset in the middle of play, back to the lobby, and start once more
   h.send(p[0], { t: 'reset' });
@@ -312,9 +351,11 @@ for (const [name, layout, zhuSeats] of [
     assert.equal(h.state.phase, 'play');
     assert.equal(h.state.seats[n - 1].main, null);
 
-    // --- play: deploy, a refused deploy, a voice line, reconnect
+    // --- play: deploy, a refused deploy, a death with a killer, a voice line, reconnect
     h.send(p[0], { t: 'deploy' });
     assert.equal(h.send(p[n - 1], { t: 'deploy' }).error.code, 'invalid_pick');
+    assert.equal(h.send(p[n - 1], { t: 'die', killer: 1 }).error, null);
+    assert.equal(h.state.quota, null);
     const hidden = reduce(h.state, p[1].token, { t: 'say', general: 'nope', skill: 's', text: 't' }, h.ctx());
     assert.equal(hidden.events[0].msg.code, 'invalid_pick');
     p[n - 1].closed = true;
@@ -336,6 +377,7 @@ for (const [name, layout, zhuSeats] of [
     }
     assert.equal(h.state.phase, 'play');
     h.send(p[n - 1], { t: 'deploy' });
+    assert.equal(h.send(p[0], { t: 'die', killer: n }).error, null);
     h.send(p[0], { t: 'reset' });
     assert.equal(h.state.phase, 'lobby');
     assert.equal(h.state.size, n);
@@ -366,6 +408,13 @@ test('every single-action successor of every walk state is leak-free for every v
     { t: 'candidates', list: ['probe-a-x', 'probe-b-x'] },
     { t: 'lock', main: 'probe-a-x', backup: 'probe-b-x' },
     { t: 'deploy' },
+    { t: 'die', killer: null },
+    { t: 'die', killer: 2 },
+    { t: 'die', killer: 1 },
+    { t: 'revive', seat: 3 },
+    { t: 'revive', seat: 1 },
+    { t: 'rotate', first: 1 },
+    { t: 'rotate', first: 9 },
     { t: 'end' },
     { t: 'again' },
     { t: 'reset' },
@@ -391,7 +440,9 @@ test('every single-action successor of every walk state is leak-free for every v
       },
       (h) => {
         const p = h.toPlay(layout);
-        h.send(p[2], { t: 'deploy' });
+        // seat 3 dies by seat 4's hand and brings on the backup
+        const r = h.send(p[2], { t: 'die', killer: 4 });
+        if (r.error) throw new Error(`die failed: ${r.error.code}`);
         return p;
       },
       (h) => {

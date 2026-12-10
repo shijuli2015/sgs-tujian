@@ -10,7 +10,7 @@
 // tick(state, ctx) -> same shape, fires the draft deadline.
 // viewFor(state, token, { now, connected }) -> the per-viewer `state` message.
 
-import { ROLES, DEFAULT_SEATS, isRoomSize, judge, fillTimeout } from './rules.js';
+import { ROLES, DEFAULT_SEATS, isRoomSize, judge, fillTimeout, freshQuota, quotaKey } from './rules.js';
 
 export const IDLE_MS = 24 * 60 * 60 * 1000;
 export const DEFAULT_MINUTE_MS = 60 * 1000;
@@ -30,6 +30,9 @@ const MSG = {
   already_submitted: '本轮已提交身份，不能修改',
   locked: '选将已锁定，不能修改',
   invalid_pick: '登场与备用必须从自己的候选中选择，且不能相同',
+  is_out: '你已出局',
+  use_die: '8 人局换将有名额限制，请点「阵亡」来换上备用武将',
+  no_death: '该座位没有可以撤销的阵亡',
 };
 
 export function createRoom(code, now) {
@@ -42,6 +45,7 @@ export function createRoom(code, now) {
     size: DEFAULT_SEATS,
     deadline: null,
     lastVerdict: null,
+    quota: freshQuota(DEFAULT_SEATS),
     seats: Array.from({ length: DEFAULT_SEATS }, () => null),
     tokens: [],
     lastActivity: now,
@@ -50,15 +54,35 @@ export function createRoom(code, now) {
 
 /**
  * Brings a stored room up to the current shape. Rooms saved before the table
- * size became configurable have no `size`: they are 8-seat rooms. Returns the
- * same object when nothing needs changing.
+ * size became configurable have no `size`: they are 8-seat rooms. Rooms saved
+ * before deaths were tracked have no `quota` and their seats have no
+ * `mainDead` / `out` / `revealed`: nobody has died, and a table of 8 has its
+ * full quota (a backup deployed under the old rules is left as it is and does
+ * not count against the quota). Returns the same object when nothing needs
+ * changing.
  */
 export function migrateRoom(room) {
   if (room === null || typeof room !== 'object') return room;
-  if (isRoomSize(room.size) && room.seats.length === room.size) return room;
+  const sizeOk = isRoomSize(room.size) && room.seats.length === room.size;
   const size = isRoomSize(room.size) ? room.size : DEFAULT_SEATS;
-  const seats = Array.from({ length: size }, (_, i) => room.seats[i] ?? null);
-  return { ...room, size, seats };
+  const quotaOk = size === DEFAULT_SEATS ? validQuota(room.quota) : room.quota === null;
+  const seatsOk = room.seats.every(
+    (x) =>
+      x === null ||
+      (typeof x.mainDead === 'boolean' && typeof x.out === 'boolean' && typeof x.revealed === 'boolean'),
+  );
+  if (sizeOk && quotaOk && seatsOk) return room;
+  const seats = Array.from({ length: size }, (_, i) => {
+    const x = room.seats[i] ?? null;
+    if (x === null) return null;
+    return { ...x, mainDead: x.mainDead === true, out: x.out === true, revealed: x.revealed === true };
+  });
+  return { ...room, size, quota: quotaOk ? room.quota : freshQuota(size), seats };
+}
+
+function validQuota(q) {
+  const ok = (v) => Number.isInteger(v) && v >= 0 && v <= 2;
+  return q !== null && typeof q === 'object' && ok(q.zhu) && ok(q.fan);
 }
 
 function emptySeat(token, name) {
@@ -71,6 +95,9 @@ function emptySeat(token, name) {
     backup: null,
     locked: false,
     deployed: false,
+    mainDead: false,
+    out: false,
+    revealed: false,
   };
 }
 
@@ -81,6 +108,9 @@ function clearGame(seat) {
   seat.backup = null;
   seat.locked = false;
   seat.deployed = false;
+  seat.mainDead = false;
+  seat.out = false;
+  seat.revealed = false;
 }
 
 const seatIndex = (state, token) =>
@@ -239,6 +269,7 @@ export function reduce(state, token, msg, ctx) {
         }
         s.seats = Array.from({ length: msg.size }, (_, i) => s.seats[i] ?? null);
         s.size = msg.size;
+        s.quota = freshQuota(s.size);
       }
       if (hasMinutes) s.draftMinutes = msg.draftMinutes;
       return ok();
@@ -315,10 +346,76 @@ export function reduce(state, token, msg, ctx) {
     case 'deploy': {
       if (s.phase !== 'play') return fail(state, 'wrong_phase');
       if (me < 0) return fail(state, 'not_seated');
+      // A table of 8 has a quota of backups per team, which only `die` keeps.
+      if (s.quota !== null) return fail(state, 'use_die');
       const seat = s.seats[me];
+      if (seat.out) return fail(state, 'is_out');
       if (seat.backup === null) return fail(state, 'invalid_pick', '没有备用武将可以上场');
       if (seat.deployed) return { state, changed: false, token: null, events: [] };
       seat.deployed = true;
+      return ok();
+    }
+
+    case 'die': {
+      // The sender's current general died. The backup comes on by itself when
+      // there is one that has not been used and (at a table of 8) the team
+      // still has quota; otherwise the seat is out. The dead seat's role
+      // becomes public, and so does the killer's when another seat did it.
+      if (msg.killer !== null && !isSeatNumber(s, msg.killer)) return fail(state, 'bad_request');
+      if (s.phase !== 'play') return fail(state, 'wrong_phase');
+      if (me < 0) return fail(state, 'not_seated');
+      const seat = s.seats[me];
+      if (seat.out) return fail(state, 'is_out');
+      // Naming yourself means nobody killed you.
+      const killerIdx = msg.killer === null || msg.killer - 1 === me ? -1 : msg.killer - 1;
+      const killer = killerIdx >= 0 ? s.seats[killerIdx] : null;
+      if (killerIdx >= 0 && (killer === null || killer.out)) {
+        return fail(state, 'bad_request', '击杀者必须是还没出局的座位');
+      }
+      const team = quotaKey(seat.role);
+      const comesOn = seat.backup !== null && !seat.deployed && (s.quota === null || s.quota[team] > 0);
+      if (comesOn) {
+        seat.deployed = true;
+        seat.mainDead = true;
+        if (s.quota !== null) s.quota[team] -= 1;
+      } else {
+        seat.out = true;
+      }
+      seat.revealed = true;
+      if (killer !== null) killer.revealed = true;
+      events.push({
+        to: 'all',
+        msg: {
+          t: 'notice',
+          kind: 'death',
+          seat: me + 1,
+          killer: killerIdx >= 0 ? killerIdx + 1 : null,
+          out: seat.out,
+          deployed: comesOn,
+        },
+      });
+      return ok();
+    }
+
+    case 'revive': {
+      // Host only: undo a seat's latest death. What was revealed stays revealed.
+      if (!isSeatNumber(s, msg.seat)) return fail(state, 'bad_request');
+      if (s.phase !== 'play') return fail(state, 'wrong_phase');
+      if (!isHost) return fail(state, 'not_host');
+      const seat = s.seats[msg.seat - 1];
+      if (seat === null) return fail(state, 'no_death');
+      if (seat.out) {
+        seat.out = false;
+      } else if (seat.mainDead) {
+        seat.mainDead = false;
+        seat.deployed = false;
+        if (s.quota !== null) {
+          const team = quotaKey(seat.role);
+          s.quota[team] = Math.min(2, s.quota[team] + 1);
+        }
+      } else {
+        return fail(state, 'no_death');
+      }
       return ok();
     }
 
@@ -349,6 +446,35 @@ export function reduce(state, token, msg, ctx) {
       };
     }
 
+    case 'rotate': {
+      // Host only: turn the whole table so that seat `first` becomes seat 1
+      // (first + 1 becomes 2, and so on round the circle; empty seats turn
+      // too, so everybody keeps the same neighbours). `first: null` lets the
+      // server draw one of the occupied seats. Everything a seat holds moves
+      // with it; the host and every connection are tied to a token, not to a
+      // seat number, so nothing else needs renumbering.
+      if (msg.first !== null && !isSeatNumber(s, msg.first)) return fail(state, 'bad_request');
+      if (s.phase === 'ended') return fail(state, 'wrong_phase');
+      if (!isHost) return fail(state, 'not_host');
+      const random = msg.first === null;
+      let first = msg.first;
+      if (random) {
+        const occupied = [];
+        s.seats.forEach((x, i) => {
+          if (x !== null) occupied.push(i + 1);
+        });
+        const pick = Math.min(occupied.length - 1, Math.max(0, Math.floor(ctx.rng() * occupied.length)));
+        first = occupied[pick];
+      }
+      // Asking for seat 1 changes nothing and tells nobody; a draw that lands
+      // on seat 1 is still announced.
+      if (first === 1 && !random) return { state, changed: false, token: null, events: [] };
+      const old = s.seats;
+      s.seats = old.map((_, i) => old[(i + first - 1) % old.length]);
+      events.push({ to: 'all', msg: { t: 'notice', kind: 'rotate', from: first, random } });
+      return ok();
+    }
+
     case 'end': {
       if (s.phase !== 'play') return fail(state, 'wrong_phase');
       if (!isHost) return fail(state, 'not_host');
@@ -367,6 +493,7 @@ export function reduce(state, token, msg, ctx) {
     case 'reset': {
       if (!isHost) return fail(state, 'not_host');
       for (const seat of s.seats) if (seat !== null) clearGame(seat);
+      s.quota = freshQuota(s.size);
       s.phase = 'lobby';
       s.deadline = null;
       s.lastVerdict = null;
@@ -389,6 +516,7 @@ function vacate(s, index) {
 
 function enterIdentity(s) {
   for (const seat of s.seats) if (seat !== null) clearGame(seat);
+  s.quota = freshQuota(s.size);
   s.phase = 'identity';
   s.round += 1;
   s.deadline = null;
@@ -445,10 +573,13 @@ export function viewFor(state, token, { now, connected }) {
         backup: null,
         deployed: false,
         picked: false,
+        mainDead: false,
+        out: false,
       };
     }
     const own = i === me;
-    const showRole = own || ended || (zhuPublic && seat.role === 'zhu');
+    // `revealed`: this seat died or killed another seat (only ever set during play).
+    const showRole = own || ended || (zhuPublic && seat.role === 'zhu') || (settled && seat.revealed);
     const showMain = own || settled;
     const showBackup = own || ended || (settled && seat.deployed);
     return {
@@ -460,6 +591,8 @@ export function viewFor(state, token, { now, connected }) {
       backup: showBackup ? seat.backup : null,
       deployed: seat.deployed,
       picked: settled,
+      mainDead: seat.mainDead,
+      out: seat.out,
     };
   });
 
@@ -478,6 +611,9 @@ export function viewFor(state, token, { now, connected }) {
       locked: state.seats.filter((x) => x !== null && x.locked).length,
     },
     lastVerdict: state.lastVerdict,
+    // Backups each team may still bring on at a table of 8; null (no limit)
+    // at 2..7. Public: every death reveals the dead seat's role anyway.
+    quota: state.quota === null ? null : { zhu: state.quota.zhu, fan: state.quota.fan },
     you: {
       seat: me >= 0 ? me + 1 : null,
       isHost: me >= 0 && state.hostToken === token,

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Harness, PASS_LAYOUT, SPLIT_LAYOUT, INVALID_LAYOUT, slugs } from './helpers.js';
+import { Harness, PASS_LAYOUT, SPLIT_LAYOUT, INVALID_LAYOUT, SMALL_LAYOUTS, slugs } from './helpers.js';
 import { nextAlarmAt, isExpired, IDLE_MS, createRoom, viewFor } from '../src/machine.js';
 
 const errCode = (r) => (r.error ? r.error.code : null);
@@ -211,6 +211,8 @@ test('wrong_phase matrix', () => {
     candidates: ['draft'],
     lock: ['draft'],
     deploy: ['play'],
+    die: ['play'],
+    revive: ['play'],
     end: ['play'],
     again: ['ended'],
   };
@@ -225,6 +227,8 @@ test('wrong_phase matrix', () => {
     candidates: { t: 'candidates', list: ['a'] },
     lock: { t: 'lock', main: 'a', backup: 'b' },
     deploy: { t: 'deploy' },
+    die: { t: 'die', killer: null },
+    revive: { t: 'revive', seat: 2 },
     end: { t: 'end' },
     again: { t: 'again' },
   };
@@ -524,9 +528,9 @@ test('deadline: tick before it does nothing, after it fills and notifies', () =>
 
 // ---------------------------------------------------------------- play / ended
 
-test('deploy: reveals own backup to everyone, idempotent, needs a backup', () => {
+test('deploy (tables of 2..7): reveals own backup to everyone, idempotent, needs a backup', () => {
   const h = new Harness();
-  const p = h.toPlay();
+  const p = h.toPlay(SMALL_LAYOUTS[7]);
   assert.equal(h.view(p[0]).seats[5].backup, null);
   assert.equal(errCode(h.send(p[5], { t: 'deploy' })), null);
   for (const c of p) {
@@ -541,7 +545,7 @@ test('deploy: reveals own backup to everyone, idempotent, needs a backup', () =>
 
   // a player whose backup slot stayed empty cannot deploy
   const h2 = new Harness();
-  const p2 = h2.toDraft();
+  const p2 = h2.toDraft(SMALL_LAYOUTS[7]);
   h2.now = h2.state.deadline;
   h2.tick();
   assert.equal(errCode(h2.send(p2[3], { t: 'deploy' })), 'invalid_pick');
@@ -568,7 +572,7 @@ test('end: everything revealed to everyone, including the unseated', () => {
 test('again: ended -> identity, keeps seats and names, clears the rest', () => {
   const h = new Harness();
   const p = h.toPlay();
-  h.send(p[2], { t: 'deploy' });
+  h.send(p[2], { t: 'die', killer: null });
   h.send(p[0], { t: 'end' });
   assert.equal(errCode(h.send(p[0], { t: 'again' })), null);
   for (const [i, c] of p.entries()) {
@@ -597,6 +601,8 @@ test('again: ended -> identity, keeps seats and names, clears the rest', () => {
         backup: null,
         deployed: false,
         picked: false,
+        mainDead: false,
+        out: false,
       });
     });
   }
@@ -756,6 +762,7 @@ test('state message has exactly the protocol fields', () => {
     'now',
     'progress',
     'lastVerdict',
+    'quota',
     'you',
     'seats',
   ]);
@@ -769,6 +776,8 @@ test('state message has exactly the protocol fields', () => {
     'backup',
     'deployed',
     'picked',
+    'mainDead',
+    'out',
   ]);
   assert.equal(v.code, 'ABCD');
   assert.equal(v.now, 2);

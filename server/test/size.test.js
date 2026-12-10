@@ -343,7 +343,7 @@ test('rooms stored before `size` existed load as 8-seat rooms', () => {
   assert.deepEqual(r.state.seats[1].candidates, ['a']);
 });
 
-test('with size left at 8 every state message only gains `size`', () => {
+test('with size left at 8 every state message only gains `size`, `quota` and the death flags', () => {
   const h = new Harness();
   const p = h.toPlay();
   h.send(p[0], { t: 'end' });
@@ -356,11 +356,12 @@ test('with size left at 8 every state message only gains `size`', () => {
       assert.equal(size, 8);
       assert.deepEqual(Object.keys(rest), [
         't', 'code', 'phase', 'round', 'hostSeat', 'draftMinutes', 'deadline', 'now',
-        'progress', 'lastVerdict', 'you', 'seats',
+        'progress', 'lastVerdict', 'quota', 'you', 'seats',
       ]);
+      assert.deepEqual(m.quota, { zhu: 2, fan: 2 });
       assert.equal(m.seats.length, 8);
       assert.deepEqual(Object.keys(m.seats[7]), [
-        'seat', 'name', 'connected', 'role', 'main', 'backup', 'deployed', 'picked',
+        'seat', 'name', 'connected', 'role', 'main', 'backup', 'deployed', 'picked', 'mainDead', 'out',
       ]);
     }
   }

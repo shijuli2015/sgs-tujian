@@ -8,6 +8,14 @@
 // their own general; this device alone plays the recording, and the server relays the
 // text to the whole table as `said`. Nobody else's phone makes a sound.
 //
+// Deaths: a player taps 「阵亡」 on their own seat and says who killed them (`die`). The
+// server brings the backup on by itself or puts the seat out, and makes the dead seat's
+// role (and the killer's) public. The host can undo a death (`revive`).
+//
+// Turning the table: the host can make another seat seat 1 (`rotate`), by choice or by the
+// server's draw. Seat numbers then change under everybody; whatever this page keeps per
+// seat number (bubbles, the log, an open dialog) is moved or dropped in onRotate().
+//
 // Background music: a bar docked to the bottom of the page, per device, silent until it
 // is tapped and never synced. It has nothing to do with the server.
 (function () {
@@ -180,6 +188,42 @@
     return { kind: "hidden", slug: "" };
   }
 
+  // ---- deaths
+  // The general a seat has on the table right now: the backup once the main one has died.
+  // `swapped` says so; the main general is then drawn small and greyed.
+  function standing(seat, phase) {
+    var m = mainInfo(seat, phase);
+    if (!(seat.mainDead && seat.deployed)) return { kind: m.kind, slug: m.slug, swapped: false };
+    return { kind: seat.backup ? "card" : "none", slug: seat.backup || "", swapped: true };
+  }
+
+  // What the server will do when this player (their own seat, their own role) reports a
+  // death: bring the backup on, or put the seat out and why ("none" no backup, "used" it
+  // has been on already, "quota" the team has none left). `quota` is the state's
+  // { zhu, fan } at a table of 8, null below; `left` is the team's count before this death.
+  function deathPlan(seat, role, quota) {
+    var team = role === "zhu" || role === "zhong" ? "zhu" : "fan";
+    var left = quota && typeof quota[team] === "number" ? quota[team] : null;
+    if (!seat.backup) return { deploy: false, why: "none", left: left };
+    if (seat.deployed) return { deploy: false, why: "used", left: left };
+    if (left !== null && left <= 0) return { deploy: false, why: "quota", left: left };
+    return { deploy: true, why: "", left: left };
+  }
+
+  // The toast for a `death` notice; `label` turns a seat number into "3 号位 张三".
+  // "" when the notice is not usable.
+  function deathText(m, size, label) {
+    var ok = function (n) { return typeof n === "number" && n === Math.floor(n) && n >= 1 && n <= size; };
+    if (!m || !ok(m.seat)) return "";
+    return label(m.seat) + " 阵亡" +
+      (ok(m.killer) && m.killer !== m.seat ? "，由 " + label(m.killer) + " 击杀" : "") +
+      (m.out ? "，出局" : m.deployed ? "，备用上场" : "");
+  }
+
+  // ---- turning the table
+  // The new number of old seat `o` once old seat `from` has become seat 1 of n.
+  function movedSeat(o, from, n) { return ((o - from) % n + n) % n + 1; }
+
   // ---- voice lines
   function clip(text, n) { return Array.from(String(text == null ? "" : text).trim()).slice(0, n).join(""); }
 
@@ -197,7 +241,10 @@
 
   // Whose lines the buttons speak: the main general until the backup is deployed, then
   // the backup, unless the player switched back (`pick`). `both` says a switch exists.
-  function voiceChoice(main, backup, deployed, pick) {
+  // A dead main general (`mainDead`) no longer speaks, and a seat that is out has nobody.
+  function voiceChoice(main, backup, deployed, pick, mainDead, out) {
+    if (out) return { slug: "", both: false };
+    if (mainDead) main = "";
     var bk = deployed && backup ? backup : "";
     var both = !!(main && bk);
     return { slug: both ? (pick === "main" ? main : bk) : (bk || main || ""), both: both };
@@ -323,7 +370,7 @@
     normCode: normCode, cleanApi: cleanApi, pickApi: pickApi, wsUrl: wsUrl, seatPos: seatPos, seatCols: seatCols, tableSize: tableSize,
     remaining: remaining, clock: clock, backoff: backoff, viewOf: viewOf, seatedCount: seatedCount,
     validName: validName, findCard: findCard, resolveSlots: resolveSlots,
-    mainInfo: mainInfo, backupInfo: backupInfo
+    mainInfo: mainInfo, backupInfo: backupInfo, standing: standing, deathPlan: deathPlan, deathText: deathText, movedSeat: movedSeat
   };
   if (typeof document === "undefined") {
     if (typeof module !== "undefined") module.exports = pure;
@@ -402,7 +449,9 @@
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4500);
   }
 
-  // In-page stand-in for confirm()/prompt(): opts = { title, text, ok, danger, input, onOk }
+  // In-page stand-in for confirm()/prompt(): opts = { title, text, ok, danger, input, onOk }.
+  // opts.html is ready-made markup placed under the text (the death dialog's choices);
+  // opts.read(box) then returns what was chosen, or null with opts.readError shown.
   function openModal(opts) {
     closeModal();
     var box = $("#t-modal");
@@ -414,7 +463,7 @@
     box.innerHTML =
       '<form class="t-modal-box" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">' +
         '<h2 id="t-modal-title">' + esc(opts.title) + "</h2>" +
-        (opts.text ? '<p>' + esc(opts.text) + "</p>" : "") + inp +
+        (opts.text ? '<p>' + esc(opts.text) + "</p>" : "") + (opts.html || "") + inp +
         '<p class="t-modal-err" id="t-modal-err" hidden></p>' +
         '<div class="t-modal-actions">' +
           '<button type="button" class="t-btn" data-m="cancel">取消</button>' +
@@ -452,6 +501,15 @@
           var err = $("#t-modal-err");
           err.textContent = opts.input.error || "请填写";
           err.hidden = false;
+          return;
+        }
+      }
+      if (opts.read) {
+        val = opts.read(box);
+        if (val == null) {
+          var bad = $("#t-modal-err");
+          bad.textContent = opts.readError || "请选择";
+          bad.hidden = false;
           return;
         }
       }
@@ -568,6 +626,11 @@
       conn = "open";
       attempts = 0;
       render();
+    } else if (m.t === "notice" && m.kind === "rotate") {
+      onRotate(m);
+    } else if (m.t === "notice" && m.kind === "death") {
+      var dead = S ? deathText(m, S.seats.length, seatLabel) : "";
+      if (dead) toast(dead);
     } else if (m.t === "notice") {
       var small = m.kind === "pass" && S && S.size !== 8;
       if (NOTICE[m.kind]) toast(small ? NOTICE.passSmall : NOTICE[m.kind], m.kind === "pass" ? "good" : "bad");
@@ -576,6 +639,26 @@
     } else if (m.t === "error") {
       toast(m.msg || "操作被拒绝", "bad");
     }
+  }
+
+  // The table was turned: old seat `from` is seat 1 now, and the state that came just
+  // before this notice already has the new numbers. Move what is kept per seat number.
+  function onRotate(m) {
+    if (!S) return;
+    var n = S.seats.length, from = m.from;
+    if (typeof from !== "number" || from !== Math.floor(from) || from < 1 || from > n) return;
+    if (from !== 1) {
+      closeModal();                                    // a dialog may name seats by their old numbers
+      var next = {};
+      Object.keys(bubbles).forEach(function (k) { next[movedSeat(+k, from, n)] = bubbles[k]; });
+      bubbles = next;
+      said.forEach(function (x) { x.seat = movedSeat(x.seat, from, n); });
+      paintBubbles();
+      put(R.log, logHTML());
+    }
+    var first = S.seats[0], who = "原 " + from + " 号位" + (first && first.name ? " " + first.name : "");
+    toast(from === 1 ? (m.random ? "随机一号位：抽到的还是 1 号位，座次不变" : "座次不变")
+      : "座次已" + (m.random ? "随机" : "") + "平移：" + who + " 现在是 1 号位", "good");
   }
 
   // phones drop the socket when the screen sleeps; come back at once instead of waiting
@@ -631,6 +714,14 @@
   }
 
   function me() { return S && S.you ? S.you : { seat: null }; }
+  // A server from before deaths were tracked sends no `quota` at all (a current one sends
+  // null below 8): the page then keeps the old 「备用上场」 button and 「阵亡」 voice line.
+  function tracksDeaths() { return !!S && S.quota !== undefined; }
+  function quotaHTML() {
+    var q = S.quota;
+    if (S.phase !== "play" || !q || typeof q.zhu !== "number" || typeof q.fan !== "number") return "";
+    return '<span class="t-quota">换将名额：主忠方 <b>' + q.zhu + "</b> · 内反方 <b>" + q.fan + "</b></span>";
+  }
   function cardName(slug) { return bySlug[slug] ? bySlug[slug].name : slug; }
   function seatLabel(seat) {
     var s = S.seats[seat - 1];
@@ -705,7 +796,8 @@
         "</div></section>";
     }
     if (!you.seat) {
-      return '<section class="filters"><p class="muted t-plain">牌局已经开始，你不在座位上，只能看到公开的内容。</p></section>';
+      return '<section class="filters"><p class="muted t-plain">牌局已经开始，你不在座位上，只能看到公开的内容。</p>' +
+        (quotaHTML() ? '<div class="frow">' + quotaHTML() + "</div>" : "") + "</section>";
     }
     if (p === "identity") {
       var prog = '<span class="t-count">已提交 <b>' + S.progress.identity + "/" + S.size + "</b></span>";
@@ -741,8 +833,11 @@
     if (p === "play") {
       return '<section class="filters"><div class="frow">' +
         "<span>你的身份：" + (you.role ? '<b class="t-role r-' + you.role + '">' + ROLE_NAME[you.role] + "</b>" : "—") + "</span>" +
-        '<span class="muted">备用武将只有你自己看得到，点「备用上场」后才公开。点卡图看技能。' +
-          (linesState === 2 ? "点你座位上的技能名念台词，配音只在你这部手机响。" : "") + "</span>" +
+        quotaHTML() +
+        '<span class="muted">' + (!tracksDeaths() ? "备用武将只有你自己看得到，点「备用上场」后才公开。"
+          : S.seats[you.seat - 1].out ? "你已出局，可以继续看牌桌。"
+          : "备用武将只有你自己看得到。武将阵亡时点你座位上的「阵亡」，备用武将会自动上场，同时亮出身份。") + "点卡图看技能。" +
+          (linesState === 2 && !S.seats[you.seat - 1].out ? "点你座位上的技能名念台词，配音只在你这部手机响。" : "") + "</span>" +
         "</div></section>";
     }
     return "";
@@ -761,7 +856,7 @@
     var you = me(), p = S.phase, mine = you.seat === s.seat, taken = s.name != null;
     var p4 = seatPos(s.seat, 4, n), p2 = seatPos(s.seat, 2, n);
     var cls = "seat tseat" + (mine ? " me" : "") + (taken ? "" : " vacant") +
-      (taken && !s.connected ? " off" : "") + (s.role ? " id-" + s.role : "");
+      (taken && !s.connected ? " off" : "") + (s.role ? " id-" + s.role : "") + (mode === "table" && s.out ? " out" : "");
     var head = '<header class="seat-head"><span class="seat-no">' + s.seat + "</span>" +
       '<b class="tseat-name">' + (taken ? esc(s.name) : "空座") + "</b>" +
       (taken ? '<span class="t-dot' + (s.connected ? " on" : "") + '" title="' + (s.connected ? "在线" : "离线") + '"></span>' : "") +
@@ -784,13 +879,23 @@
     } else if (mode === "table") {
       var role = s.role ? ROLE_NAME[s.role] : "？";
       tags = '<span class="tag t-roletag' + (s.role ? " r-" + s.role : " unknown") + '">' + role + "</span>" + tags;
-      var m = mainInfo(s, p), b = backupInfo(s, p, mine);
+      if (s.out) tags += '<span class="tag t-deadtag">出局</span>';
+      if (p === "play" && you.isHost && tracksDeaths() && (s.out || s.mainDead)) {
+        tags += '<button type="button" class="linkbtn" data-act="revive" data-seat="' + s.seat + '" data-fk="revive-' + s.seat + '">撤销阵亡</button>';
+      }
+      // `m` is the general on the table: the backup once the main one has died
+      var m = standing(s, p), b = backupInfo(s, p, mine);
       // the wrapper is what a speech bubble is laid over, see paintBubbles()
       body = '<div class="tseat-stage">' + (m.kind === "card" ? thumb(m.slug, "seat-pic")
-        : '<div class="seat-pic empty">' + (m.kind === "none" ? "未选" : "—") + "</div>") + "</div>";
+        : '<div class="seat-pic empty">' + (m.kind === "none" ? "未选" : "—") + "</div>") +
+        (s.out ? '<span class="t-outmark" aria-hidden="true">出局</span>' : "") + "</div>";
       body += '<div class="tseat-gname">' + (m.kind === "card" ? esc(cardName(m.slug)) : "&nbsp;") + "</div>";
       var line;
-      if (b.kind === "deployed") {
+      if (m.swapped) {
+        // the dead main general, small and greyed, where the backup used to be listed
+        line = (s.main ? thumb(s.main, "t-mini") : '<span class="t-mini empty"></span>') +
+          '<span class="t-bk-text"><b>' + (s.main ? esc(cardName(s.main)) : "登场未选") + '</b></span><span class="tag t-deadtag">阵亡</span>';
+      } else if (b.kind === "deployed") {
         line = thumb(b.slug, "t-mini") + '<span class="t-bk-text">备用 <b>' + esc(cardName(b.slug)) + '</b></span><span class="tag">已上场</span>';
       } else if (b.kind === "visible") {
         line = thumb(b.slug, "t-mini") + '<span class="t-bk-text">备用 <b>' + esc(cardName(b.slug)) + "</b>" +
@@ -800,8 +905,10 @@
       } else {
         line = '<span class="t-mini empty">？</span><span class="t-bk-text muted">备用 未公开</span>';
       }
-      body += '<div class="tseat-backup' + (b.kind === "deployed" ? " deployed" : "") + '">' + line + "</div>";
-      if (mine && p === "play" && b.kind === "visible") {
+      body += '<div class="tseat-backup' + (m.swapped ? " dead" : b.kind === "deployed" ? " deployed" : "") + '">' + line + "</div>";
+      if (mine && p === "play" && tracksDeaths()) {
+        if (!s.out) body += '<button type="button" class="t-btn small danger" data-act="die" data-fk="die">阵亡</button>';
+      } else if (mine && p === "play" && b.kind === "visible") {
         body += '<button type="button" class="t-btn small" data-act="deploy" data-fk="deploy">备用上场</button>';
       }
       if (mine && p === "play") body += voiceHTML(s);
@@ -840,7 +947,7 @@
   function myVoice() {
     var you = me(), s = S && you.seat ? S.seats[you.seat - 1] : null;
     if (!s || S.phase !== "play" || linesState !== 2) return null;
-    var ch = voiceChoice(s.main, s.backup, s.deployed, voice.pick);
+    var ch = voiceChoice(s.main, s.backup, s.deployed, voice.pick, s.mainDead, s.out);
     if (!ch.slug) return null;
     var entry = lines[ch.slug] || null;
     return { seat: s, slug: ch.slug, both: ch.both, entry: entry,
@@ -857,10 +964,12 @@
         return '<button type="button" class="chip" data-act="voice-who" data-who="' + w[0] + '" data-fk="who-' + w[0] +
           '" aria-pressed="' + (v.slug === w[1]) + '">' + esc(cardName(w[1])) + "</button>";
       }).join("") + "</div>";
-    if (!v.skills.length && !v.death) return '<div class="t-voice">' + who + '<p class="muted t-voice-none">暂无台词</p></div>';
+    // with deaths tracked the death line is spoken by the 「阵亡」 button, see askDie()
+    var deathBtn = v.death && !tracksDeaths();
+    if (!v.skills.length && !deathBtn) return '<div class="t-voice">' + who + '<p class="muted t-voice-none">暂无台词</p></div>';
     var btns = v.skills.map(function (n, i) {
       return '<button type="button" class="chip" data-act="say" data-skill="' + esc(n) + '" data-fk="say-' + i + '">' + esc(n) + "</button>";
-    }).join("") + (v.death
+    }).join("") + (deathBtn
       ? '<button type="button" class="chip t-say-death" data-act="say" data-death="1" data-fk="say-death">' + DEATH + "</button>" : "");
     var off = muted();
     return '<div class="t-voice">' + who + '<div class="t-voice-btns" role="group" aria-label="念台词">' + btns + "</div>" +
@@ -902,10 +1011,14 @@
     if (p && p.catch) p.catch(function (e) { if (player === a && !(e && e.name === "AbortError")) a.onerror(); });
   }
 
-  function sayLine(b) {
+  function sayLine(b) { speak(b.dataset.death === "1", String(b.dataset.skill || "")); }
+
+  // One random line of a skill, or the death line, of the general this player has on the
+  // table: the text goes to the whole table, the recording plays here.
+  function speak(death, skill) {
     var v = myVoice();
     if (!v || !v.entry) return;
-    var death = b.dataset.death === "1", skill = death ? DEATH : String(b.dataset.skill || "");
+    if (death) skill = DEATH;
     var list = death ? v.entry.death : v.entry.skills && v.entry.skills[skill];
     if (!Array.isArray(list) || !list.length) return;
     var now = Date.now();
@@ -1451,7 +1564,12 @@
     } else {
       main = '<span class="muted">' + (p === "identity" ? "有人迟迟不交，可以重置回大厅换人。" : "选将中，时间到自动进入对局。") + "</span>";
     }
-    return '<section class="filters t-host"><div class="frow"><span class="flabel">房主</span>' + main + "</div>" +
+    // turning the table is allowed until the game has ended
+    var turn = p === "ended" ? "" : '<div class="frow t-turn"><span class="flabel">座次</span>' +
+      '<button type="button" class="chip" data-act="rotate-random" data-fk="rotate-random">随机一号位</button>' +
+      '<button type="button" class="chip" data-act="rotate-pick" data-fk="rotate-pick"' +
+        (S.seats.some(function (x) { return x.seat !== 1 && x.name != null; }) ? "" : " disabled") + ">指定一号位</button></div>";
+    return '<section class="filters t-host"><div class="frow"><span class="flabel">房主</span>' + main + "</div>" + turn +
       '<details class="t-more"><summary>更多</summary><div class="frow">' +
         '<button type="button" class="chip" data-act="reset" data-fk="reset">重置回大厅</button>' +
         '<span class="muted t-small">保留座位，清空身份和选将。</span></div></details>' +
@@ -1725,6 +1843,40 @@
     openModal({ title: title, text: text, ok: ok, danger: danger, onOk: function () { send(msg); } });
   }
 
+  // 「阵亡」 on the player's own seat. The server decides what follows (backup on, or out);
+  // the dialog says which it will be and asks only for the killer.
+  function askDie() {
+    var you = me(), s = you.seat ? S.seats[you.seat - 1] : null;
+    if (!s || S.phase !== "play" || s.out) return;
+    var cur = standing(s, S.phase), plan = deathPlan(s, you.role, S.quota);
+    var what = plan.deploy
+      ? "备用武将「" + cardName(s.backup) + "」将自动上场" +
+        (plan.left !== null ? "（本方还剩 " + plan.left + " 个名额，用掉 1 个）" : "") + "。"
+      : (plan.why === "none" ? "没有备用武将" : plan.why === "used" ? "备用武将已经用过" : "本方换将名额已用完") + "，你将出局。";
+    var opt = function (value, label) {
+      return '<label class="t-opt"><input type="radio" name="t-killer" value="' + value + '"><span>' + esc(label) + "</span></label>";
+    };
+    var who = S.seats.filter(function (x) { return x.seat !== s.seat && x.name != null && !x.out; })
+      .map(function (x) { return opt(x.seat, seatLabel(x.seat)); }).join("");
+    openModal({
+      title: cur.kind === "card" ? "「" + cardName(cur.slug) + "」阵亡？" : "阵亡？",
+      text: what,
+      html: '<fieldset class="t-die-who"><legend>谁击杀了你？</legend>' + opt("", "无人击杀") + who + "</fieldset>" +
+        '<p class="t-die-warn">阵亡会亮出你的身份；有击杀者时对方的身份也会亮出。确认后你自己不能撤销，只有房主可以。</p>',
+      ok: "确认阵亡", danger: true,
+      readError: "请选击杀者，没有就选「无人击杀」。",
+      read: function (box) {
+        var r = box.querySelector('input[name="t-killer"]:checked');
+        return r ? { killer: r.value ? +r.value : null } : null;
+      },
+      onOk: function (val) {
+        if (!ws || ws.readyState !== 1 || conn !== "open") { toast("还没连上服务器，稍后再试", "bad"); return; }
+        speak(true);                                   // the death line, if this general has one
+        send({ t: "die", killer: val.killer });
+      }
+    });
+  }
+
   function createRoom(btn) {
     btn.disabled = true;
     fetch(API + "/rooms", { method: "POST" })
@@ -1783,6 +1935,35 @@
     }
     if (act === "deploy") {
       return confirmSend("备用武将上场？", "「" + cardName(you.backup || "") + "」会向所有人公开，不能撤回。", "上场", { t: "deploy" });
+    }
+    if (act === "rotate-random") {
+      return confirmSend("随机一号位？", "由服务器在有人的座位里随机抽一个作为 1 号位，全桌座次一起平移，相邻关系和顺时针顺序不变。",
+        "随机", { t: "rotate", first: null });
+    }
+    if (act === "rotate-pick") {
+      return openModal({
+        title: "指定一号位",
+        text: "选中的座位变成 1 号位，全桌座次一起平移，相邻关系和顺时针顺序不变。",
+        html: '<fieldset class="t-die-who"><legend>谁坐 1 号位？</legend>' +
+          S.seats.filter(function (x) { return x.seat !== 1 && x.name != null; }).map(function (x) {
+            return '<label class="t-opt"><input type="radio" name="t-first" value="' + x.seat + '"><span>' +
+              esc(seatLabel(x.seat)) + "</span></label>";
+          }).join("") + "</fieldset>",
+        ok: "平移", readError: "请选一个座位。",
+        read: function (box) {
+          var r = box.querySelector('input[name="t-first"]:checked');
+          return r ? +r.value : null;
+        },
+        onOk: function (first) { send({ t: "rotate", first: first }); }
+      });
+    }
+    if (act === "die") return askDie();
+    if (act === "revive") {
+      var dead = S.seats[seat - 1];
+      if (!dead) return;
+      return confirmSend("撤销 " + seatLabel(seat) + " 的阵亡？",
+        (dead.out ? "这个座位恢复为未出局。" : "登场武将复活，备用武将退回未上场" + (S.quota ? "，本方换将名额加回 1 个。" : "。")) +
+        "已经亮出的身份不会收回。", "撤销", { t: "revive", seat: seat }, true);
     }
     if (act === "say") return sayLine(b);
     if (act === "voice-who") { voice.pick = b.dataset.who === "main" ? "main" : "backup"; return render(); }

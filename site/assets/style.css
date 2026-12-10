@@ -452,6 +452,19 @@ table.deck thead th.k-red { color: var(--k-shu); }
   background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .t-mini img { width: 100%; height: 100%; object-fit: cover; }
 .t-mini.empty { border-style: dashed; padding: 0; }
+/* deaths: a dead main general is listed small and greyed under the backup that replaced
+   it; a seat that is out is dimmed and stamped. The stamp sits inside the picture's
+   wrapper (absolutely placed, like a speech bubble), so it never moves the grid. */
+.t-deadtag { border-color: var(--k-shu); color: var(--k-shu); font-weight: 700; }
+.tseat-backup.dead .t-mini img { filter: grayscale(1); opacity: .55; }
+.tseat-backup.dead .t-bk-text { color: var(--muted); }
+.tseat.out { border-style: dashed; }
+.tseat.out .seat-pic, .tseat.out .tseat-gname, .tseat.out .tseat-backup { opacity: .4; filter: grayscale(1); }
+.t-outmark { position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%) rotate(-12deg);
+  padding: 2px 12px; border: 2px solid var(--k-shu); border-radius: 6px; background: var(--panel); color: var(--k-shu);
+  font-size: 18px; font-weight: 800; letter-spacing: .2em; white-space: nowrap; pointer-events: none; }
+.t-quota { white-space: nowrap; }
+.t-quota b { color: var(--gold-2); }
 
 /* voice lines: buttons on the player's own seat, a speech bubble laid over a seat's
    picture (absolutely placed, so it never moves the grid), and the log under the table */
@@ -518,12 +531,19 @@ table.deck thead th.k-red { color: var(--k-shu); }
 .t-modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px;
   background: rgba(0, 0, 0, .55); }
 .t-modal-box { width: min(420px, 100%); display: grid; gap: 12px; padding: 18px; border-radius: 12px;
-  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
 .t-modal-box h2 { margin: 0; font-size: 18px; }
 .t-modal-box p { margin: 0; color: var(--text-2); }
 .t-modal-box .t-modal-err { color: var(--k-shu); }
 .t-modal-box .t-modal-err[hidden] { display: none; }
 .t-modal-input { text-align: left; font-size: 16px; padding: 9px 11px; }
+.t-die-who { margin: 0; padding: 4px 10px 6px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; display: grid; }
+.t-die-who legend { padding: 0 4px; font-size: 13px; color: var(--text-2); }
+.t-opt { display: flex; align-items: center; gap: 8px; min-height: 36px; min-width: 0; cursor: pointer; }
+.t-opt input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--gold); }
+.t-opt span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-modal-box .t-die-warn { color: var(--k-shu); font-size: 13px; }
 .t-modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .t-modal-actions .t-btn { min-width: 84px; }
 

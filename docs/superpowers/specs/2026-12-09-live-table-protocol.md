@@ -31,7 +31,7 @@
 | `identity` | `role: "zhu"\|"zhong"\|"nei"\|"fan"` | identity | 每轮只能提交一次 |
 | `candidates` | `list: string[]`（0–5 个互不相同的 slug，每个 ≤ 80 字符） | draft，未锁定 | 整体覆盖自己的候选 |
 | `lock` | `main: string`, `backup: string` | draft，未锁定 | 两者须在自己的候选内且不同 |
-| `deploy` | — | play | 公开自己的备用武将，不可撤回 |
+| `deploy` | — | play，仅 `size` 为 2..7 | 公开自己的备用武将，不可撤回。`size` 为 8 时报 `use_die`，见下文「阵亡与换将」 |
 | `end` | — | play，仅房主 | 进入 ended，全部揭晓 |
 | `again` | — | ended，仅房主 | 保留座位，回到 identity |
 | `reset` | — | 任意，仅房主 | 保留座位，清空其余，回到 lobby |
@@ -44,8 +44,8 @@
 |---|---|---|
 | `welcome` | `token: string` | 对 `hello` 的回复，之后紧跟一条 `state` |
 | `state` | 见下 | 任何变化后，向每个连接发送各自视角的完整状态 |
-| `notice` | `kind: "invalid"\|"split"\|"pass"\|"timeout"` | 一次性事件，用于弹提示。`invalid` 人数不对，`split` 四连座，`pass` 通过，`timeout` 选将超时结束。`invalid` 与 `split` 只会在 `size` 为 8 的房间出现 |
-| `error` | `code: string`, `msg: string`（中文） | 请求被拒绝。`code` 取值：`bad_request`、`wrong_phase`、`not_host`、`seat_taken`、`not_seated`、`room_full`、`already_submitted`、`locked`、`invalid_pick` |
+| `notice` | `kind: "invalid"\|"split"\|"pass"\|"timeout"\|"death"\|"rotate"` | 一次性事件，用于弹提示。`death` 与 `rotate` 另带字段，见下文「阵亡与换将」「平移座次」。`invalid` 人数不对，`split` 四连座，`pass` 通过，`timeout` 选将超时结束。`invalid` 与 `split` 只会在 `size` 为 8 的房间出现 |
+| `error` | `code: string`, `msg: string`（中文） | 请求被拒绝。`code` 取值：`bad_request`、`wrong_phase`、`not_host`、`seat_taken`、`not_seated`、`room_full`、`already_submitted`、`locked`、`invalid_pick`、`is_out`、`use_die`、`no_death` |
 
 ### `state` 的结构
 
@@ -62,6 +62,7 @@
   "now": 1765300000000,        // 服务器当前时刻，供前端校正时钟
   "progress": { "identity": 0, "locked": 0 },   // 已提交身份人数、已锁定选将人数，满值都是 size
   "lastVerdict": null,         // 最近一次裁决：null | invalid | split | pass（size 不为 8 时只会是 null 或 pass）
+  "quota": { "zhu": 2, "fan": 2 },  // 换将名额：size 为 8 时两队各自还能上几名备用；size 为 2..7 时为 null（不限）
   "you": {
     "seat": 3,                 // 未入座为 null
     "isHost": false,
@@ -80,7 +81,9 @@
       "main": "slug-x",        // 同上；槽位为空也是 null
       "backup": null,          // 同上
       "deployed": false,       // 备用武将是否已上场（公开信息）
-      "picked": false          // play/ended 阶段：选将是否已结束结算（用于区分「未公开」与「未选」）
+      "picked": false,         // play/ended 阶段：选将是否已结束结算（用于区分「未公开」与「未选」）
+      "mainDead": false,       // 登场武将是否已阵亡（此时 deployed 为真，场上是备用武将）
+      "out": false             // 是否已出局
     }
   ]
 }
@@ -88,7 +91,7 @@
 
 `seats[i]` 中的 `role`、`main`、`backup` 只含**对所有人公开**的内容加上**观察者本人**的内容：
 
-- `role`：裁决通过后，所有提交为 `zhu` 的座位公开（`size` 为 8 时恰好一个；`size` 小于 8 时可能没有、一个或多个）；其余在 `ended` 公开；本人始终可见自己的。
+- `role`：裁决通过后，所有提交为 `zhu` 的座位公开（`size` 为 8 时恰好一个；`size` 小于 8 时可能没有、一个或多个）；`play` 阶段阵亡过的座位和击杀过别人的座位公开（见「阵亡与换将」）；其余在 `ended` 公开；本人始终可见自己的。
 - `main`：`play` 与 `ended` 阶段公开；`draft` 阶段只有本人可见自己的。
 - `backup`：`deployed` 为真或 `ended` 时公开；本人始终可见自己的。
 - 候选列表只出现在 `you.candidates`，永不出现在 `seats` 里。
@@ -176,3 +179,89 @@
 ```
 
 只保留有台词的技能和武将；`audio` 可能为 `null`（只有文字、没有可用的配音地址）。
+
+## 第三期补充：阵亡与换将
+
+决定见设计文档第 12 节。要点：阵亡时备用武将由服务器**强制自动**上场；阵亡的座位一律亮身份，有击杀者时击杀者也亮身份；8 人局每队 2 个换将名额。
+
+### 客户端 → 服务器
+
+| `t` | 其余字段 | 允许的阶段 | 说明 |
+|---|---|---|---|
+| `die` | `killer: 1..size \| null`（必须带这个字段） | play，发送者已入座且未出局 | 自己场上的武将阵亡。`killer` 是击杀者的座位号，`null` 表示无人击杀；填自己的座位号等同于 `null` |
+| `revive` | `seat: 1..size` | play，仅房主 | 撤销该座位最近一次阵亡 |
+
+`die` 的检查顺序（第一条不满足的决定错误码，被拒绝时什么都不改、谁的身份都不亮）：
+
+1. `killer` 必须是 `null` 或 1..`size` 的整数，否则 `bad_request`。
+2. 阶段必须是 play，否则 `wrong_phase`。
+3. 发送者必须已入座，否则 `not_seated`。
+4. 发送者不能已出局，否则 `is_out`。
+5. `killer` 指向别的座位时，该座位不能已出局，否则 `bad_request`（`msg` 为「击杀者必须是还没出局的座位」）。
+
+通过后服务器依次做：
+
+- **换将或出局**（客户端不能选）：发送者有备用武将、还没上过场、并且（`size` 为 8 时）本队名额大于 0，则备用武将上场：`deployed = true`、`mainDead = true`，`size` 为 8 时本队名额减 1。否则该座位出局：`out = true`。已经上过备用的座位再次阵亡，死的是备用武将，一定出局。
+- **亮身份**：发送者的 `role` 对所有人公开；`killer` 是别的座位时，那个座位的 `role` 也对所有人公开。
+- 向所有连接发新的 `state`，再广播一条 `{"t":"notice","kind":"death","seat":3,"killer":5,"out":false,"deployed":true}`：`seat` 阵亡的座位，`killer` 击杀者座位或 `null`，`out` 是否出局，`deployed` 这次是否换上了备用。`out` 与 `deployed` 恰有一个为真。
+
+阵亡台词：页面在发 `die` 之前先用 `say`（`skill` 为 `"阵亡"`）发出当前武将的阵亡台词。`say` 的规则不变，出局的座位发 `say` 也不会被拒绝（其武将本来就是公开的）。出局的座位照常收到 `state`、`notice`、`said`，可以继续旁观。
+
+`revive` 的检查顺序：`seat` 不是 1..`size` 的整数报 `bad_request`；阶段不是 play 报 `wrong_phase`；不是房主报 `not_host`；该座位没有可撤销的阵亡报 `no_death`。通过后：
+
+- 该座位 `out` 为真：改回 `out = false`，其余不动。
+- 否则若 `mainDead` 为真：`mainDead = false`、`deployed = false`（备用武将重新变为只有本人可见），`size` 为 8 时本队名额加 1。
+- 已经公开的身份**不收回**。`revive` 不发 `notice`，只发新的 `state`。
+- 一个座位先换将、后出局的，撤销两次才回到原样。
+
+### 换将名额（quota）
+
+- 只在 `size` 为 8 时存在。两队：`zhu` 加 `zhong` 一队，对应 `quota.zhu`；`nei` 加 `fan` 一队，对应 `quota.fan`。每局开始时各为 2。
+- `state.quota` 对所有连接公开（包括未入座的旁观连接）：每次阵亡都会亮身份，所以名额的变化不泄露额外信息。
+- `size` 为 2..7 时 `state.quota` 为 `null`，换将不限次数（每个座位仍然只有一名备用）。
+- `start`、`again`、`reset` 以及在 lobby 修改 `size` 都会把名额重置；这三个操作同时清空所有座位的 `mainDead`、`out` 和已亮出的身份。
+
+### `deploy` 的变化
+
+- `size` 为 2..7：行为不变（只公开备用武将，不标记 `mainDead`，不亮身份）。唯一的新限制是已出局的座位报 `is_out`。用 `deploy` 上过备用的座位之后再 `die`，一定出局。
+- `size` 为 8：报 `use_die`，`msg` 为「8 人局换将有名额限制，请点「阵亡」来换上备用武将」。
+
+### 新增错误码
+
+| `code` | 含义 |
+|---|---|
+| `is_out` | 发送者已出局，不能再 `die` 或 `deploy` |
+| `use_die` | `size` 为 8 时不接受 `deploy`，要用 `die` |
+| `no_death` | `revive` 指向的座位没有可撤销的阵亡 |
+
+### 与旧页面、旧数据的兼容
+
+- 旧页面在 `size` 为 8 的房间里点「备用上场」会收到 `use_die` 的中文提示；其余功能不受影响。`size` 为 2..7 时旧页面照常可用。
+- 新页面连到旧服务器：`state` 里没有 `quota` 字段（新服务器在 2..7 人时发的是 `null`，不是缺省），页面据此退回旧的「备用上场」按钮和「阵亡」台词按钮。
+- 存储里的旧房间没有 `quota`，座位上没有 `mainDead`、`out` 和「已亮身份」标记：读取时按「无人阵亡、名额全满」补齐。旧规则下已经上场的备用武将保持原样，不占名额。
+
+## 第三期补充：平移座次（rotate）
+
+决定见设计文档第 13 节（用户原话：「我们有个随机一号位的规则，这样就需要一个平移座次的功能」）。
+
+### 客户端 → 服务器
+
+| `t` | 其余字段 | 允许的阶段 | 说明 |
+|---|---|---|---|
+| `rotate` | `first: 1..size \| null`（必须带这个字段） | lobby、identity、draft、play，仅房主 | 把整桌环形平移，使 `first` 号位变成 1 号位。`null` 表示由服务器随机抽 |
+
+检查顺序：`first` 不是 `null` 也不是 1..`size` 的整数报 `bad_request`；阶段是 ended 报 `wrong_phase`；不是房主报 `not_host`。
+
+通过后：
+
+- 原 `first` 号位变成 1 号位，原 `first + 1` 号位变成 2 号位，依此类推，到 `size` 后绕回 1。换算：原 `o` 号位的新座次是 `((o - first + size) mod size) + 1`。空座位一起移动，所以每个人的左右邻座和顺时针顺序都不变。
+- `first` 为 `null` 时，服务器在**有人的座位**中等概率抽一个（随机数在服务器端产生，客户端不能指定结果）。
+- 座位上的一切跟着人走：昵称、令牌、身份、候选、登场与备用、锁定、`deployed`、`mainDead`、`out`、已亮出的身份。房主身份绑定在令牌上，`hostSeat` 随之变成房主的新座次。阶段、轮次、倒计时、`quota` 都不变。8 人局的裁决只看环形上的相对位置，平移后不需要重新裁决。
+- 连接不需要重连：服务器按令牌认人，每个连接从下一条 `state` 的 `you.seat` 得知自己的新座次。
+- 向所有连接发新的 `state`，再广播 `{"t":"notice","kind":"rotate","from":3,"random":false}`：`from` 是变成 1 号位的那个座位的**原**座次，`random` 表示是否由服务器抽取。
+- `first` 为 1：什么都不变，也不发 `state` 和 `notice`。随机抽到 1 号位时座次同样不变，但仍会发 `state` 和 `notice`（`from` 为 1、`random` 为真），让全桌看到抽签结果。
+- 可以指定空座位（只可能出现在 lobby）。
+
+平移之后，所有带座次的消息（`said.seat`、`death` 的 `seat` 与 `killer`、`die.killer`、`revive.seat`、`kick.seat`、`sit.seat`）都按新座次计。页面收到 `rotate` 提示时，要把自己按座次缓存的东西（台词气泡、台词记录）换算到新座次，并关掉可能引用旧座次的对话框。
+
+旧页面不认识 `rotate` 提示，会忽略它，但仍会按新的 `state` 正确重画座位。

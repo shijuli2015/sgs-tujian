@@ -188,7 +188,8 @@ function assertViewsClean(players, extra, truth) {
       if (seat.seat === me) continue;
       const t = truth[seat.seat];
       const zhuPublic = s.lastVerdict === 'pass' && s.phase !== 'identity' && s.phase !== 'lobby';
-      if (!(ended || (zhuPublic && t.role === 'zhu'))) {
+      // `revealed`: the scenario marks seats that died or killed during play
+      if (!(ended || (zhuPublic && t.role === 'zhu') || (settled && t.revealed))) {
         assert.equal(seat.role, null, `${c.label} sees role of seat ${seat.seat} in ${s.phase}`);
       }
       if (!settled) assert.equal(seat.main, null, `${c.label} sees main of seat ${seat.seat}`);
@@ -252,7 +253,7 @@ await scenario('HTTP: create room, CORS preflight, origin rules, unknown room 40
   ok.close();
 });
 
-await scenario('full game: split -> pass -> 8 locks -> deploy -> end, with a 9th observer', async () => {
+await scenario('full game: split -> pass -> 8 locks -> deaths and revive -> end, with a 9th observer', async () => {
   const { code, players, host } = await seatedRoom();
   const truth = {};
   for (let i = 1; i <= 8; i += 1) truth[i] = { role: null, slugs: [] };
@@ -351,12 +352,107 @@ await scenario('full game: split -> pass -> 8 locks -> deploy -> end, with a 9th
   }
   assertViewsClean(players, [ninth], truth);
 
-  // --- deploy by seat 4
+  // --- deaths. At 8 the old `deploy` is refused; `die` brings the backup on by itself.
+  const all = [...players, ninth];
+  for (const c of all) assert.deepEqual(c.state.quota, { zhu: 2, fan: 2 });
   players[3].send({ t: 'deploy' });
-  await Promise.all(
-    [...players, ninth].map((c) => c.nextState((s) => s.seats[3].deployed === true, 'seat 4 deployed')),
-  );
-  for (const c of [...players, ninth]) assert.equal(c.state.seats[3].backup, cands(4)[1]);
+  await players[3].nextError('use_die');
+
+  // seat 4 (fan) is killed by seat 5 (zhong): backup on, both roles public, fan quota 1
+  players[3].send({ t: 'say', general: cands(4)[0], skill: '阵亡', text: '遗言' });
+  players[3].send({ t: 'die', killer: 5 });
+  const death = await Promise.all(all.map((c) => c.nextNotice('death')));
+  for (const d of death) {
+    assert.deepEqual(d, { t: 'notice', kind: 'death', seat: 4, killer: 5, out: false, deployed: true });
+  }
+  // the death line went out first, to everybody
+  for (const c of all) assert.ok(c.inbox.some((m) => m.t === 'said' && m.seat === 4 && m.skill === '阵亡'), `${c.label} death line`);
+  truth[4].revealed = true;
+  truth[5].revealed = true;
+  for (const c of all) {
+    const s = c.state;
+    assert.equal(s.seats[3].deployed, true);
+    assert.equal(s.seats[3].mainDead, true);
+    assert.equal(s.seats[3].out, false);
+    assert.equal(s.seats[3].backup, cands(4)[1]);
+    assert.equal(s.seats[3].role, 'fan');
+    assert.equal(s.seats[4].role, 'zhong');
+    assert.deepEqual(s.quota, { zhu: 2, fan: 1 });
+  }
+  assertViewsClean(players, [ninth], truth);
+
+  // seat 2 (fan) dies with no killer: only seat 2 is revealed, fan quota 0
+  players[1].send({ t: 'die', killer: null });
+  await Promise.all(all.map((c) => c.nextState((s) => s.quota.fan === 0, 'fan quota used up')));
+  truth[2].revealed = true;
+  assertViewsClean(players, [ninth], truth);
+
+  // seat 8 (fan) has a backup but the quota is gone: out, backup stays secret
+  players[7].send({ t: 'die', killer: null });
+  await Promise.all(all.map((c) => c.nextState((s) => s.seats[7].out === true, 'seat 8 out')));
+  truth[8].revealed = true;
+  for (const c of all) {
+    assert.equal(c.state.seats[7].deployed, false);
+    assert.equal(c.state.seats[7].backup, c === players[7] ? cands(8)[1] : null);
+    assert.equal(c.state.seats[7].role, 'fan');
+    assert.deepEqual(c.state.quota, { zhu: 2, fan: 0 });
+  }
+  players[7].send({ t: 'die', killer: null });
+  await players[7].nextError('is_out');
+  players[6].send({ t: 'die', killer: 8 }); // an out seat cannot be the killer
+  await players[6].nextError('bad_request');
+  assertViewsClean(players, [ninth], truth);
+
+  // only the host can undo; undoing seat 4's death gives the quota back
+  players[3].send({ t: 'revive', seat: 4 });
+  await players[3].nextError('not_host');
+  host.send({ t: 'revive', seat: 4 });
+  await Promise.all(all.map((c) => c.nextState((s) => s.seats[3].mainDead === false, 'seat 4 revived')));
+  for (const c of all) {
+    assert.equal(c.state.seats[3].deployed, false);
+    assert.equal(c.state.seats[3].backup, c === players[3] ? cands(4)[1] : null);
+    assert.equal(c.state.seats[3].role, 'fan'); // stays revealed
+    assert.deepEqual(c.state.quota, { zhu: 2, fan: 1 });
+  }
+  host.send({ t: 'revive', seat: 1 });
+  await host.nextError('no_death');
+  assertViewsClean(players, [ninth], truth);
+
+  // --- the host turns the table: old seat 3 becomes seat 1. Nobody reconnects;
+  // every socket learns its new seat from the next state.
+  players[4].send({ t: 'rotate', first: 3 });
+  await players[4].nextError('not_host');
+  host.send({ t: 'rotate', first: 3 });
+  for (const n of await Promise.all(all.map((c) => c.nextNotice('rotate')))) {
+    assert.deepEqual(n, { t: 'notice', kind: 'rotate', from: 3, random: false });
+  }
+  for (const [i, c] of players.entries()) {
+    const s = c.state;
+    const seat = ((i + 1 - 3 + 8) % 8) + 1;
+    assert.equal(s.you.seat, seat, `${c.label} new seat`);
+    assert.equal(s.you.role, PASS[i]);
+    assert.equal(s.you.main, cands(i + 1)[0]);
+    assert.equal(s.seats[seat - 1].name, `玩家${i + 1}`);
+    assert.equal(s.hostSeat, 7);
+    assert.equal(s.you.isHost, i === 0);
+    assert.equal(s.seats[1].role, 'fan'); // old seat 4, revealed earlier
+    assert.equal(s.seats[5].out, true); // old seat 8
+  }
+  players[2].send({ t: 'say', general: cands(3)[0], skill: '测试', text: '换座后' });
+  assert.equal((await ninth.next((m) => m.t === 'said' && m.text === '换座后', 'said after rotate')).seat, 1);
+  // the server's own draw: some occupied seat, announced as random
+  host.send({ t: 'rotate', first: null });
+  const drawn = await ninth.nextNotice('rotate');
+  assert.equal(drawn.random, true);
+  assert.ok(drawn.from >= 1 && drawn.from <= 8);
+  await Promise.all(players.map((c) => c.nextNotice('rotate')));
+  // turn back so that the original numbering holds for the rest of the scenario
+  const hostAt = host.state.you.seat;
+  if (hostAt !== 1) {
+    host.send({ t: 'rotate', first: hostAt });
+    await Promise.all(all.map((c) => c.nextState((s) => s.hostSeat === 1, 'turned back')));
+  }
+  for (const [i, c] of players.entries()) assert.equal(c.state.you.seat, i + 1);
   assertViewsClean(players, [ninth], truth);
 
   // --- end
@@ -380,6 +476,8 @@ await scenario('full game: split -> pass -> 8 locks -> deploy -> end, with a 9th
     assert.equal(c.state.seats[i].name, `玩家${i + 1}`);
     assert.equal(c.state.you.role, null);
     assert.deepEqual(c.state.you.candidates, []);
+    assert.deepEqual(c.state.quota, { zhu: 2, fan: 2 });
+    assert.ok(c.state.seats.every((x) => x.out === false && x.mainDead === false && x.role === null));
   }
   for (const c of [...players, ninth]) c.close();
 });
@@ -545,6 +643,19 @@ await scenario('size 4: config, 4 sit, unchecked identities pass, 4 locks, deplo
   players[3].send({ t: 'say', general: cands(4)[1], skill: '测试', text: '台词' });
   const said = await players[0].next((m) => m.t === 'said', 'said');
   assert.deepEqual(said, { t: 'said', seat: 4, general: cands(4)[1], skill: '测试', text: '台词' });
+
+  // below 8 there is no quota: seat 2 dies by seat 1's hand, the backup comes on
+  for (const c of everyone) assert.equal(c.state.quota, null);
+  players[1].send({ t: 'die', killer: 1 });
+  await Promise.all(everyone.map((c) => c.nextState((s) => s.seats[1].mainDead === true, 'seat 2 backup on')));
+  truth[1].revealed = true;
+  truth[2].revealed = true;
+  for (const c of everyone) {
+    assert.equal(c.state.seats[1].role, ROLES4[1]);
+    assert.equal(c.state.seats[1].backup, cands(2)[1]);
+    assert.equal(c.state.quota, null);
+  }
+  assertViewsClean(players, [fifth], truth);
 
   host.send({ t: 'end' });
   await Promise.all(everyone.map((c) => c.nextState((s) => s.phase === 'ended', 'ended')));

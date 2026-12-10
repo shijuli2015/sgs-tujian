@@ -85,3 +85,19 @@ export function fillTimeout(pick, rng) {
   if (backup === null) backup = draw();
   return { main, backup };
 }
+
+/** How many backup generals each team may bring on at a table of 8. */
+export const QUOTA_PER_TEAM = 2;
+
+/** Which quota a role draws on: 'zhu' (zhu + zhong) or 'fan' (nei + fan). */
+export function quotaKey(role) {
+  return teamOf(role) === 'A' ? 'zhu' : 'fan';
+}
+
+/**
+ * The backup quota a game starts with. Only a table of 8 is limited; at 2..7
+ * there is no quota at all (null).
+ */
+export function freshQuota(size) {
+  return size === CHECKED_SEATS ? { zhu: QUOTA_PER_TEAM, fan: QUOTA_PER_TEAM } : null;
+}
