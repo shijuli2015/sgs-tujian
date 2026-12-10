@@ -1,0 +1,2742 @@
+{
+ "_note": "皮肤台词再分配提案（proposal），由 lines/fetch_skins.py 生成，未发布到站点。处理对象：lines.json 里 (a) 2 张以上站内卡牌共用同一组台词的技能，(b) 只有一句台词的技能，(c) 默认皮肤音频地址是死链、或所属维基武将有别的死链的技能。方法：1) 用 api.php 的 action=ask 查出台词所属维基武将名下的皮肤页（分类:皮肤，属性 所属武将），取皮肤页源码，解析 {{新版台词|技能:台词1/台词2;…|皮肤编号}}；2) 音频地址按皮肤页给的线索推算（{{音频|路径}} 直给 / #前缀 / 皮肤编号走 Widget:配音 的拼音规则），逐个发 HEAD 请求，只保留返回 200 的；默认台词的地址是死链时，先试同一文件的另一种写法（补 _01 / 文件名全小写），成了就照用并记进 _url_fixes；3) 每组的第一张卡（技能的维基原主优先，其次无前缀、界、其他，技能牌最后）保留默认皮肤台词（skin=默认），其余各卡各拿一个皮肤的台词；默认台词全是死链时第一张卡也拿皮肤台词；有剩余的皮肤再补给台词不足两句的卡。站内 slug 下的 skills 是“建议用来整组替换”的台词：text 照录维基原文，audio 已用 HEAD 确认存在（audio_ok=true，只说明文件存在，没有核对声音内容），skin 是皮肤名，wiki_general 是台词所属的维基武将页。以下划线开头的顶层键都是说明，不是武将：_groups 每组的处理结果；_url_fixes {slug: {技能: [{text, audio, was, fix}]}} 是默认台词的地址修正（同一文件、写法不同，已确认存在，已经用在上面的 skills 里）；_url_fixes_uncertain 同样的结构，但换了目录，台词和文件是否对应是猜的，没有采用；_spare {维基武将: {技能: [台词]}} 是已验证但没分出去的皮肤台词；_silent_remaining 是处理后仍然没有可用音频的（卡, 技能）；_missing_skin_pages 是没取到源码的皮肤页；_old_format_skin_pages 是用旧式 {{台词}} 模板、没有音频线索的皮肤页。",
+ "_fetched": "2026-12-09",
+ "_groups": [
+  {
+   "skill": "劫营",
+   "wiki_general": "神甘宁",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": true,
+   "members": [
+    "gan-ning-swrm",
+    "gan-ning-zpwj"
+   ],
+   "names": [
+    "界甘宁",
+    "谋甘宁"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "万人辟易",
+    "战场荣耀",
+    "神鸦浮屠",
+    "绯狱鸦杀"
+   ],
+   "status": "ok",
+   "spare_lines": 6
+  },
+  {
+   "skill": "媦婉",
+   "wiki_general": "乐小乔",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": true,
+   "members": [
+    "xiao-qiao-lqay",
+    "xiao-qiao-zyll"
+   ],
+   "names": [
+    "乐小乔",
+    "谋小乔"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "暖风恋心",
+    "柔荑惊弦",
+    "浣弦涤音",
+    "芳菲沐音"
+   ],
+   "status": "ok",
+   "spare_lines": 6
+  },
+  {
+   "skill": "心战",
+   "wiki_general": "谋马谡",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": true,
+   "members": [
+    "ma-su-fxqb",
+    "ma-su-gxdn"
+   ],
+   "names": [
+    "谋马谡",
+    "界马谡"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "识蛮破诈"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "灵箜",
+   "wiki_general": "乐周妃",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": true,
+   "members": [
+    "zhou-fei-slfh",
+    "zhou-fei-jzyy"
+   ],
+   "names": [
+    "乐周妃",
+    "周妃"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "姝丽风华",
+    "濯荷涤音",
+    "荷塘月色"
+   ],
+   "status": "ok",
+   "spare_lines": 4
+  },
+  {
+   "skill": "伏间",
+   "wiki_general": "曹婴",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "cao-ying-cylx"
+   ],
+   "names": [
+    "曹婴"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "凌人",
+   "wiki_general": "曹婴",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "cao-ying-cylx"
+   ],
+   "names": [
+    "曹婴"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "凶镬",
+   "wiki_general": "徐荣",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xu-rong-xtzm"
+   ],
+   "names": [
+    "徐荣"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "制蛮",
+   "wiki_general": "关索",
+   "reasons": [
+    "single-line",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "guan-suo-ttjx"
+   ],
+   "names": [
+    "关索"
+   ],
+   "default_lines": 1,
+   "default_dead": 1,
+   "default_fixed": 1,
+   "skins": [
+    "默认",
+    "万花簇威",
+    "兔娇春浓",
+    "柿暖秋实"
+   ],
+   "status": "ok",
+   "spare_lines": 2
+  },
+  {
+   "skill": "咆哮",
+   "wiki_general": "夏侯霸",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xia-hou-ba-xgsz"
+   ],
+   "names": [
+    "夏侯霸"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "奋威",
+   "wiki_general": "贺齐",
+   "reasons": [
+    "single-line",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "he-qi-jnk"
+   ],
+   "names": [
+    "贺齐"
+   ],
+   "default_lines": 1,
+   "default_dead": 1,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-skin-page"
+  },
+  {
+   "skill": "当先",
+   "wiki_general": "关索",
+   "reasons": [
+    "single-line",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "guan-suo-ttjx"
+   ],
+   "names": [
+    "关索"
+   ],
+   "default_lines": 1,
+   "default_dead": 1,
+   "default_fixed": 1,
+   "skins": [
+    "默认",
+    "万花簇威",
+    "兔娇春浓",
+    "柿暖秋实"
+   ],
+   "status": "ok",
+   "spare_lines": 3
+  },
+  {
+   "skill": "怀橘",
+   "wiki_general": "陆绩",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "lu-ji-ygym"
+   ],
+   "names": [
+    "谋陆绩"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "挑衅",
+   "wiki_general": "夏侯霸",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xia-hou-ba-xgsz"
+   ],
+   "names": [
+    "夏侯霸"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "明策",
+   "wiki_general": "陈宫",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "chen-gong-yzej"
+   ],
+   "names": [
+    "谋陈宫"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-verified-skin-audio"
+  },
+  {
+   "skill": "智迟",
+   "wiki_general": "陈宫",
+   "reasons": [
+    "shared",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "chen-gong-yzej",
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "谋陈宫",
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-verified-skin-audio"
+  },
+  {
+   "skill": "杀绝",
+   "wiki_general": "徐荣",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xu-rong-xtzm"
+   ],
+   "names": [
+    "徐荣"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "武圣",
+   "wiki_general": "关索",
+   "reasons": [
+    "single-line",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "guan-suo-ttjx"
+   ],
+   "names": [
+    "关索"
+   ],
+   "default_lines": 1,
+   "default_dead": 1,
+   "default_fixed": 1,
+   "skins": [
+    "默认",
+    "万花簇威",
+    "兔娇春浓",
+    "柿暖秋实"
+   ],
+   "status": "ok",
+   "spare_lines": 2
+  },
+  {
+   "skill": "法箓",
+   "wiki_general": "张琪瑛",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "zhang-qi-ying-lyqf"
+   ],
+   "names": [
+    "张琪瑛"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "潜心",
+   "wiki_general": "徐庶",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xu-shu-ydxx"
+   ],
+   "names": [
+    "谋徐庶"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [
+    "离客暮雨"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "灭计",
+   "wiki_general": "李儒",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "li-ru-fdgs"
+   ],
+   "names": [
+    "界李儒"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-verified-skin-audio"
+  },
+  {
+   "skill": "点化",
+   "wiki_general": "张琪瑛",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "zhang-qi-ying-lyqf"
+   ],
+   "names": [
+    "张琪瑛"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "焚城",
+   "wiki_general": "李儒",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "li-ru-fdgs"
+   ],
+   "names": [
+    "界李儒"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-verified-skin-audio"
+  },
+  {
+   "skill": "真仪",
+   "wiki_general": "张琪瑛",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "zhang-qi-ying-lyqf"
+   ],
+   "names": [
+    "张琪瑛"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "矢北",
+   "wiki_general": "沮授",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "ju-shou-ldty"
+   ],
+   "names": [
+    "界沮授"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-verified-skin-audio"
+  },
+  {
+   "skill": "矢北",
+   "wiki_general": "沮授",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-verified-skin-audio"
+  },
+  {
+   "skill": "短兵",
+   "wiki_general": "贺齐",
+   "reasons": [
+    "single-line",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "he-qi-jnk"
+   ],
+   "names": [
+    "贺齐"
+   ],
+   "default_lines": 1,
+   "default_dead": 1,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-skin-page"
+  },
+  {
+   "skill": "神速",
+   "wiki_general": "夏侯霸",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xia-hou-ba-xgsz"
+   ],
+   "names": [
+    "夏侯霸"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "绝策",
+   "wiki_general": "李儒",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "li-ru-fdgs"
+   ],
+   "names": [
+    "界李儒"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-verified-skin-audio"
+  },
+  {
+   "skill": "英姿",
+   "wiki_general": "贺齐",
+   "reasons": [
+    "single-line",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "he-qi-jnk"
+   ],
+   "names": [
+    "贺齐"
+   ],
+   "default_lines": 1,
+   "default_dead": 1,
+   "default_fixed": 0,
+   "skins": [],
+   "status": "silent-no-skin-page"
+  },
+  {
+   "skill": "荐言",
+   "wiki_general": "徐庶",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xu-shu-ydxx"
+   ],
+   "names": [
+    "谋徐庶"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [
+    "离客暮雨"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "诛害",
+   "wiki_general": "徐庶",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "xu-shu-ydxx"
+   ],
+   "names": [
+    "谋徐庶"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [
+    "离客暮雨"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "遗礼",
+   "wiki_general": "陆绩",
+   "reasons": [
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "lu-ji-ygym"
+   ],
+   "names": [
+    "谋陆绩"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 2,
+   "skins": [
+    "默认"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "铁骑",
+   "wiki_general": "马超",
+   "reasons": [
+    "shared",
+    "dead-default"
+   ],
+   "same_character": false,
+   "members": [
+    "ma-teng-hdym",
+    "ma-yun-lu-jnk"
+   ],
+   "names": [
+    "马腾",
+    "马云騄"
+   ],
+   "default_lines": 2,
+   "default_dead": 2,
+   "default_fixed": 0,
+   "skins": [
+    "战场荣耀"
+   ],
+   "status": "split",
+   "spare_lines": 0
+  },
+  {
+   "skill": "伏骑",
+   "wiki_general": "麴义",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "qu-yi-hbgy",
+    "yuan-shao-jnc"
+   ],
+   "names": [
+    "军麹义",
+    "袁绍"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "斫马之厉",
+    "界桥建功",
+    "磐河对峙",
+    "突阵奋威",
+    "虎贲冠勇"
+   ],
+   "status": "ok",
+   "spare_lines": 8
+  },
+  {
+   "skill": "反馈",
+   "wiki_general": "司马懿",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "si-ma-yi-ylrh",
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "谋司马懿",
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认"
+   ],
+   "status": "no-verified-skin-audio"
+  },
+  {
+   "skill": "寸目",
+   "wiki_general": "许攸",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "xu-you-wwqj",
+    "peng-yang-cmpb"
+   ],
+   "names": [
+    "许攸",
+    "彭羕"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "战场绝版(S37)",
+    "战场绝版(S8)"
+   ],
+   "status": "ok",
+   "spare_lines": 2
+  },
+  {
+   "skill": "成略",
+   "wiki_general": "许攸",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "xu-you-wwqj",
+    "yuan-shao-jnc"
+   ],
+   "names": [
+    "许攸",
+    "袁绍"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "战场绝版(S37)",
+    "战场绝版(S8)"
+   ],
+   "status": "ok",
+   "spare_lines": 2
+  },
+  {
+   "skill": "撰文",
+   "wiki_general": "谋陈琳",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "chen-lin-hmdq",
+    "cao-zhi-jnk"
+   ],
+   "names": [
+    "陈琳",
+    "曹植"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "战意挥毫",
+    "翰墨丹青"
+   ],
+   "status": "ok",
+   "spare_lines": 2
+  },
+  {
+   "skill": "潜袭",
+   "wiki_general": "马岱",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "ma-dai-yhez",
+    "ma-yun-lu-jnk"
+   ],
+   "names": [
+    "界马岱",
+    "马云騄"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认"
+   ],
+   "status": "no-verified-skin-audio"
+  },
+  {
+   "skill": "筹策",
+   "wiki_general": "戏志才",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "xi-zhi-cai-fsdyc",
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "戏志才",
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "忠魏河山"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "节命",
+   "wiki_general": "荀彧",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "xun-yu-zcjb",
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "界荀彧",
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认"
+   ],
+   "status": "no-verified-skin-audio"
+  },
+  {
+   "skill": "贲育",
+   "wiki_general": "程昱",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "cheng-yu-fyqj",
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "程昱",
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "腹蕴千军"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "遗计",
+   "wiki_general": "郭嘉",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "guo-jia-ysfh",
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "界郭嘉",
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "钟灵四时"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "锋略",
+   "wiki_general": "荀谌",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "xun-chen-hxhs",
+    "yuan-shao-jnc"
+   ],
+   "names": [
+    "荀谌",
+    "袁绍"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "乱世谋主",
+    "谋定冀州",
+    "锦绣文澜"
+   ],
+   "status": "ok",
+   "spare_lines": 4
+  },
+  {
+   "skill": "鸡肋",
+   "wiki_general": "杨修",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "yang-xiu-dlps",
+    "mo-cao-cao-sg"
+   ],
+   "names": [
+    "杨修",
+    "魔曹操·似故"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "度龙品酥"
+   ],
+   "status": "ok",
+   "spare_lines": 0
+  },
+  {
+   "skill": "龙魂",
+   "wiki_general": "神赵云",
+   "reasons": [
+    "shared"
+   ],
+   "same_character": false,
+   "members": [
+    "zhao-yun-lthy",
+    "ma-yun-lu-jnk"
+   ],
+   "names": [
+    "神赵云",
+    "马云騄"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认",
+    "孤胆救主",
+    "御龙在天",
+    "百战金甲",
+    "百战金甲·至臻",
+    "神龙佑主"
+   ],
+   "status": "ok",
+   "spare_lines": 8
+  },
+  {
+   "skill": "征南",
+   "wiki_general": "关索",
+   "reasons": [
+    "suspect"
+   ],
+   "same_character": false,
+   "members": [
+    "guan-suo-ttjx"
+   ],
+   "names": [
+    "关索"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认"
+   ],
+   "status": "default-ok"
+  },
+  {
+   "skill": "渐营",
+   "wiki_general": "沮授",
+   "reasons": [
+    "suspect"
+   ],
+   "same_character": false,
+   "members": [
+    "yuan-shao-jnc"
+   ],
+   "names": [
+    "袁绍"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认"
+   ],
+   "status": "default-ok"
+  },
+  {
+   "skill": "渐营",
+   "wiki_general": "沮授",
+   "reasons": [
+    "suspect"
+   ],
+   "same_character": false,
+   "members": [
+    "ju-shou-ldty"
+   ],
+   "names": [
+    "界沮授"
+   ],
+   "default_lines": 2,
+   "default_dead": 0,
+   "default_fixed": 0,
+   "skins": [
+    "默认"
+   ],
+   "status": "default-ok"
+  }
+ ],
+ "_url_fixes": {
+  "cao-ying-cylx": {
+   "伏间": [
+    {
+     "text": "兵者，诡道也。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_fujian_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_FuJian_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "粮资军备，一览无遗。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_fujian_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_FuJian_02.mp3",
+     "fix": "lowercase"
+    }
+   ],
+   "凌人": [
+    {
+     "text": "敌势已缓，休要走了，老贼！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_lingren_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_LingRen_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "精兵如炬，困龙难飞！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_lingren_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_LingRen_02.mp3",
+     "fix": "lowercase"
+    }
+   ]
+  },
+  "xu-rong-xtzm": {
+   "凶镬": [
+    {
+     "text": "此镬加之于你，定有所伤。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_xionghuo_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_XiongHuo_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "凶镬沿袭，怎会轻易无伤？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_xionghuo_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_XiongHuo_02.mp3",
+     "fix": "lowercase"
+    }
+   ],
+   "杀绝": [
+    {
+     "text": "杀伐决绝，不留后患。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_shajue_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_ShaJue_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "吾既出，必绝之。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_shajue_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_ShaJue_02.mp3",
+     "fix": "lowercase"
+    }
+   ]
+  },
+  "guan-suo-ttjx": {
+   "制蛮": [
+    {
+     "text": "蛮夷可抚，不可剿。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_ZhiMan_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_ZhiMan.mp3",
+     "fix": "suffix-01"
+    }
+   ],
+   "当先": [
+    {
+     "text": "各位将军，且让小辈先行出战！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_DangXian_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_DangXian.mp3",
+     "fix": "suffix-01"
+    }
+   ],
+   "武圣": [
+    {
+     "text": "逆贼！可识得关氏之勇？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_WuSheng_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_WuSheng.mp3",
+     "fix": "suffix-01"
+    }
+   ]
+  },
+  "xia-hou-ba-xgsz": {
+   "咆哮": [
+    {
+     "text": "喝！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_paoxiao_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_PaoXiao_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "受死吧！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_paoxiao_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_PaoXiao_02.mp3",
+     "fix": "lowercase"
+    }
+   ],
+   "挑衅": [
+    {
+     "text": "跪下受降，饶你不死！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_tiaoxin_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_TiaoXin_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "黄口小儿，可听过将军名号？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_tiaoxin_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_TiaoXin_02.mp3",
+     "fix": "lowercase"
+    }
+   ],
+   "神速": [
+    {
+     "text": "冲杀敌阵，来去如电！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_shensu_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_ShenSu_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "今日有恙在身，须速战速决！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_shensu_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_ShenSu_02.mp3",
+     "fix": "lowercase"
+    }
+   ]
+  },
+  "lu-ji-ygym": {
+   "怀橘": [
+    {
+     "text": "情深舐犊，怀擢藏橘。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_huaiju_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_HuaiJu_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "袖中怀绿桔，遗母报乳哺。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_huaiju_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_HuaiJu_02.mp3",
+     "fix": "lowercase"
+    }
+   ],
+   "遗礼": [
+    {
+     "text": "行遗礼之举，于不敬王者。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_yili_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_YiLi_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "遗失礼仪，则俱非议。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_yili_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_YiLi_02.mp3",
+     "fix": "lowercase"
+    }
+   ]
+  },
+  "zhang-qi-ying-lyqf": {
+   "法箓": [
+    {
+     "text": "求法之道，以司籙籍。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_falu_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_FaLu_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "取舍有法，方得其法。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_falu_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_FaLu_02.mp3",
+     "fix": "lowercase"
+    }
+   ],
+   "点化": [
+    {
+     "text": "大道无形，点化无为。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_dianhua_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_DianHua_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "得此点化，必得大道。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_dianhua_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_DianHua_02.mp3",
+     "fix": "lowercase"
+    }
+   ],
+   "真仪": [
+    {
+     "text": "不疾不徐，自爱自重。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_zhenyi_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_ZhenYi_01.mp3",
+     "fix": "lowercase"
+    },
+    {
+     "text": "紫薇星辰，斗数之仪。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_zhenyi_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_ZhenYi_02.mp3",
+     "fix": "lowercase"
+    }
+   ]
+  }
+ },
+ "_url_fixes_uncertain": {
+  "chen-gong-yzej": {
+   "明策": [
+    {
+     "text": "如此，霸业可图也。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_MingCe_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong01/ChenGong_MingCe_01.mp3",
+     "fix": "folder-02"
+    },
+    {
+     "text": "如此，一击可擒也。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_MingCe_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong01/ChenGong_MingCe_02.mp3",
+     "fix": "folder-02"
+    }
+   ],
+   "智迟": [
+    {
+     "text": "如今之计，唯有退守，再做决断。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong01/ChenGong_ZhiChi_01.mp3",
+     "fix": "folder-02"
+    },
+    {
+     "text": "若吾早知如此……",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong01/ChenGong_ZhiChi_02.mp3",
+     "fix": "folder-02"
+    }
+   ]
+  },
+  "mo-cao-cao-sg": {
+   "A 智迟": [
+    {
+     "text": "如今之计，唯有退守，再做决断。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong01/ChenGong_ZhiChi_01.mp3",
+     "fix": "folder-02"
+    },
+    {
+     "text": "若吾早知如此……",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong02/ChenGong_ZhiChi_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong01/ChenGong_ZhiChi_02.mp3",
+     "fix": "folder-02"
+    }
+   ]
+  },
+  "ma-teng-hdym": {
+   "铁骑": [
+    {
+     "text": "敌人阵型已乱，随我杀！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machaopo01/MaChaoPo_TieJiPo_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_01.mp3",
+     "fix": "manual"
+    },
+    {
+     "text": "目标敌阵，全军突击！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machaopo01/MaChaoPo_TieJiPo_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_02.mp3",
+     "fix": "manual"
+    }
+   ]
+  },
+  "ma-yun-lu-jnk": {
+   "铁骑": [
+    {
+     "text": "敌人阵型已乱，随我杀！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machaopo01/MaChaoPo_TieJiPo_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_01.mp3",
+     "fix": "manual"
+    },
+    {
+     "text": "目标敌阵，全军突击！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machaopo01/MaChaoPo_TieJiPo_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_02.mp3",
+     "fix": "manual"
+    }
+   ]
+  }
+ },
+ "_spare": {
+  "神甘宁": {
+   "劫营": [
+    {
+     "text": "夜入魏军，惊骇鼓噪。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning04/ShenGanNing_JieYing_01.mp3",
+     "audio_ok": true,
+     "skin": "战场荣耀",
+     "wiki_general": "神甘宁"
+    },
+    {
+     "text": "逾垒入营，可斩敌首。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning04/ShenGanNing_JieYing_02.mp3",
+     "audio_ok": true,
+     "skin": "战场荣耀",
+     "wiki_general": "神甘宁"
+    },
+    {
+     "text": "有骁将如斯，劫营当入无人之境。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning01/ShenGanNing_JieYing_01.mp3",
+     "audio_ok": true,
+     "skin": "神鸦浮屠",
+     "wiki_general": "神甘宁"
+    },
+    {
+     "text": "月黑风高夜，劫营放火时。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning01/ShenGanNing_JieYing_02.mp3",
+     "audio_ok": true,
+     "skin": "神鸦浮屠",
+     "wiki_general": "神甘宁"
+    },
+    {
+     "text": "驱兵解鸳铃，劫寨背锦帆！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning02/ShenGanNing_JieYing_01.mp3",
+     "audio_ok": true,
+     "skin": "绯狱鸦杀",
+     "wiki_general": "神甘宁"
+    },
+    {
+     "text": "神箭破坚寨，虎贲缚黄龙！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning02/ShenGanNing_JieYing_02.mp3",
+     "audio_ok": true,
+     "skin": "绯狱鸦杀",
+     "wiki_general": "神甘宁"
+    }
+   ]
+  },
+  "乐小乔": {
+   "媦婉": [
+    {
+     "text": "桃花尽芳菲，犹有一枝别样红。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao04/YueXiaoQiao_WeiWan_01.mp3",
+     "audio_ok": true,
+     "skin": "柔荑惊弦",
+     "wiki_general": "乐小乔"
+    },
+    {
+     "text": "早莺啄杏花，小桥东风到谁家？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao04/YueXiaoQiao_WeiWan_02.mp3",
+     "audio_ok": true,
+     "skin": "柔荑惊弦",
+     "wiki_general": "乐小乔"
+    },
+    {
+     "text": "佳人倚笑花颜羞，粉黛清丽同婉游。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao05/YueXiaoQiao_WeiWan_01.mp3",
+     "audio_ok": true,
+     "skin": "浣弦涤音",
+     "wiki_general": "乐小乔"
+    },
+    {
+     "text": "明朝当炉沽绿蚁，渍染绛衣，何妨捕蝶白沙堤。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao05/YueXiaoQiao_WeiWan_02.mp3",
+     "audio_ok": true,
+     "skin": "浣弦涤音",
+     "wiki_general": "乐小乔"
+    },
+    {
+     "text": "豆蔻挂枝头，小厮卖杏花，且放纸鸢游青崖。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao02/YueXiaoQiao_WeiWan_01.mp3",
+     "audio_ok": true,
+     "skin": "芳菲沐音",
+     "wiki_general": "乐小乔"
+    },
+    {
+     "text": "小妹采芦花，云鬓染青梅，谁家总角骑竹马？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao02/YueXiaoQiao_WeiWan_02.mp3",
+     "audio_ok": true,
+     "skin": "芳菲沐音",
+     "wiki_general": "乐小乔"
+    }
+   ]
+  },
+  "乐周妃": {
+   "灵箜": [
+    {
+     "text": "灵箜有意解相思，夕照独倚楼外楼。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei02/YueZhouFei_LingHou_01.mp3",
+     "audio_ok": true,
+     "skin": "濯荷涤音",
+     "wiki_general": "乐周妃"
+    },
+    {
+     "text": "青山不解秋心意，绿衣落华秋色收。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei02/YueZhouFei_LingHou_02.mp3",
+     "audio_ok": true,
+     "skin": "濯荷涤音",
+     "wiki_general": "乐周妃"
+    },
+    {
+     "text": "箜篌留古韵，凤钗诉路幽。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei03/YueZhouFei_LingHou_01.mp3",
+     "audio_ok": true,
+     "skin": "荷塘月色",
+     "wiki_general": "乐周妃"
+    },
+    {
+     "text": "箜篌竹风落，妾意诉郎情。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei03/YueZhouFei_LingHou_02.mp3",
+     "audio_ok": true,
+     "skin": "荷塘月色",
+     "wiki_general": "乐周妃"
+    }
+   ]
+  },
+  "关索": {
+   "制蛮": [
+    {
+     "text": "卿心似蛮鹿徙于野，我以此情作陷，欲捕之而还。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo04/GuanSuo_ZhiMan_01.mp3",
+     "audio_ok": true,
+     "skin": "兔娇春浓",
+     "wiki_general": "关索"
+    },
+    {
+     "text": "家雀莺哥听好了，休要啄我家柿子！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo08/GuanSuo_ZhiMan_01.mp3",
+     "audio_ok": true,
+     "skin": "柿暖秋实",
+     "wiki_general": "关索"
+    }
+   ],
+   "当先": [
+    {
+     "text": "好逑窈窕之心，但有先者得月，无顾盼者登楼。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo04/GuanSuo_DangXian_01.mp3",
+     "audio_ok": true,
+     "skin": "兔娇春浓",
+     "wiki_general": "关索"
+    },
+    {
+     "text": "阿娘稍安勿躁，待我先尝尝甜不甜。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo08/GuanSuo_DangXian_01.mp3",
+     "audio_ok": true,
+     "skin": "柿暖秋实",
+     "wiki_general": "关索"
+    },
+    {
+     "text": "谁说这柿不甜啊，这柿子可太棒了！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo08/GuanSuo_DangXian_02.mp3",
+     "audio_ok": true,
+     "skin": "柿暖秋实",
+     "wiki_general": "关索"
+    }
+   ],
+   "武圣": [
+    {
+     "text": "愿舞刀罡唤春风，此花开处皆江南！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo04/GuanSuo_WuSheng_01.mp3",
+     "audio_ok": true,
+     "skin": "兔娇春浓",
+     "wiki_general": "关索"
+    },
+    {
+     "text": "此杆长八尺，专打枝上柿！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo08/GuanSuo_WuSheng_01.mp3",
+     "audio_ok": true,
+     "skin": "柿暖秋实",
+     "wiki_general": "关索"
+    }
+   ]
+  },
+  "麴义": {
+   "伏骑": [
+    {
+     "text": "休走，白马之徒。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi05/QuYi_FuJi_01.mp3",
+     "audio_ok": true,
+     "skin": "界桥建功",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "你已毫无退路了，哈哈哈。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi05/QuYi_FuJi_02.mp3",
+     "audio_ok": true,
+     "skin": "界桥建功",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "铁骑出征，寸草不生！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi03/QuYi_FuJi_01.mp3",
+     "audio_ok": true,
+     "skin": "磐河对峙",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "威压之下，岂敢妄动！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi03/QuYi_FuJi_02.mp3",
+     "audio_ok": true,
+     "skin": "磐河对峙",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "皆道天马踏飞燕，见我也须尽低眉！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi07/QuYi_FuJi_01.mp3",
+     "audio_ok": true,
+     "skin": "突阵奋威",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "先登如山不可撼，力压公孙镇白马！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi07/QuYi_FuJi_02.mp3",
+     "audio_ok": true,
+     "skin": "突阵奋威",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "唱罢大风歌，再分麾下炙，渴饮北马血！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi08/QuYi_FuJi_01.mp3",
+     "audio_ok": true,
+     "skin": "虎贲冠勇",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "钢锋折马蹄，长刀所向，塞北再无啾啾声！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi08/QuYi_FuJi_02.mp3",
+     "audio_ok": true,
+     "skin": "虎贲冠勇",
+     "wiki_general": "麴义"
+    }
+   ]
+  },
+  "许攸": {
+   "寸目": [
+    {
+     "text": "眼前事急，不用周全。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou01/Xuyou_Cunmu_01.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S8)",
+     "wiki_general": "许攸"
+    },
+    {
+     "text": "这些足够，不需长远考虑。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou01/Xuyou_Cunmu_02.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S8)",
+     "wiki_general": "许攸"
+    }
+   ],
+   "成略": [
+    {
+     "text": "阿瞒，必对此策满意。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou01/Xuyou_Chenglue_01.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S8)",
+     "wiki_general": "许攸"
+    },
+    {
+     "text": "谋略已成，即可用之。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou01/Xuyou_Chenglue_02.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S8)",
+     "wiki_general": "许攸"
+    }
+   ]
+  },
+  "谋陈琳": {
+   "撰文": [
+    {
+     "text": "操，在秦为赵高，为女类吕雉，体肥则卓二世。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouchenlin02/MouChenLin_ZhuanWen_01.mp3",
+     "audio_ok": true,
+     "skin": "翰墨丹青",
+     "wiki_general": "谋陈琳"
+    },
+    {
+     "text": "今冀州长戟百万，汝等何不扬素挥以启降路？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouchenlin02/MouChenLin_ZhuanWen_02.mp3",
+     "audio_ok": true,
+     "skin": "翰墨丹青",
+     "wiki_general": "谋陈琳"
+    }
+   ]
+  },
+  "荀谌": {
+   "锋略": [
+    {
+     "text": "书生腹有千军略，笔锋犹比剑锋利！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen03/XunChen_FengLue_01.mp3",
+     "audio_ok": true,
+     "skin": "谋定冀州",
+     "wiki_general": "荀谌"
+    },
+    {
+     "text": "以笔做锋略河洛，义襄冀北千秋业！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen03/XunChen_FengLue_02.mp3",
+     "audio_ok": true,
+     "skin": "谋定冀州",
+     "wiki_general": "荀谌"
+    },
+    {
+     "text": "手握十全谋筹之卷，腹含百战雄兵之锋。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen04/XunChen_FengLue_01.mp3",
+     "audio_ok": true,
+     "skin": "锦绣文澜",
+     "wiki_general": "荀谌"
+    },
+    {
+     "text": "心有万众归一之策，口吐千里纵横之言。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen04/XunChen_FengLue_02.mp3",
+     "audio_ok": true,
+     "skin": "锦绣文澜",
+     "wiki_general": "荀谌"
+    }
+   ]
+  },
+  "神赵云": {
+   "龙魂": [
+    {
+     "text": "龙战于野，其血玄黄！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun04/shenzhaoyun_longhun01.mp3",
+     "audio_ok": true,
+     "skin": "御龙在天",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "潜龙勿用，藏锋守拙！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun04/shenzhaoyun_longhun02.mp3",
+     "audio_ok": true,
+     "skin": "御龙在天",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "八尺之身，秉义承武，胸腹可栖万丈苍龙。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun06/shenzhaoyun_longhun01.mp3",
+     "audio_ok": true,
+     "skin": "百战金甲",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "左执青釭，右擎龙胆，此天下，可有挡我者。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun06/shenzhaoyun_longhun02.mp3",
+     "audio_ok": true,
+     "skin": "百战金甲",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "九阳断魂，斩却三尸，脱凡蜕而化应龙。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun07/shenzhaoyun_longhun01.mp3",
+     "audio_ok": true,
+     "skin": "百战金甲·至臻",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "潜龙在渊，声震九天，身可战于四野。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun07/shenzhaoyun_longhun02.mp3",
+     "audio_ok": true,
+     "skin": "百战金甲·至臻",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "来感受这，降世神龙的力量吧。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun02/shenzhaoyun_longhun01.mp3",
+     "audio_ok": true,
+     "skin": "神龙佑主",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "龙魂在身，凡人不可近。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun02/shenzhaoyun_longhun02.mp3",
+     "audio_ok": true,
+     "skin": "神龙佑主",
+     "wiki_general": "神赵云"
+    }
+   ]
+  }
+ },
+ "_silent_remaining": [
+  {
+   "slug": "chen-gong-yzej",
+   "skill": "明策"
+  },
+  {
+   "slug": "chen-gong-yzej",
+   "skill": "智迟"
+  },
+  {
+   "slug": "he-qi-jnk",
+   "skill": "奋威"
+  },
+  {
+   "slug": "he-qi-jnk",
+   "skill": "短兵"
+  },
+  {
+   "slug": "he-qi-jnk",
+   "skill": "英姿"
+  },
+  {
+   "slug": "ju-shou-ldty",
+   "skill": "矢北"
+  },
+  {
+   "slug": "li-ru-fdgs",
+   "skill": "灭计"
+  },
+  {
+   "slug": "li-ru-fdgs",
+   "skill": "焚城"
+  },
+  {
+   "slug": "li-ru-fdgs",
+   "skill": "绝策"
+  },
+  {
+   "slug": "mo-cao-cao-sg",
+   "skill": "7 矢北"
+  },
+  {
+   "slug": "mo-cao-cao-sg",
+   "skill": "A 智迟"
+  }
+ ],
+ "_missing_skin_pages": [],
+ "_old_format_skin_pages": [
+  "一合而斩*马岱",
+  "临危受命*马岱",
+  "付之一炬*李儒",
+  "开泰盛世*沮授",
+  "开泰盛世*郭嘉",
+  "战场绝版*荀彧",
+  "排兵布局*沮授",
+  "逆转官渡*许攸"
+ ],
+ "gan-ning-swrm": {
+  "skills": {
+   "劫营": [
+    {
+     "text": "裹甲衔枚，劫营如入无人之境。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell180_1.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "神甘宁"
+    },
+    {
+     "text": "劫营速战，措手不及。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell180_2.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "神甘宁"
+    }
+   ]
+  }
+ },
+ "gan-ning-zpwj": {
+  "skills": {
+   "劫营": [
+    {
+     "text": "百骑劫魏营，功震天下英。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning03/ShenGanNing_JieYing_01.mp3",
+     "audio_ok": true,
+     "skin": "万人辟易",
+     "wiki_general": "神甘宁"
+    },
+    {
+     "text": "劫敌营寨，以破其胆。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenganning03/ShenGanNing_JieYing_02.mp3",
+     "audio_ok": true,
+     "skin": "万人辟易",
+     "wiki_general": "神甘宁"
+    }
+   ]
+  }
+ },
+ "xiao-qiao-lqay": {
+  "skills": {
+   "媦婉": [
+    {
+     "text": "繁花初成，所幸未晚于桑榆。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao01/YueXiaoQiao_WeiWan_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "乐小乔"
+    },
+    {
+     "text": "群胥泛舟，共载佳期若瑶梦。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao01/YueXiaoQiao_WeiWan_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "乐小乔"
+    }
+   ]
+  }
+ },
+ "xiao-qiao-zyll": {
+  "skills": {
+   "媦婉": [
+    {
+     "text": "挽指戏彩蝶，双姝绕枝头，姐妹情长绵绵意。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao03/YueXiaoQiao_WeiWan_01.mp3",
+     "audio_ok": true,
+     "skin": "暖风恋心",
+     "wiki_general": "乐小乔"
+    },
+    {
+     "text": "馨香次第来，紫红妆东风，佳人不唯立江北。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuexiaoqiao03/YueXiaoQiao_WeiWan_02.mp3",
+     "audio_ok": true,
+     "skin": "暖风恋心",
+     "wiki_general": "乐小乔"
+    }
+   ]
+  }
+ },
+ "ma-su-fxqb": {
+  "skills": {
+   "心战": [
+    {
+     "text": "蛮王七纵终归汉，我思一计定乾坤。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu01/MouMaSu_XinZhan_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "谋马谡"
+    },
+    {
+     "text": "平夷在乎心，其心既羁，其行当效。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu01/MouMaSu_XinZhan_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "谋马谡"
+    }
+   ]
+  }
+ },
+ "ma-su-gxdn": {
+  "skills": {
+   "心战": [
+    {
+     "text": "蛮夷之勇，血气尔，克其心城，必不战而屈。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu02/MouMaSu_XinZhan_01.mp3",
+     "audio_ok": true,
+     "skin": "识蛮破诈",
+     "wiki_general": "谋马谡"
+    },
+    {
+     "text": "孟获恃勇，诸部怀怨，一纸盟书可换刀戈。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/moumasu02/MouMaSu_XinZhan_02.mp3",
+     "audio_ok": true,
+     "skin": "识蛮破诈",
+     "wiki_general": "谋马谡"
+    }
+   ]
+  }
+ },
+ "zhou-fei-slfh": {
+  "skills": {
+   "灵箜": [
+    {
+     "text": "箜篌奏晚歌，渔樵有归期。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei01/YueZhouFei_LingHou_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "乐周妃"
+    },
+    {
+     "text": "吴宫绿荷惊涟漪，飞燕啄新泥。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei01/YueZhouFei_LingHou_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "乐周妃"
+    }
+   ]
+  }
+ },
+ "zhou-fei-jzyy": {
+  "skills": {
+   "灵箜": [
+    {
+     "text": "一曲箜篌引清秋，柔情脉脉上西楼。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei04/YueZhouFei_LingHou_01.mp3",
+     "audio_ok": true,
+     "skin": "姝丽风华",
+     "wiki_general": "乐周妃"
+    },
+    {
+     "text": "指尖箜篌弦未静，落日余霞对凝眸。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuezhoufei04/YueZhouFei_LingHou_02.mp3",
+     "audio_ok": true,
+     "skin": "姝丽风华",
+     "wiki_general": "乐周妃"
+    }
+   ]
+  }
+ },
+ "cao-ying-cylx": {
+  "skills": {
+   "伏间": [
+    {
+     "text": "兵者，诡道也。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_fujian_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "曹婴"
+    },
+    {
+     "text": "粮资军备，一览无遗。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_fujian_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "曹婴"
+    }
+   ],
+   "凌人": [
+    {
+     "text": "敌势已缓，休要走了，老贼！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_lingren_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "曹婴"
+    },
+    {
+     "text": "精兵如炬，困龙难飞！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/caoying_lingren_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "曹婴"
+    }
+   ]
+  }
+ },
+ "xu-rong-xtzm": {
+  "skills": {
+   "凶镬": [
+    {
+     "text": "此镬加之于你，定有所伤。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_xionghuo_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "徐荣"
+    },
+    {
+     "text": "凶镬沿袭，怎会轻易无伤？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_xionghuo_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "徐荣"
+    }
+   ],
+   "杀绝": [
+    {
+     "text": "杀伐决绝，不留后患。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_shajue_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "徐荣"
+    },
+    {
+     "text": "吾既出，必绝之。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/xurong_shajue_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "徐荣"
+    }
+   ]
+  }
+ },
+ "guan-suo-ttjx": {
+  "skills": {
+   "制蛮": [
+    {
+     "text": "蛮夷可抚，不可剿。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_ZhiMan_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "关索"
+    },
+    {
+     "text": "败军之将，自当纳贡。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo02/GuanSuo_ZhiMan_01.mp3",
+     "audio_ok": true,
+     "skin": "万花簇威",
+     "wiki_general": "关索"
+    }
+   ],
+   "当先": [
+    {
+     "text": "各位将军，且让小辈先行出战！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_DangXian_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "关索"
+    },
+    {
+     "text": "时时居先，方可快人一步。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo02/GuanSuo_DangXian_01.mp3",
+     "audio_ok": true,
+     "skin": "万花簇威",
+     "wiki_general": "关索"
+    }
+   ],
+   "武圣": [
+    {
+     "text": "逆贼！可识得关氏之勇？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_WuSheng_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "关索"
+    },
+    {
+     "text": "我敬佩你的勇气。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo02/GuanSuo_WuSheng_01.mp3",
+     "audio_ok": true,
+     "skin": "万花簇威",
+     "wiki_general": "关索"
+    }
+   ]
+  }
+ },
+ "xia-hou-ba-xgsz": {
+  "skills": {
+   "咆哮": [
+    {
+     "text": "喝！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_paoxiao_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "夏侯霸"
+    },
+    {
+     "text": "受死吧！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_paoxiao_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "夏侯霸"
+    }
+   ],
+   "挑衅": [
+    {
+     "text": "跪下受降，饶你不死！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_tiaoxin_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "夏侯霸"
+    },
+    {
+     "text": "黄口小儿，可听过将军名号？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_tiaoxin_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "夏侯霸"
+    }
+   ],
+   "神速": [
+    {
+     "text": "冲杀敌阵，来去如电！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_shensu_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "夏侯霸"
+    },
+    {
+     "text": "今日有恙在身，须速战速决！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/xiahouba_shensu_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "夏侯霸"
+    }
+   ]
+  }
+ },
+ "lu-ji-ygym": {
+  "skills": {
+   "怀橘": [
+    {
+     "text": "情深舐犊，怀擢藏橘。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_huaiju_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "陆绩"
+    },
+    {
+     "text": "袖中怀绿桔，遗母报乳哺。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_huaiju_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "陆绩"
+    }
+   ],
+   "遗礼": [
+    {
+     "text": "行遗礼之举，于不敬王者。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_yili_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "陆绩"
+    },
+    {
+     "text": "遗失礼仪，则俱非议。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/luji_yili_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "陆绩"
+    }
+   ]
+  }
+ },
+ "zhang-qi-ying-lyqf": {
+  "skills": {
+   "法箓": [
+    {
+     "text": "求法之道，以司籙籍。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_falu_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "张琪瑛"
+    },
+    {
+     "text": "取舍有法，方得其法。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_falu_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "张琪瑛"
+    }
+   ],
+   "点化": [
+    {
+     "text": "大道无形，点化无为。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_dianhua_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "张琪瑛"
+    },
+    {
+     "text": "得此点化，必得大道。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_dianhua_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "张琪瑛"
+    }
+   ],
+   "真仪": [
+    {
+     "text": "不疾不徐，自爱自重。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_zhenyi_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "张琪瑛"
+    },
+    {
+     "text": "紫薇星辰，斗数之仪。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/zhangqiying_zhenyi_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "张琪瑛"
+    }
+   ]
+  }
+ },
+ "xu-shu-ydxx": {
+  "skills": {
+   "潜心": [
+    {
+     "text": "修心成才，通文晓武。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushupo02/XuShuPo_QianXin_01.mp3",
+     "audio_ok": true,
+     "skin": "离客暮雨",
+     "wiki_general": "徐庶"
+    },
+    {
+     "text": "弃少年之意气，向儒以求解！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushupo02/XuShuPo_QianXin_02.mp3",
+     "audio_ok": true,
+     "skin": "离客暮雨",
+     "wiki_general": "徐庶"
+    }
+   ],
+   "荐言": [
+    {
+     "text": "如得此人，将军天下可图。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushupo02/XuShuPo_JianYan_01.mp3",
+     "audio_ok": true,
+     "skin": "离客暮雨",
+     "wiki_general": "徐庶"
+    },
+    {
+     "text": "妙计良策，闻于世也！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushupo02/XuShuPo_JianYan_02.mp3",
+     "audio_ok": true,
+     "skin": "离客暮雨",
+     "wiki_general": "徐庶"
+    }
+   ],
+   "诛害": [
+    {
+     "text": "诛奸邪，除恶害！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushupo02/XuShuPo_ZhuHai_01.mp3",
+     "audio_ok": true,
+     "skin": "离客暮雨",
+     "wiki_general": "徐庶"
+    },
+    {
+     "text": "天赋吾剑，当诛饬害！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushupo02/XuShuPo_ZhuHai_02.mp3",
+     "audio_ok": true,
+     "skin": "离客暮雨",
+     "wiki_general": "徐庶"
+    }
+   ]
+  }
+ },
+ "ma-teng-hdym": {
+  "skills": {
+   "铁骑": [
+    {
+     "text": "烈风罡影照白鞍，飒露行役战天山。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machaopo06/MaChaoPo_TieJiPo_01.mp3",
+     "audio_ok": true,
+     "skin": "战场荣耀",
+     "wiki_general": "马超"
+    }
+   ]
+  }
+ },
+ "ma-yun-lu-jnk": {
+  "skills": {
+   "铁骑": [
+    {
+     "text": "铁骑飞将逐仇虏，笑问何处玉门关。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machaopo06/MaChaoPo_TieJiPo_02.mp3",
+     "audio_ok": true,
+     "skin": "战场荣耀",
+     "wiki_general": "马超"
+    }
+   ],
+   "龙魂": [
+    {
+     "text": "龙魂之力，百战皆克。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun03/shenzhaoyun_longhun01.mp3",
+     "audio_ok": true,
+     "skin": "孤胆救主",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "龙游中原，魂魄不息。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun03/shenzhaoyun_longhun02.mp3",
+     "audio_ok": true,
+     "skin": "孤胆救主",
+     "wiki_general": "神赵云"
+    }
+   ]
+  }
+ },
+ "qu-yi-hbgy": {
+  "skills": {
+   "伏骑": [
+    {
+     "text": "既来之，休走之。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi01/QuYi_FuJi_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "白马？哼，定叫他有来无回。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi01/QuYi_FuJi_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "麴义"
+    }
+   ]
+  }
+ },
+ "yuan-shao-jnc": {
+  "skills": {
+   "伏骑": [
+    {
+     "text": "伏兵尽出，义从莫敌！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi02/QuYi_FuJi_01.mp3",
+     "audio_ok": true,
+     "skin": "斫马之厉",
+     "wiki_general": "麴义"
+    },
+    {
+     "text": "先登奋威，白马失蹄！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/quyi02/QuYi_FuJi_02.mp3",
+     "audio_ok": true,
+     "skin": "斫马之厉",
+     "wiki_general": "麴义"
+    }
+   ],
+   "成略": [
+    {
+     "text": "阿瞒无谋少智，可依吾策施为。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou04/Xuyou_Chenglue_01.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S37)",
+     "wiki_general": "许攸"
+    },
+    {
+     "text": "精兵锐进，直驱乌巢，此间大局可定！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou04/Xuyou_Chenglue_02.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S37)",
+     "wiki_general": "许攸"
+    }
+   ],
+   "锋略": [
+    {
+     "text": "此地富饶，可为万世之基。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen05/XunChen_FengLue_01.mp3",
+     "audio_ok": true,
+     "skin": "乱世谋主",
+     "wiki_general": "荀谌"
+    },
+    {
+     "text": "一时之杰，不可与之争锋。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen05/XunChen_FengLue_02.mp3",
+     "audio_ok": true,
+     "skin": "乱世谋主",
+     "wiki_general": "荀谌"
+    }
+   ]
+  }
+ },
+ "xu-you-wwqj": {
+  "skills": {
+   "寸目": [
+    {
+     "text": "目光所及，短寸之间。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell154_1.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "许攸"
+    },
+    {
+     "text": "狭目之见，只能窥底。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell154_2.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "许攸"
+    }
+   ],
+   "成略": [
+    {
+     "text": "成略在胸，良计速出。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell152_1.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "许攸"
+    },
+    {
+     "text": "吾有良略在怀，必为阿瞒所需。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell152_2.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "许攸"
+    }
+   ]
+  }
+ },
+ "peng-yang-cmpb": {
+  "skills": {
+   "寸目": [
+    {
+     "text": "阿瞒，若无我，你可进的了这邺城？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou04/Xuyou_Cunmu_01.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S37)",
+     "wiki_general": "许攸"
+    },
+    {
+     "text": "尔等无谋少智之辈，何德做我主公？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuyou04/Xuyou_Cunmu_02.mp3",
+     "audio_ok": true,
+     "skin": "战场绝版(S37)",
+     "wiki_general": "许攸"
+    }
+   ]
+  }
+ },
+ "chen-lin-hmdq": {
+  "skills": {
+   "撰文": [
+    {
+     "text": "夺人妻子，掘人祖陵，彼与桀纣何异。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouchenlin01/MouChenLin_ZhuanWen_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "谋陈琳"
+    },
+    {
+     "text": "奸宦之后，权佞之子，安敢居南而大！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouchenlin01/MouChenLin_ZhuanWen_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "谋陈琳"
+    }
+   ]
+  }
+ },
+ "cao-zhi-jnk": {
+  "skills": {
+   "撰文": [
+    {
+     "text": "士不与奸贼两立，今以笔墨为兵。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouchenlin03/MouChenLin_ZhuanWen_01.mp3",
+     "audio_ok": true,
+     "skin": "战意挥毫",
+     "wiki_general": "谋陈琳"
+    },
+    {
+     "text": "我等忠义之士，岂能胁于暴虐之臣。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouchenlin03/MouChenLin_ZhuanWen_02.mp3",
+     "audio_ok": true,
+     "skin": "战意挥毫",
+     "wiki_general": "谋陈琳"
+    }
+   ]
+  }
+ },
+ "xi-zhi-cai-fsdyc": {
+  "skills": {
+   "筹策": [
+    {
+     "text": "一筹一划，一策一略。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell377_1.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "戏志才"
+    },
+    {
+     "text": "主公之忧，吾之所思也。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell377_2.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "戏志才"
+    }
+   ]
+  }
+ },
+ "mo-cao-cao-sg": {
+  "skills": {
+   "Q 筹策": [
+    {
+     "text": "吾之伤痛，亦可助君。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xizhicai08/XiZhiCai_ChouCe_01.mp3",
+     "audio_ok": true,
+     "skin": "忠魏河山",
+     "wiki_general": "戏志才"
+    },
+    {
+     "text": "智策举之，助君大业。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xizhicai08/XiZhiCai_ChouCe_02.mp3",
+     "audio_ok": true,
+     "skin": "忠魏河山",
+     "wiki_general": "戏志才"
+    }
+   ],
+   "J 贲育": [
+    {
+     "text": "不去眉睫之祸，而慕贲育之死。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengyu04/ChengYu_BenYu_02.mp3",
+     "audio_ok": true,
+     "skin": "腹蕴千军",
+     "wiki_general": "程昱"
+    },
+    {
+     "text": "过则不可不攻，攻之则必克。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengyu04/ChengYu_BenYu_01.mp3",
+     "audio_ok": true,
+     "skin": "腹蕴千军",
+     "wiki_general": "程昱"
+    }
+   ],
+   "4 遗计": [
+    {
+     "text": "智者，当有高瞻远瞩，推演时局之能。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guojiapo01/GuoJiaPo_YiJiPo_01.mp3",
+     "audio_ok": true,
+     "skin": "钟灵四时",
+     "wiki_general": "郭嘉"
+    },
+    {
+     "text": "奉孝在此，丞相何忧？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guojiapo01/GuoJiaPo_YiJiPo_02.mp3",
+     "audio_ok": true,
+     "skin": "钟灵四时",
+     "wiki_general": "郭嘉"
+    }
+   ],
+   "10 鸡肋": [
+    {
+     "text": "今进退两难，势若鸡肋，魏王必当罢兵而还。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yangxiu03/YangXiu_JiLei_01.mp3",
+     "audio_ok": true,
+     "skin": "度龙品酥",
+     "wiki_general": "杨修"
+    },
+    {
+     "text": "汝可令士卒收拾行装，魏王明日必定退兵。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yangxiu03/YangXiu_JiLei_02.mp3",
+     "audio_ok": true,
+     "skin": "度龙品酥",
+     "wiki_general": "杨修"
+    }
+   ]
+  }
+ },
+ "cheng-yu-fyqj": {
+  "skills": {
+   "贲育": [
+    {
+     "text": "天下大乱，群雄并起，必有命势！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengyu01/ChengYu_BenYu_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "程昱"
+    },
+    {
+     "text": "曹公智略乃上天所授。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengyu01/ChengYu_BenYu_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "程昱"
+    }
+   ]
+  }
+ },
+ "guo-jia-ysfh": {
+  "skills": {
+   "遗计": [
+    {
+     "text": "锦囊妙策，终定社稷。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guojiapo03/GuoJiaPo_YiJiPo_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "郭嘉"
+    },
+    {
+     "text": "依此计行，辽东可定。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guojiapo03/GuoJiaPo_YiJiPo_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "郭嘉"
+    }
+   ]
+  }
+ },
+ "xun-chen-hxhs": {
+  "skills": {
+   "锋略": [
+    {
+     "text": "当今敢称贤者，唯袁氏本初一人！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen01/XunChen_FengLue_01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "荀谌"
+    },
+    {
+     "text": "冀州宝地，本当贤者居之！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xunchen01/XunChen_FengLue_02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "荀谌"
+    }
+   ]
+  }
+ },
+ "yang-xiu-dlps": {
+  "skills": {
+   "鸡肋": [
+    {
+     "text": "曹公之意，我已了然。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell206_2.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "杨修"
+    },
+    {
+     "text": "食之无肉，弃之有味。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell206_1.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "杨修"
+    }
+   ]
+  }
+ },
+ "zhao-yun-lthy": {
+  "skills": {
+   "龙魂": [
+    {
+     "text": "能屈能伸，才是大丈夫！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun/shenzhaoyun_longhun02.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "神赵云"
+    },
+    {
+     "text": "常山赵子龙在此！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shenzhaoyun/shenzhaoyun_longhun01.mp3",
+     "audio_ok": true,
+     "skin": "默认",
+     "wiki_general": "神赵云"
+    }
+   ]
+  }
+ }
+}
