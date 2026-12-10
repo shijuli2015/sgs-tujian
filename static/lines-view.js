@@ -14,7 +14,12 @@
     ".vl button{flex:none;font:inherit;font-size:.85em;line-height:1.4;padding:0 8px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;opacity:.7;cursor:pointer}" +
     ".vl button:hover,.vl button[aria-pressed=true]{opacity:1}" +
     ".vl .vl-d{flex:none;font-size:.78em;padding:0 6px;border:1px dashed currentColor;border-radius:99px;opacity:.6}" +
-    ".vl-panel{margin-top:14px}.vl-row{display:flex;gap:12px;padding:6px 0;border-top:1px dashed rgba(128,128,128,.3)}.vl-row:first-of-type{border-top:0}" +
+    ".vl-open{margin:14px 0 0;font:inherit;padding:8px 22px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer;opacity:.85}.vl-open:hover{opacity:1}" +
+    ".vl-dlg{width:min(560px,calc(100vw - 24px));max-height:min(80vh,640px);padding:0;border:1px solid rgba(128,128,128,.4);border-radius:14px;background:var(--bg,Canvas);color:inherit;overflow:hidden}" +
+    ".vl-dlg[open]{display:flex;flex-direction:column}.vl-dlg::backdrop{background:rgba(0,0,0,.5)}" +
+    ".vl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(128,128,128,.3)}" +
+    ".vl-x{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:4px 8px;font-size:1.1em}.vl-body{padding:6px 16px 14px;overflow:auto}" +
+    ".vl-row{display:flex;gap:12px;padding:6px 0;border-top:1px dashed rgba(128,128,128,.3)}.vl-row:first-of-type{border-top:0}" +
     ".vl-n{flex:none;width:4.5em;font-weight:600;padding-top:3px}.vl-row .vl{margin:0;flex:1;min-width:0}.vl-err{font-size:.85em;opacity:.7;margin-left:6px}";
   var player = null, playing = null;
   function stop() {
@@ -45,11 +50,26 @@
     });
     if (Array.isArray(e.death) && e.death.length) rows.push('<div class="vl-row"><div class="vl-n">阵亡</div>' + listHTML(e.death) + "</div>");
     if (!rows.length) return;
-    var panel = document.createElement("div");
-    panel.className = "skills vl-panel";
-    panel.innerHTML = '<section class="skill"><h3><span class="skill-name">台词</span></h3>' + rows.join("") + "</section>";
-    box.parentNode.insertBefore(panel, box.nextSibling);
-    box = panel;
+    // A button after the skill list opens the lines in a floating window (a <dialog>).
+    var title = document.querySelector("h1"), who = title ? title.textContent.trim() : "";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vl-open";
+    btn.textContent = "台词";
+    btn.setAttribute("aria-haspopup", "dialog");
+    box.parentNode.insertBefore(btn, box.nextSibling);
+    var dlg = document.createElement("dialog");
+    dlg.className = "vl-dlg";
+    dlg.setAttribute("aria-label", who + " 台词");
+    dlg.innerHTML = '<div class="vl-head"><strong>' + esc(who) + ' · 台词</strong><button type="button" class="vl-x" aria-label="关闭">✕</button></div>' +
+      '<div class="vl-body">' + rows.join("") + "</div>";
+    document.body.appendChild(dlg);
+    var close = function () { stop(); if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
+    btn.addEventListener("click", function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); });
+    dlg.querySelector(".vl-x").addEventListener("click", close);
+    dlg.addEventListener("click", function (ev) { if (ev.target === dlg) close(); });   // a click on the backdrop
+    dlg.addEventListener("close", stop);
+    box = dlg;
     box.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest(".vl button") : null;
       if (!b) return;
