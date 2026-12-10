@@ -1,0 +1,3596 @@
+{
+ "_note": "哪些台词应该改用 OL 服（三国杀 Online）配音的清单，2026-12-10 由 lines/fetch_ol.py 生成。方法：先对 lines.json 里十周年服的推算地址发 HEAD 请求（只取响应头，不下载）找出死链；再用 OL 服 BWIKI（wiki.biligame.com/sgsol）的语义查询（action=ask）取全部技能台词和阵亡台词，那边的 模板:音频 在服务器端就把完整地址拼进了 data-src，直接取用；按归一化文本（去掉标点和空白）与我们的台词精确比对，对上且 OL 地址 HEAD 返回 200 的才收录。每个受影响的技能给出完整的台词列表（文字和顺序保持我们的原样）；reason 为 null 的行没有改动（audio 等于 was）。reason：dead-url = 原地址 404；jie-shared-classic = 界限版台词算出的地址和经典版是同一个文件；no-audio = 原来没有地址。ol 是 OL 维基的来源页面，how 是对上的方式（same-general-same-skill / same-skill-other-general / same-general-other-skill）。_uncertain：文字只是相近、或文字相同但武将和技能都对不上的，需要人工看。_alternatives：OL 维基上同武将同名技能有台词但文字和我们的不同（或我们这个技能根本没有台词）的备选，不是自动替换，head 是该地址的 HEAD 结果（null = 没查）。_not_found：有候选台词、但 OL 维基上找不到这个武将的卡。lines/manual.json 里已有的技能和 bao-san-niang-dxjq 一律没有碰。没有下载、没有听过任何音频：地址存在不等于内容就是这句话。",
+ "_stats": {
+  "candidates": {
+   "a_dead_before": 12,
+   "b_unchecked_before": 1646,
+   "b_checked_now": 1177,
+   "b_dead": 176,
+   "b_alive": 1001,
+   "b_still_unchecked": 469,
+   "c_jie_shared": 70,
+   "c_jie_shared_also_dead": 17,
+   "d_no_audio": 0,
+   "e_death_dead": 38,
+   "e_death_no_audio": 0,
+   "e_death_jie_shared": 16,
+   "groups_without_any_line": 282,
+   "cards_without_death_line": 9
+  },
+  "candidate_lines_by_reason": {
+   "dead-url": {
+    "lines": 188,
+    "groups": 112
+   },
+   "jie-shared-classic": {
+    "lines": 53,
+    "groups": 33
+   },
+   "no-audio": {
+    "lines": 0,
+    "groups": 0
+   }
+  },
+  "replaced": {
+   "dead-url": {
+    "lines": 139,
+    "skills": 62,
+    "deaths": 23,
+    "generals": 45
+   },
+   "jie-shared-classic": {
+    "lines": 17,
+    "skills": 7,
+    "deaths": 4,
+    "generals": 7
+   },
+   "no-audio": {
+    "lines": 0,
+    "skills": 0,
+    "deaths": 0,
+    "generals": 0
+   }
+  },
+  "replaced_total_lines": 156,
+  "silent_to_audible_lines": 139,
+  "generals_in_file": 52,
+  "uncertain_lines": 9,
+  "ol_url_dead": 0,
+  "not_found_generals": 5,
+  "alternatives_groups": {
+   "for_candidates": 30,
+   "for_groups_without_lines": 41
+  },
+  "ol_wiki_data": {
+   "general_pages": 483,
+   "skill_pages": 1481,
+   "complete": true,
+   "gaps": []
+  },
+  "also_in_skins_json": [
+   "cao-ying-cylx/伏间",
+   "cao-ying-cylx/凌人",
+   "lu-ji-ygym/怀橘",
+   "lu-ji-ygym/遗礼",
+   "ma-teng-hdym/铁骑",
+   "ma-yun-lu-jnk/铁骑",
+   "xia-hou-ba-xgsz/咆哮",
+   "xia-hou-ba-xgsz/挑衅",
+   "xia-hou-ba-xgsz/神速",
+   "xu-rong-xtzm/凶镬",
+   "xu-rong-xtzm/杀绝",
+   "xu-shu-ydxx/潜心",
+   "xu-shu-ydxx/荐言",
+   "xu-shu-ydxx/诛害",
+   "zhang-qi-ying-lyqf/法箓",
+   "zhang-qi-ying-lyqf/点化",
+   "zhang-qi-ying-lyqf/真仪"
+  ],
+  "requests": {
+   "wiki": 9,
+   "head": 1440,
+   "wiki_budget": 400,
+   "head_budget": 1500
+  }
+ },
+ "mo-cao-cao-sg": {
+  "skills": {
+   "3 反馈": [
+    {
+     "text": "哼！正中下怀！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/312jiesimayi/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simayi01/SiMaYi_FanKui_01.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "反馈/界司马懿",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "哼！自作孽不可活！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/312jiesimayi/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simayi01/SiMaYi_FanKui_02.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "反馈/界司马懿",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "si-ma-yi-ylrh": {
+  "skills": {
+   "反馈": [
+    {
+     "text": "哼！正中下怀！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/312jiesimayi/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simayi01/SiMaYi_FanKui_01.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "反馈/界司马懿",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "哼！自作孽不可活！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/312jiesimayi/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simayi01/SiMaYi_FanKui_02.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "反馈/界司马懿",
+     "how": "same-skill-other-general"
+    }
+   ],
+   "鬼才": [
+    {
+     "text": "天命难违？哈哈哈哈哈哈！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simayi01/SiMaYi_GuiCai_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simayi01/SiMaYi_GuiCai_01.mp3",
+     "reason": null
+    },
+    {
+     "text": "才通天地，逆天改命！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/312jiesimayi/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simayi01/SiMaYi_GuiCai_02.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "鬼才/界司马懿",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "zhang-liao-fypd": {
+  "skills": {
+   "突袭": [
+    {
+     "text": "快马突袭，占尽先机。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/314jiezhangliao/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangliao01/ZhangLiao_TuXi_01.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "突袭/界张辽",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "马似飞影，枪如霹雳。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/314jiezhangliao/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangliao01/ZhangLiao_TuXi_02.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "突袭/界张辽",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "xu-chu-lthy": {
+  "skills": {
+   "裸衣": [
+    {
+     "text": "废话少说，放马过来吧。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/315jiexuchu/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuchu01/XuChu_LuoYi_01.mp3",
+     "reason": "dead-url",
+     "ol": "裸衣/界许褚",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "过来打一架，对，就是你！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/315jiexuchu/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuchu01/XuChu_LuoYi_02.mp3",
+     "reason": "dead-url",
+     "ol": "裸衣/界许褚",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "dian-wei-ymlz": {
+  "skills": {},
+  "death": [
+   {
+    "text": "主公，快走！",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/34dianwei/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dianwei01/DianWei_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "典韦",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "zhang-chun-hua-cydz": {
+  "skills": {
+   "绝情": [
+    {
+     "text": "你的死活与我何干？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/161zhangchunhua/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangchunhua01/ZhangChunHua_JueQing_01.mp3",
+     "reason": "dead-url",
+     "ol": "绝情/张春华",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "无来无去，不悔不怨。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/161zhangchunhua/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangchunhua01/ZhangChunHua_JueQing_02.mp3",
+     "reason": "dead-url",
+     "ol": "绝情/张春华",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "伤逝": [
+    {
+     "text": "无情者伤人，有情者自伤。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/161zhangchunhua/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangchunhua01/ZhangChunHua_ShangShi_01.mp3",
+     "reason": "dead-url",
+     "ol": "伤逝/张春华",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "自损八百，可伤敌一千。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/161zhangchunhua/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangchunhua01/ZhangChunHua_ShangShi_02.mp3",
+     "reason": "dead-url",
+     "ol": "伤逝/张春华",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "怎能如此对我！",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/161zhangchunhua/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangchunhua01/ZhangChunHua_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "张春华",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "cao-zhang-ydyw": {
+  "skills": {
+   "将驰": [
+    {
+     "text": "吾定当身先士卒，振魏武雄风！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/162caozhang/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caozhang01/CaoZhang_JiangChi_01.mp3",
+     "reason": "dead-url",
+     "ol": "将驰/曹彰",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "谨遵父训，不可逞匹夫之勇。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/162caozhang/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caozhang01/CaoZhang_JiangChi_02.mp3",
+     "reason": "dead-url",
+     "ol": "将驰/曹彰",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "cai-wen-ji-slfh": {
+  "skills": {
+   "默识": [
+    {
+     "text": "今日默书，方恨千卷诗书未能全记。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/112SPcaiwenji/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPcaiwenji01/SPCaiWenJi_MoShi_01.mp3",
+     "reason": "dead-url",
+     "ol": "默识",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "博闻强识，不辱才女之名。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/112SPcaiwenji/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPcaiwenji01/SPCaiWenJi_MoShi_02.mp3",
+     "reason": "dead-url",
+     "ol": "默识",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "陈情": [
+    {
+     "text": "陈生死离别之苦，悲乱世之跌宕。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/112SPcaiwenji/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPcaiwenji01/SPCaiWenJi_ChenQing_01.mp3",
+     "reason": "dead-url",
+     "ol": "陈情",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "乱世陈情，字字血泪。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/112SPcaiwenji/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPcaiwenji01/SPCaiWenJi_ChenQing_02.mp3",
+     "reason": "dead-url",
+     "ol": "陈情",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "命运，弄人。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/112SPcaiwenji/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPcaiwenji01/SPCaiWenJi_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "SP蔡文姬",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "cao-ying-cylx": {
+  "skills": {
+   "凌人": [
+    {
+     "text": "敌势已缓，休要走了，老贼！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/353caoying/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_LingRen_01.mp3",
+     "reason": "dead-url",
+     "ol": "凌人",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "精兵如炬，困龙难飞！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/353caoying/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_LingRen_02.mp3",
+     "reason": "dead-url",
+     "ol": "凌人",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "伏间": [
+    {
+     "text": "兵者，诡道也。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/353caoying/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_FuJian_01.mp3",
+     "reason": "dead-url",
+     "ol": "伏间",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "粮资军备，一览无遗。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/353caoying/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_FuJian_02.mp3",
+     "reason": "dead-url",
+     "ol": "伏间",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "曹魏天下存，魂归故土安。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/353caoying/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caoying01/CaoYing_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "曹婴",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "guan-yu-mrg": {
+  "skills": {},
+  "death": [
+   {
+    "text": "桃园一拜，恩义常在。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/300jieguanyu/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guanyupo01/GuanYuPo_Dead.mp3",
+    "reason": "jie-shared-classic",
+    "ol": "界关羽",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "zhang-fei-mlqg": {
+  "skills": {
+   "咆哮": [
+    {
+     "text": "喝啊！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/301jiezhangfei/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangfei01/ZhangFei_PaoXiao_01.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "咆哮/界张飞",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "今，必斩汝马下！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/301jiezhangfei/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangfei01/ZhangFei_PaoXiao_02.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "咆哮/界张飞",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "桃园一拜，此生无憾。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/301jiezhangfei/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangfei01/ZhangFei_Dead.mp3",
+    "reason": "jie-shared-classic",
+    "ol": "界张飞",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "zhao-yun-cbjz": {
+  "skills": {
+   "龙胆": [
+    {
+     "text": "进退自如，游刃有余！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/302jiezhaoyun/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhaoyun01/ZhaoYun_LongDan_01.mp3",
+     "reason": "dead-url",
+     "ol": "龙胆/界赵云",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "龙威虎胆，斩敌破阵！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/302jiezhaoyun/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhaoyun01/ZhaoYun_LongDan_02.mp3",
+     "reason": "dead-url",
+     "ol": "龙胆/界赵云",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "你们谁，还敢再上！",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/302jiezhaoyun/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhaoyun01/ZhaoYun_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "界赵云",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "ma-chao-wdqk": {
+  "skills": {},
+  "death": [
+   {
+    "text": "（马蹄声）",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/6machao/2dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "马超",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "wei-yan-ctlx": {
+  "skills": {
+   "困奋": [
+    {
+     "text": "纵使困顿难行，亦当砥砺奋进！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/139jiangwei/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPjiangwei01/SPJiangWei_KunFen_01.mp3",
+     "reason": "dead-url",
+     "ol": "困奋/SP姜维",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "兴蜀需时，众将切勿备怠！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPjiangwei01/SPJiangWei_KunFen_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/SPjiangwei01/SPJiangWei_KunFen_02.mp3",
+     "reason": null
+    }
+   ]
+  },
+  "death": []
+ },
+ "liu-chan-xntt": {
+  "skills": {
+   "若愚": [
+    {
+     "text": "不装疯卖傻，岂能安然无恙？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/53liushan/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuchan01/LiuChan_RuoYu_01.mp3",
+     "reason": "dead-url",
+     "ol": "若愚/刘禅",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "世人皆错看我，唉！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/53liushan/1skill3_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuchan01/LiuChan_RuoYu_02.mp3",
+     "reason": "dead-url",
+     "ol": "若愚/刘禅",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "激将": [
+    {
+     "text": "匡扶汉室，谁敢出战！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/53liushan/1skill4_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuchan01/LiuChan_JiJiang_01.mp3",
+     "reason": "dead-url",
+     "ol": "激将/刘禅",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "我蜀汉岂无人乎？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/53liushan/1skill4_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuchan01/LiuChan_JiJiang_02.mp3",
+     "reason": "dead-url",
+     "ol": "激将/刘禅",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "xu-shu-ydxx": {
+  "skills": {
+   "诛害": [
+    {
+     "text": "善恶有报，天道轮回。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/304jiexushu/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushu01/XuShu_ZhuHai_01.mp3",
+     "reason": "dead-url",
+     "ol": "诛害",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "早知今日，何必当初。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/304jiexushu/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushu01/XuShu_ZhuHai_02.mp3",
+     "reason": "dead-url",
+     "ol": "诛害",
+     "how": "same-skill-other-general"
+    }
+   ],
+   "潜心": [
+    {
+     "text": "既遇明主，天下可图。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/304jiexushu/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushu01/XuShu_QianXin_01.mp3",
+     "reason": "dead-url",
+     "ol": "潜心",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "弃武从文，安邦卫国。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/304jiexushu/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushu01/XuShu_QianXin_02.mp3",
+     "reason": "dead-url",
+     "ol": "潜心",
+     "how": "same-skill-other-general"
+    }
+   ],
+   "荐言": [
+    {
+     "text": "开言纳谏，社稷之福。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/304jiexushu/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushu01/XuShu_JianYan_01.mp3",
+     "reason": "dead-url",
+     "ol": "荐言",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "如此如此，敌军自破。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/304jiexushu/1skill3_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xushu01/XuShu_JianYan_02.mp3",
+     "reason": "dead-url",
+     "ol": "荐言",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "sha-mo-ke-xyjx": {
+  "skills": {
+   "蒺藜": [
+    {
+     "text": "蒺藜骨朵，威震慑敌！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/431shamoke/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shamoke01/ShaMoKe_JiLi_01.mp3",
+     "reason": "dead-url",
+     "ol": "蒺藜",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "看我一招，铁蒺藜骨朵！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shamoke01/ShaMoKe_JiLi_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shamoke01/ShaMoKe_JiLi_02.mp3",
+     "reason": null
+    }
+   ]
+  },
+  "death": []
+ },
+ "wang-ping-zbzg": {
+  "skills": {
+   "飞军": [
+    {
+     "text": "无当飞军，伐叛乱，镇蛮夷！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/401wangping/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangping01/WangPing_FeiJun_01.mp3",
+     "reason": "dead-url",
+     "ol": "飞军",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "山地崎岖，也挡不住飞军破势！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/401wangping/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangping01/WangPing_FeiJun_02.mp3",
+     "reason": "dead-url",
+     "ol": "飞军",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "兵略": [
+    {
+     "text": "奇略兵术，敌，未能料之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/401wangping/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangping01/WangPing_BingLue_01.mp3",
+     "reason": "dead-url",
+     "ol": "兵略",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "兵略者，明战胜攻取之数，形机之势，诈谲之变。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/401wangping/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangping01/WangPing_BingLue_02.mp3",
+     "reason": "dead-url",
+     "ol": "兵略",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "liao-hua-brxj": {
+  "skills": {
+   "当先": [
+    {
+     "text": "先锋就由老夫来当！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/166liaohua/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_DangXian_01.mp3",
+     "reason": "dead-url",
+     "ol": "当先/廖化",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "看我先行破敌！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/166liaohua/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_DangXian_02.mp3",
+     "reason": "dead-url",
+     "ol": "当先/廖化",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "伏枥": [
+    {
+     "text": "今天是个拼命的好日子，哈哈哈哈！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_FuLi_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_FuLi_01.mp3",
+     "reason": null
+    },
+    {
+     "text": "有老夫在，蜀汉就不会倒下！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/166liaohua/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_FuLi_02.mp3",
+     "reason": "dead-url",
+     "ol": "伏枥/廖化",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "今后，就靠你们了。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/166liaohua/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "廖化",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "liu-feng-lsxw": {
+  "skills": {
+   "陷嗣": [
+    {
+     "text": "袭人于不意，溃敌于无形。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/179liufeng/1skill1_3.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liufeng01/LiuFeng_XianSi_01.mp3",
+     "reason": "dead-url",
+     "ol": "陷嗣/刘封",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "破敌军阵，父亲定会刮目相看。 此乃孟达之计妓，非我所愿约。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liufeng01/LiuFeng_XianSi_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liufeng01/LiuFeng_XianSi_02.mp3",
+     "reason": null
+    },
+    {
+     "text": "我有何罪！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/179liufeng/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liufeng01/LiuFeng_XianSi_03.mp3",
+     "reason": "dead-url",
+     "ol": "陷嗣/刘封",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "xia-hou-ba-xgsz": {
+  "skills": {
+   "挑衅": [
+    {
+     "text": "跪下受降，饶你不死！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_TiaoXin_01.mp3",
+     "reason": "dead-url",
+     "ol": "挑衅/夏侯霸",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "黄口小儿，可听过将军名号？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_TiaoXin_02.mp3",
+     "reason": "dead-url",
+     "ol": "挑衅/夏侯霸",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "咆哮": [
+    {
+     "text": "喝！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_PaoXiao_01.mp3",
+     "reason": "dead-url",
+     "ol": "咆哮/夏侯霸",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "受死吧！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill3_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_PaoXiao_02.mp3",
+     "reason": "dead-url",
+     "ol": "咆哮/夏侯霸",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "神速": [
+    {
+     "text": "冲杀敌阵，来去如电！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill4_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_ShenSu_01.mp3",
+     "reason": "dead-url",
+     "ol": "神速/夏侯霸",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "今日有恙在身，须速战速决！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_ShenSu_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_ShenSu_02.mp3",
+     "reason": null
+    }
+   ]
+  },
+  "death": []
+ },
+ "ma-yun-lu-jnk": {
+  "skills": {
+   "铁骑": [
+    {
+     "text": "敌人阵型已乱，随我杀！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_01.mp3",
+     "reason": null
+    },
+    {
+     "text": "目标敌阵，全军突击！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/303jiemachao/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_02.mp3",
+     "reason": "dead-url",
+     "ol": "铁骑/界马超",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "mi-zhu-xwjc": {
+  "skills": {
+   "巨贾": [
+    {
+     "text": "君子爱财，取之有道。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/365mizhu/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mizhu01/MiZhu_JuGu_01.mp3",
+     "reason": "dead-url",
+     "ol": "巨贾",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "钱？要多少有多少。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/365mizhu/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mizhu01/MiZhu_JuGu_02.mp3",
+     "reason": "dead-url",
+     "ol": "巨贾",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "wu-xian-jymt": {
+  "skills": {},
+  "death": [
+   {
+    "text": "所幸伴君半生，善始终得善终。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/389wuxian/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wuxian01/WuXian_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "吴苋",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "yan-yan-hsyl": {
+  "skills": {},
+  "death": [
+   {
+    "text": "宁可断头死，安能屈膝降？",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/400yanyan/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yanyan01/YanYan_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "严颜",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "ma-chao-jnk": {
+  "skills": {},
+  "death": [
+   {
+    "text": "（马蹄声）",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/6machao/2dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "马超",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "huang-gai-zlkd": {
+  "skills": {
+   "苦肉": [
+    {
+     "text": "我这把老骨头，不算什么！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/307jiehuanggai/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanggai01/HuangGai_KuRou_01.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "苦肉/界黄盖",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "为成大义，死不足惜！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/307jiehuanggai/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanggai01/HuangGai_KuRou_02.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "苦肉/界黄盖",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "盖，有负公瑾重托。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/307jiehuanggai/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanggai01/HuangGai_Dead.mp3",
+    "reason": "jie-shared-classic",
+    "ol": "界黄盖",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "zhou-tai-hzzq": {
+  "skills": {
+   "不屈": [
+    {
+     "text": "战如熊虎，不惜躯命！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/210zhoutai/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoutai01/ZhouTai_BuQu_01.mp3",
+     "reason": "dead-url",
+     "ol": "不屈",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "哼！这点小伤算什么？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/210zhoutai/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoutai01/ZhouTai_BuQu_02.mp3",
+     "reason": "dead-url",
+     "ol": "不屈",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "奋激": [
+    {
+     "text": "百战之身，奋勇趋前！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/210zhoutai/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoutai01/ZhouTai_FenJi_01.mp3",
+     "reason": "dead-url",
+     "ol": "奋激",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "两肋插刀，愿付此躯！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/210zhoutai/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhoutai01/ZhouTai_FenJi_02.mp3",
+     "reason": "dead-url",
+     "ol": "奋激",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "ding-feng-djzx": {
+  "skills": {
+   "奋迅": [
+    {
+     "text": "取封侯爵赏，正在今日！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/126dingfeng/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dingfeng01/DingFeng_FenXun_01.mp3",
+     "reason": "dead-url",
+     "ol": "奋迅",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "给我拉过来！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/126dingfeng/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dingfeng01/DingFeng_FenXun_02.mp3",
+     "reason": "dead-url",
+     "ol": "奋迅",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "pan-jun-pttl": {
+  "skills": {
+   "观微": [
+    {
+     "text": "今日宴请诸位，有要事相商。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/472panjun/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panjun01/PanJun_GuanWei_01.mp3",
+     "reason": "dead-url",
+     "ol": "观微",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "天下未定，请主公以大局为重。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/472panjun/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panjun01/PanJun_GuanWei_02.mp3",
+     "reason": "dead-url",
+     "ol": "观微",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "公清": [
+    {
+     "text": "尔辈何故与降虏交善。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/472panjun/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panjun01/PanJun_GongQing_01.mp3",
+     "reason": "dead-url",
+     "ol": "公清",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "豪将在外，增兵必成祸患啊！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/472panjun/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/panjun01/PanJun_GongQing_02.mp3",
+     "reason": "dead-url",
+     "ol": "公清",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "xue-zong-dhnz": {
+  "skills": {
+   "复难": [
+    {
+     "text": "以子之矛，攻子之盾。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/394xuezong/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuezong01/XueZong_FuNan_01.mp3",
+     "reason": "dead-url",
+     "ol": "复难",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "礼尚往来，乃君子风范。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/394xuezong/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuezong01/XueZong_FuNan_02.mp3",
+     "reason": "dead-url",
+     "ol": "复难",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "尔等，竟做如此有辱斯文之事。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/394xuezong/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuezong01/XueZong_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "薛综",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "lu-ji-ygym": {
+  "skills": {
+   "怀橘": [
+    {
+     "text": "情深舐犊，怀擢藏橘。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/402luji/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_HuaiJu_01.mp3",
+     "reason": "dead-url",
+     "ol": "怀橘",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "袖中怀绿桔，遗母报乳哺。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/402luji/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_HuaiJu_02.mp3",
+     "reason": "dead-url",
+     "ol": "怀橘",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "遗礼": [
+    {
+     "text": "行遗礼之举，于不敬王者。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/402luji/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_YiLi_01.mp3",
+     "reason": "dead-url",
+     "ol": "遗礼",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "遗失礼仪，则俱非议。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_YiLi_02.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_YiLi_02.mp3",
+     "reason": null
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "恨不能见，车同轨，书同文……",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/402luji/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "陆绩",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "lv-bu-lhft": {
+  "skills": {
+   "无双": [
+    {
+     "text": "还有哪个，敢挑战我！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/319jielvbu/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvbu01/LvBu_WuShuang_01.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "无双/界吕布",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "三个齐上，也不是我的对手！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/319jielvbu/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvbu01/LvBu_WuShuang_02.mp3",
+     "reason": "jie-shared-classic",
+     "ol": "无双/界吕布",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "我竟然输了！不可能！",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/319jielvbu/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lvbu01/LvBu_Dead.mp3",
+    "reason": "jie-shared-classic",
+    "ol": "界吕布",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "yuan-shao-jnc": {
+  "skills": {
+   "死谏": [
+    {
+     "text": "且听我最后一言！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/2057tianfeng/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tianfeng01/TianFeng_SiJian_01.mp3",
+     "reason": "dead-url",
+     "ol": "死谏",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "忠言逆耳啊。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/2057tianfeng/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/tianfeng01/TianFeng_SiJian_02.mp3",
+     "reason": "dead-url",
+     "ol": "死谏",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "pang-de-lsyz": {
+  "skills": {},
+  "death": [
+   {
+    "text": "四面都是水……我命休矣……",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/39pangde/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/pangde01/PangDe_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "庞德",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "zhang-jiao-dshy": {
+  "skills": {
+   "鬼道": [
+    {
+     "text": "道施所向，皆由我控。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/212zhangjiao/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangjiao01/ZhangJiao_GuiDao_01.mp3",
+     "reason": "dead-url",
+     "ol": "鬼道/张角",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "哼哼，天意如此。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/212zhangjiao/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangjiao01/ZhangJiao_GuiDao_02.mp3",
+     "reason": "dead-url",
+     "ol": "鬼道/张角",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "黄天": [
+    {
+     "text": "苍天不覆，黄天交替。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/212zhangjiao/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangjiao01/ZhangJiao_HuangTian_01.mp3",
+     "reason": "dead-url",
+     "ol": "黄天/张角",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "黄天立，民心顺，天下平。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/212zhangjiao/1skill3_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangjiao01/ZhangJiao_HuangTian_02.mp3",
+     "reason": "dead-url",
+     "ol": "黄天/张角",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "ma-teng-hdym": {
+  "skills": {
+   "铁骑": [
+    {
+     "text": "敌人阵型已乱，随我杀！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_01.mp3",
+     "reason": null
+    },
+    {
+     "text": "目标敌阵，全军突击！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/303jiemachao/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/machao01/MaChao_TieJi_02.mp3",
+     "reason": "dead-url",
+     "ol": "铁骑/界马超",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "zou-shi-bqfq": {
+  "skills": {
+   "祸水": [
+    {
+     "text": "嗯哼哼，走不动了吗？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zoushi01/ZouShi_HuoShui_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zoushi01/ZouShi_HuoShui_01.mp3",
+     "reason": null
+    },
+    {
+     "text": "别走了，再玩一会儿嘛~",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/2059zoushi/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zoushi01/ZouShi_HuoShui_02.mp3",
+     "reason": "dead-url",
+     "ol": "祸水",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "hua-xiong-zjjs": {
+  "skills": {
+   "耀武": [
+    {
+     "text": "哼，先让你尝点甜头！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/214huaxiongbiao/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiong01/HuaXiong_YaoWu_01.mp3",
+     "reason": "dead-url",
+     "ol": "耀武/华雄",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "大人有大量，不和你计较！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/214huaxiongbiao/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiong01/HuaXiong_YaoWu_02.mp3",
+     "reason": "dead-url",
+     "ol": "耀武/华雄",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "势斩": [
+    {
+     "text": "兀那汉子，且报上名来！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/446jiehuaxiong/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiong01/HuaXiong_ShiZhan_01.mp3",
+     "reason": "dead-url",
+     "ol": "势斩",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "看你能坚持几个回合！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/446jiehuaxiong/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huaxiong01/HuaXiong_ShiZhan_02.mp3",
+     "reason": "dead-url",
+     "ol": "势斩",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "he-tai-hou-yzmh": {
+  "skills": {},
+  "death": [
+   {
+    "text": "你们男人造的孽，非要说什么红颜祸水！",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/131hetaihou/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/hetaihou01/HeTaiHou_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "何太后",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "li-jue-guo-si-hmsr": {
+  "skills": {
+   "狼袭": [
+    {
+     "text": "袭夺之势，如狼噬骨。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/418lijue/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lijue01/LiJue_LangXi_01.mp3",
+     "reason": "dead-url",
+     "ol": "狼袭",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "引吾至此，怎能不袭掠之？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/418lijue/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lijue01/LiJue_LangXi_02.mp3",
+     "reason": "dead-url",
+     "ol": "狼袭",
+     "how": "same-skill-other-general"
+    }
+   ],
+   "贪狈": [
+    {
+     "text": "此机，我怎么会错失？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/424guosi/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guosi01/GuoSi_TanBei_01.mp3",
+     "reason": "dead-url",
+     "ol": "贪狈",
+     "how": "same-skill-other-general"
+    },
+    {
+     "text": "你的东西，现在是我的了！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/424guosi/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guosi01/GuoSi_TanBei_02.mp3",
+     "reason": "dead-url",
+     "ol": "贪狈",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "zhang-xiu-zcry": {
+  "skills": {
+   "从谏": [
+    {
+     "text": "从谏良计，可得自保。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/415zhangxiu/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangxiu01/ZhangXiu_CongJian_01.mp3",
+     "reason": "dead-url",
+     "ol": "从谏",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "听君谏言，去危亡，保宗祀。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/415zhangxiu/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangxiu01/ZhangXiu_CongJian_02.mp3",
+     "reason": "dead-url",
+     "ol": "从谏",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "雄乱": [
+    {
+     "text": "北地枭雄，乱世不败。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/415zhangxiu/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangxiu01/ZhangXiu_XiongLuan_01.mp3",
+     "reason": "dead-url",
+     "ol": "雄乱",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "雄踞宛城，虽乱世可安。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/415zhangxiu/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangxiu01/ZhangXiu_XiongLuan_02.mp3",
+     "reason": "dead-url",
+     "ol": "雄乱",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "若失文和，吾将何归？",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/415zhangxiu/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangxiu01/ZhangXiu_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "张绣",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "chen-gong-yzej": {
+  "skills": {},
+  "death": [
+   {
+    "text": "请出就戮！",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/153chengong/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chengong01/ChenGong_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "陈宫",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "liu-xie-hmly": {
+  "skills": {
+   "密诏": [
+    {
+     "text": "爱卿世受皇恩，堪此重任。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/73liuxie/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuxie01/LiuXie_MiZhao_01.mp3",
+     "reason": "dead-url",
+     "ol": "密诏",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "此诏事关重大，切记小心行事。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/73liuxie/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuxie01/LiuXie_MiZhao_02.mp3",
+     "reason": "dead-url",
+     "ol": "密诏",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "为什么不把复兴汉室的权力交给我？",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/73liuxie/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liuxie01/LiuXie_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "刘协",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "zhang-bao-sfzs": {
+  "skills": {
+   "影兵": [
+    {
+     "text": "朱雀玄武，誓为我征。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/119zhangbao/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangbao01/ZhangBao_YingBing_01.mp3",
+     "reason": "dead-url",
+     "ol": "影兵",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "所呼立至，所召立前。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/119zhangbao/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangbao01/ZhangBao_YingBing_02.mp3",
+     "reason": "dead-url",
+     "ol": "影兵",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "咒缚": [
+    {
+     "text": "违吾咒者，倾死灭亡。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/119zhangbao/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangbao01/ZhangBao_ZhouFu_01.mp3",
+     "reason": "dead-url",
+     "ol": "咒缚",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "咒宝符命，速显威灵。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/119zhangbao/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangbao01/ZhangBao_ZhouFu_02.mp3",
+     "reason": "dead-url",
+     "ol": "咒缚",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "黄天，为何……",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/119zhangbao/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangbao01/ZhangBao_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "张宝",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "wu-tu-gu-srsb": {
+  "skills": {
+   "燃殇": [
+    {
+     "text": "战火燃尽英雄胆！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/140wutugu/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wutugu01/WuTuGu_RanShang_01.mp3",
+     "reason": "dead-url",
+     "ol": "燃殇",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "尔等，竟如此歹毒！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/140wutugu/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wutugu01/WuTuGu_RanShang_02.mp3",
+     "reason": "dead-url",
+     "ol": "燃殇",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "悍勇": [
+    {
+     "text": "犯我者，杀！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/140wutugu/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wutugu01/WuTuGu_HanYong_01.mp3",
+     "reason": "dead-url",
+     "ol": "悍勇",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "藤甲军从无对手，不服来战！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/140wutugu/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wutugu01/WuTuGu_HanYong_02.mp3",
+     "reason": "dead-url",
+     "ol": "悍勇",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "撤，快撤！",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/140wutugu/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wutugu01/WuTuGu_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "兀突骨",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "wang-yun-whlw": {
+  "skills": {
+   "连计": [
+    {
+     "text": "两计扣用，以催强势。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/372wangyun/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangyun01/WangYun_LianJi_01.mp3",
+     "reason": "dead-url",
+     "ol": "连计",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "容老夫细细思量。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/372wangyun/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangyun01/WangYun_LianJi_02.mp3",
+     "reason": "dead-url",
+     "ol": "连计",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "矜功": [
+    {
+     "text": "董贼旧部，可尽诛之！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/372wangyun/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangyun01/WangYun_JinGong_01.mp3",
+     "reason": "dead-url",
+     "ol": "矜功",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "若无老夫之谋，尔等皆化为腐土也。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/372wangyun/1skill3_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wangyun01/WangYun_JinGong_02.mp3",
+     "reason": "dead-url",
+     "ol": "矜功",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "si-ma-hui-slys": {
+  "skills": {
+   "荐杰": [
+    {
+     "text": "卧龙凤雏，二者得一，可安天下。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_JianJie_01.mp3",
+     "reason": "dead-url",
+     "ol": "荐杰",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "公怀王佐之才，宜择人而仕。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_JianJie_02.mp3",
+     "reason": "dead-url",
+     "ol": "荐杰",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "二人齐聚，汉室可兴矣。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1skill1_3.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_JianJie_03.mp3",
+     "reason": "dead-url",
+     "ol": "荐杰",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "称好": [
+    {
+     "text": "好，很好，非常好。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_ChengHao_01.mp3",
+     "reason": "dead-url",
+     "ol": "称好",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "您的话也很好。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_ChengHao_02.mp3",
+     "reason": "dead-url",
+     "ol": "称好",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "隐士": [
+    {
+     "text": "山野闲散之人，不堪重用。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_YinShi_01.mp3",
+     "reason": "dead-url",
+     "ol": "隐士",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "我老啦，会有胜我十倍的人来帮助你。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1skill3_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_YinShi_02.mp3",
+     "reason": "dead-url",
+     "ol": "隐士",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "火计": [
+    {
+     "text": "燃烧吧！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wolongzhuge01/WoLongZhuGe_HuoJi_01.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wolongzhuge01/WoLongZhuGe_HuoJi_01.mp3",
+     "reason": null
+    },
+    {
+     "text": "此火可助我军大获全胜。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/37wolongzhugeliang/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wolongzhuge01/WoLongZhuGe_HuoJi_02.mp3",
+     "reason": "dead-url",
+     "ol": "火计/卧龙诸葛",
+     "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "这似乎……没那么好了……",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/416simahui/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/simahui01/SiMaHui_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "司马徽",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "bei-mi-hu-zltx": {
+  "skills": {},
+  "death": [
+   {
+    "text": "我还会从黄泉比良坂，回来的。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/377beihumi/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/beimihu01/BeiMiHu_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "卑弥呼",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "cai-yong-dhr": {
+  "skills": {
+   "辟撰": [
+    {
+     "text": "无墨不成书，无诗不成才。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/395caiyong/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyong01/CaiYong_PiZhuan_01.mp3",
+     "reason": "dead-url",
+     "ol": "辟撰",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "笔可抒情，亦可诛心。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/395caiyong/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/caiyong01/CaiYong_PiZhuan_02.mp3",
+     "reason": "dead-url",
+     "ol": "辟撰",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": []
+ },
+ "zhang-qi-ying-lyqf": {
+  "skills": {
+   "法箓": [
+    {
+     "text": "求法之道，以司籙籍。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/425zhangqiying/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_FaLu_01.mp3",
+     "reason": "dead-url",
+     "ol": "法箓",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "取舍有法，方得其法。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/425zhangqiying/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_FaLu_02.mp3",
+     "reason": "dead-url",
+     "ol": "法箓",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "真仪": [
+    {
+     "text": "不疾不徐，自爱自重。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/425zhangqiying/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_ZhenYi_01.mp3",
+     "reason": "dead-url",
+     "ol": "真仪",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "紫薇星辰，斗数之仪。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/425zhangqiying/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_ZhenYi_02.mp3",
+     "reason": "dead-url",
+     "ol": "真仪",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "点化": [
+    {
+     "text": "大道无形，点化无为。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/425zhangqiying/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_DianHua_01.mp3",
+     "reason": "dead-url",
+     "ol": "点化",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "得此点化，必得大道。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/425zhangqiying/1skill3_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_DianHua_02.mp3",
+     "reason": "dead-url",
+     "ol": "点化",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "米碎面散，我心欲绝。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/425zhangqiying/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangqiying01/ZhangQiYing_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "张琪瑛",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "xu-rong-xtzm": {
+  "skills": {
+   "凶镬": [
+    {
+     "text": "此镬加之于你，定有所伤。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/417xurong/1skill1_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_XiongHuo_01.mp3",
+     "reason": "dead-url",
+     "ol": "凶镬",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "凶镬沿袭，怎会轻易无伤？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/417xurong/1skill1_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_XiongHuo_02.mp3",
+     "reason": "dead-url",
+     "ol": "凶镬",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "杀绝": [
+    {
+     "text": "杀伐决绝，不留后患。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/417xurong/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_ShaJue_01.mp3",
+     "reason": "dead-url",
+     "ol": "杀绝",
+     "how": "same-general-same-skill"
+    },
+    {
+     "text": "吾既出，必绝之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/417xurong/1skill2_2.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_ShaJue_02.mp3",
+     "reason": "dead-url",
+     "ol": "杀绝",
+     "how": "same-general-same-skill"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "此生无悔，心中无愧。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/417xurong/1dead01.mp3",
+    "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xurong01/XuRong_Dead.mp3",
+    "reason": "dead-url",
+    "ol": "徐荣",
+    "how": "same-general-same-skill"
+   }
+  ]
+ },
+ "_uncertain": {
+  "zhang-liao-fypd": {
+   "death": [
+    {
+     "text": "被敌人占了先机，呃啊……",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangliao01/ZhangLiao_Dead.mp3",
+     "kind": "near-text",
+     "ratio": 0.941,
+     "candidates": [
+      {
+       "ol_page": "界张辽",
+       "ol_general": "界张辽",
+       "ol_text": "被敌人占了先机，呃。",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/314jiezhangliao/1dead01.mp3",
+       "head": true
+      }
+     ],
+     "reason": "jie-shared-classic"
+    }
+   ]
+  },
+  "zhao-yun-bfzz": {
+   "death": [
+    {
+     "text": "这，就是失败的滋味吗？",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhaoyun01/ZhaoYun_Dead.mp3",
+     "kind": "exact-text-other-general-and-skill",
+     "candidates": [
+      {
+       "ol_page": "SP赵云",
+       "ol_general": "SP赵云",
+       "ol_text": "这，就是失败的，滋味吗。",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/108SPzhaoyun/1dead01.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    }
+   ]
+  },
+  "sha-mo-ke-xyjx": {
+   "蒺藜": [
+    {
+     "text": "看我一招，铁蒺藜骨朵！",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/shamoke01/ShaMoKe_JiLi_02.mp3",
+     "kind": "near-text",
+     "ratio": 0.889,
+     "candidates": [
+      {
+       "ol_page": "蒺藜",
+       "ol_general": "沙摩柯",
+       "ol_text": "看我一招铁蒺藜骨朶！",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/431shamoke/1skill1_2.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    }
+   ]
+  },
+  "liao-hua-brxj": {
+   "伏枥": [
+    {
+     "text": "今天是个拼命的好日子，哈哈哈哈！",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_FuLi_01.mp3",
+     "kind": "near-text",
+     "ratio": 0.963,
+     "candidates": [
+      {
+       "ol_page": "伏枥/廖化",
+       "ol_general": "廖化",
+       "ol_text": "今天是个拼命的好日子，哈哈哈！",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/166liaohua/1skill2_1.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    }
+   ]
+  },
+  "xia-hou-ba-xgsz": {
+   "神速": [
+    {
+     "text": "今日有恙在身，须速战速决！",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xiahouba01/XiaHouBa_ShenSu_02.mp3",
+     "kind": "near-text",
+     "ratio": 0.87,
+     "candidates": [
+      {
+       "ol_page": "神速/夏侯霸",
+       "ol_general": "夏侯霸",
+       "ol_text": "今日有恙在身，需得速战速决！",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill4_2.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    }
+   ]
+  },
+  "xue-zong-dhnz": {
+   "诫训": [
+    {
+     "text": "吾冒昧觐见，只求陛下思虑。",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuezong01/XueZong_JieXun_01.mp3",
+     "kind": "near-text",
+     "ratio": 0.818,
+     "candidates": [
+      {
+       "ol_page": "诫训",
+       "ol_general": "薛综",
+       "ol_text": "吾冒昧进谏，只求陛下思虑。",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/394xuezong/1skill2_2.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    },
+    {
+     "text": "帝王应以社稷为重，以大观为础。",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xuezong01/XueZong_JieXun_02.mp3",
+     "kind": "near-text",
+     "ratio": 0.923,
+     "candidates": [
+      {
+       "ol_page": "诫训",
+       "ol_general": "薛综",
+       "ol_text": "帝王应以社稷为重，以大观为主。",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/394xuezong/1skill2_1.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    }
+   ]
+  },
+  "lu-ji-ygym": {
+   "遗礼": [
+    {
+     "text": "遗失礼仪，则俱非议。",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/luji01/LuJi_YiLi_02.mp3",
+     "kind": "near-text",
+     "ratio": 0.875,
+     "candidates": [
+      {
+       "ol_page": "遗礼",
+       "ol_general": "陆绩",
+       "ol_text": "违失礼仪，则俱非议。",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/402luji/1skill2_1.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    }
+   ]
+  },
+  "si-ma-hui-slys": {
+   "火计": [
+    {
+     "text": "燃烧吧！",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/wolongzhuge01/WoLongZhuGe_HuoJi_01.mp3",
+     "kind": "exact-text-ambiguous",
+     "candidates": [
+      {
+       "ol_page": "火计/卧龙诸葛",
+       "ol_general": "卧龙诸葛",
+       "ol_text": "燃烧吧！",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/37wolongzhugeliang/1skill2_1.mp3",
+       "head": true
+      },
+      {
+       "ol_page": "火计/卧龙诸葛",
+       "ol_general": "卧龙诸葛",
+       "ol_text": "燃烧吧！",
+       "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/37wolongzhugeliang/1skill2_1.mp3",
+       "head": true
+      }
+     ],
+     "reason": "dead-url"
+    }
+   ]
+  }
+ },
+ "_ol_url_dead": [],
+ "_alternatives": {
+  "zhang-liao-fypd": {
+   "death": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界张辽",
+    "ol_page": "界张辽",
+    "ours": [
+     "被敌人占了先机，呃啊……"
+    ],
+    "ol_lines": [
+     {
+      "text": "被敌人占了先机，呃。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/314jiezhangliao/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "xu-chu-lthy": {
+   "death": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "许褚",
+    "ol_page": "许褚",
+    "ours": [
+     "丞相，末将，尽力了。"
+    ],
+    "ol_lines": [
+     {
+      "text": "冷，好冷啊。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/19xuzhu/2dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "zhong-hui-yjgc": {
+   "迂志": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族钟会",
+    "ol_page": "迂志",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "风水轮流转，轮到我钟某问鼎重几何了。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "空将宝地赠他人，某怎会心甘情愿？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_2.mp3",
+      "head": true
+     },
+     {
+      "text": "入宝山而空手回，其与匹夫何异？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_3.mp3",
+      "head": true
+     },
+     {
+      "text": "天降大任于斯，不受必遭其殃。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_4.mp3",
+      "head": true
+     },
+     {
+      "text": "汉鹿已失，魏牛犹在，吾欲执其耳。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_5.mp3",
+      "head": true
+     },
+     {
+      "text": "我欲行夏禹旧事，为天下人。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_6.mp3",
+      "head": true
+     }
+    ]
+   },
+   "保族": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族钟会",
+    "ol_page": "保族/族钟会",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "动我钟家的人，哼，你长了几个脑袋？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "有我在一日，谁也动不得吾族分毫。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_2.mp3",
+      "head": true
+     },
+     {
+      "text": "钟门欲屹万年，当先居万人之上。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_3.mp3",
+      "head": true
+     },
+     {
+      "text": "诸位同门，随我钟会赌一遭如何？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_4.mp3",
+      "head": true
+     },
+     {
+      "text": "不为刀下脍，且做俎上刀。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_5.mp3",
+      "head": true
+     },
+     {
+      "text": "吾族恒大，谁敢欺之。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_6.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "zhong-yao-zgxp": {
+   "承启": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族钟繇",
+    "ol_page": "承启",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "世有十万字形，亦当有十万字体。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "笔画如骨，不可拘于一形。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "保族": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族钟繇",
+    "ol_page": "保族/族钟繇",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "立规定矩，教习钟门之才。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "放任纨绔，于族是祸非福。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "meng-da-sxtx": {
+   "苟得": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "孟达",
+    "ol_page": "苟得",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "蝼蚁尚且偷生，况我大将军乎。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/558mengda/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "为保身家性命，做奔臣又如何？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/558mengda/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "wang-yuan-ji-wqly": {
+   "识人": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "王元姬",
+    "ol_page": "识人",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "宠过必乱，不可大任。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7005wangyuanji/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "开卷有益，识人有法。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7005wangyuanji/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "zhong-yu-zbjc": {
+   "保族": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族钟毓",
+    "ol_page": "保族/族钟毓",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "弟会腹有恶谋，不可不防。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/566zhongyu/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "会期大祸将至，请晋公恕之。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/566zhongyu/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "liu-chan-xntt": {
+   "享乐": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "界刘禅",
+    "ol_page": "享乐/界刘禅",
+    "ours": [
+     "哼，打打杀杀，真没意思。",
+     "我爸爸是刘备！"
+    ],
+    "ol_lines": [
+     {
+      "text": "美好的日子，应该好好享受。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "诶嘿嘿嘿，还是玩耍快乐。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "放权": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "界刘禅",
+    "ol_page": "放权/界刘禅",
+    "ours": [
+     "诶，这可如何是好啊？",
+     "哎，你办事儿，我放心~"
+    ],
+    "ol_lines": [
+     {
+      "text": "蜀汉有相父在，我可安心。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "这些事情，你们安排就好。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "思蜀": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "界刘禅",
+    "ol_page": "思蜀",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "蜀乐乡土，怎不思念？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill4_1.mp3",
+      "head": true
+     },
+     {
+      "text": "思乡心切，徘徊惶惶。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill4_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "界刘禅",
+    "ol_page": "界刘禅",
+    "ours": [
+     "诶，别打脸，我投降还不行吗？"
+    ],
+    "ol_lines": [
+     {
+      "text": "将军英勇，我…我投降……",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "fei-yi-zczx": {
+   "晏如": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "费祎",
+    "ol_page": "晏如",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "国有宁日，民有丰年，大同也。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "及臻厥成，天下晏如也。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "和衷": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "费祎",
+    "ol_page": "和衷",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "家和而万事兴，国亦如是。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "你我同殿为臣，理当协力同心。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "ma-dai-yhez": {
+   "潜袭": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界马岱",
+    "ol_page": "潜袭/界马岱",
+    "ours": [
+     "暗隐深处，袭敌斩首！",
+     "哼，出不了牌了吧？"
+    ],
+    "ol_lines": [
+     {
+      "text": "藏锋弑血头上刀，须臾剑影斩麒麟！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/696jiemadai/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "长史为其外，余暗为其内，魏延足定！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/696jiemadai/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界马岱",
+    "ol_page": "界马岱",
+    "ours": [
+     "丞相临终使命，岱已达成。"
+    ],
+    "ol_lines": [
+     {
+      "text": "文...文长，君何兀自回头？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/696jiemadai/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "sha-mo-ke-xyjx": {
+   "蒺藜": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "沙摩柯",
+    "ol_page": "蒺藜",
+    "ours": [
+     "蒺藜骨朵，威震慑敌！",
+     "看我一招，铁蒺藜骨朵！"
+    ],
+    "ol_lines": [
+     {
+      "text": "蒺藜骨朵，威震慑敌。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/431shamoke/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "看我一招铁蒺藜骨朶！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/431shamoke/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "ma-su-gxdn": {
+   "散谣": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "马谡",
+    "ol_page": "散谣",
+    "ours": [
+     "蜚短流长，以基所毁，敌军自溃。",
+     "群言谣混，积是成非！"
+    ],
+    "ol_lines": [
+     {
+      "text": "三人成虎，事多有。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/156masu/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "散谣惑敌，不攻自破！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/156masu/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "马谡",
+    "ol_page": "马谡",
+    "ours": [
+     "谡虽死无恨于黄壤也。"
+    ],
+    "ol_lines": [
+     {
+      "text": "败军之罪，万死难赎……",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/156masu/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "liao-hua-brxj": {
+   "伏枥": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "廖化",
+    "ol_page": "伏枥/廖化",
+    "ours": [
+     "今天是个拼命的好日子，哈哈哈哈！",
+     "有老夫在，蜀汉就不会倒下！"
+    ],
+    "ol_lines": [
+     {
+      "text": "今天是个拼命的好日子，哈哈哈！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/166liaohua/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "有老夫在，蜀汉就不会倒下！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/166liaohua/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "liu-feng-lsxw": {
+   "陷嗣": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "刘封",
+    "ol_page": "陷嗣/刘封",
+    "ours": [
+     "袭人于不意，溃敌于无形。",
+     "破敌军阵，父亲定会刮目相看。 此乃孟达之计妓，非我所愿约。",
+     "我有何罪！"
+    ],
+    "ol_lines": [
+     {
+      "text": "此乃孟达之计，非我所愿。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/179liufeng/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "我有何罪！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/179liufeng/1skill1_2.mp3",
+      "head": true
+     },
+     {
+      "text": "袭人于不意，溃敌于无形。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/179liufeng/1skill1_3.mp3",
+      "head": true
+     },
+     {
+      "text": "破敌军阵，父亲定会刮目相看。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/179liufeng/1skill1_4.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "xia-hou-ba-xgsz": {
+   "神速": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "夏侯霸",
+    "ol_page": "神速/夏侯霸",
+    "ours": [
+     "冲杀敌阵，来去如电！",
+     "今日有恙在身，须速战速决！"
+    ],
+    "ol_lines": [
+     {
+      "text": "冲杀敌阵，来去如电！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill4_1.mp3",
+      "head": true
+     },
+     {
+      "text": "今日有恙在身，需得速战速决！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/116xiahouba/1skill4_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "ma-liang-qjjl": {
+   "应援": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "马良",
+    "ol_page": "应援",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "接好嘞！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/128maliang/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "好牌只用一次怎么够？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/128maliang/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "马良",
+    "ol_page": "马良",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "我的使命，完成了吗……",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/128maliang/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "wu-ban-jdfb": {
+   "穆荫": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族吴班",
+    "ol_page": "穆荫/族吴班",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "世代佐忠义，子孙何绝焉？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/529wuban/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "祖训秉心，其荫何能薄也？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/529wuban/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "wu-xian-jymt": {
+   "移荣": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族吴苋",
+    "ol_page": "移荣",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "花开彼岸，繁荣不减当年。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "移花接木，花容更胜从前。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "贵相": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族吴苋",
+    "ol_page": "贵相",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "女相显贵，凤仪从龙。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "正官七杀，天生富贵。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "穆荫": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族吴苋",
+    "ol_page": "穆荫/族吴苋",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "吴门隆盛，闻钟而鼎食。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "吴氏一族，感明君青睐。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "peng-yang-cmpb": {
+   "嚣翻": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "彭羕",
+    "ol_page": "嚣翻",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "吾得三顾之伯乐，必登九丈之高台。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "诸君食肉而鄙，空有大腹作碍。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "侻失": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "彭羕",
+    "ol_page": "侻失",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "备者，久居行伍之丘八，何知礼仪？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "老革荒悖，可复道邪。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "彭羕",
+    "ol_page": "彭羕",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "羕酒后失言，主公勿怪。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "wo-long-feng-chu-yktx": {
+   "游龙": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "卧龙凤雏",
+    "ol_page": "游龙",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "赤壁献策，再谱春秋。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "卧龙出山，谋定万古。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "鸾凤": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "卧龙凤雏",
+    "ol_page": "鸾凤",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "凤栖枯木，浴火涅槃。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "青鸾归宇，雏凤还巢。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "lv-meng-xzzh": {
+   "博图": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "界吕蒙",
+    "ol_page": "博图/界吕蒙",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "今日起兵，渡江攻敌！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/306jielvmeng/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "时机已到，全军出击！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/306jielvmeng/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "tai-shi-ci-szqzx": {
+   "笃烈": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "谋太史慈",
+    "ol_page": "笃烈",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "秉同难共患之义，莫敢辞也。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/602moutaishici/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "慈赴府君之急，死又何惧尔。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/602moutaishici/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "zhou-tai-hzzq": {
+   "death": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "周泰",
+    "ol_page": "周泰",
+    "ours": [
+     "已经尽力啦。"
+    ],
+    "ol_lines": [
+     {
+      "text": "敌众我寡，无力回天。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/210zhoutai/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "xu-sheng-pjsj": {
+   "破军": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界徐盛",
+    "ol_page": "破军/界徐盛",
+    "ours": [
+     "奋身出命，为国建功！",
+     "披甲持戟，先登陷陈！"
+    ],
+    "ol_lines": [
+     {
+      "text": "犯大吴疆土者，盛必击而破之！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/587jiexusheng/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "若敢来犯，必叫你大败而归！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/587jiexusheng/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界徐盛",
+    "ol_page": "界徐盛",
+    "ours": [
+     "文向已无憾矣！"
+    ],
+    "ol_lines": [
+     {
+      "text": "盛只恨，不能再为主公，破敌制胜了。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/587jiexusheng/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "cheng-pu-lhrz": {
+   "疠火": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "界程普",
+    "ol_page": "疠火/界程普",
+    "ours": [
+     "叛军者，非烈火灼身难泄吾恨。",
+     "投敌于火，烧炙其身，皮焦肉烂！"
+    ],
+    "ol_lines": [
+     {
+      "text": "此火只为全歼敌寇，无需妇人之仁。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/620jiechengpu/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "战胜攻取，以火修功。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/620jiechengpu/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "醇醪": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "界程普",
+    "ol_page": "醇醪/界程普",
+    "ours": [
+     "醇醪须与明君饮，沙场无还亦不悔。",
+     "醉里披甲执坚，梦中杀敌破阵。"
+    ],
+    "ol_lines": [
+     {
+      "text": "备下佳酿，以做庆功之用。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/620jiechengpu/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "饮此壮行酒，当立先头功。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/620jiechengpu/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "程普",
+    "ol_page": "程普",
+    "ours": [
+     "病疠缠身，终天命难违！"
+    ],
+    "ol_lines": [
+     {
+      "text": "没，没有酒了……",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/169chengpu/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "sun-lu-ban-yhnq": {
+   "谮毁": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "孙鲁班",
+    "ol_page": "谮毁/孙鲁班",
+    "ours": [
+     "稍稍谮毁，万劫不复！",
+     "萋兮斐兮，谋欲谮人！"
+    ],
+    "ol_lines": [
+     {
+      "text": "你可别不识抬举！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/327sunluban/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "你也休想置身事外！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/327sunluban/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "骄矜": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "孙鲁班",
+    "ol_page": "骄矜/孙鲁班",
+    "ours": [
+     "凭汝之力，何不自鉴？",
+     "万金之躯，岂容狎侮！"
+    ],
+    "ol_lines": [
+     {
+      "text": "是谁借给你的胆子？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/327sunluban/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "就凭你，还想算计于我？！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/327sunluban/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "sun-xiu-jljw": {
+   "诏缚": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "孙休",
+    "ol_page": "诏缚/孙休",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "奉朕之诏，擒此国贼！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/338sunxiu/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "天子震怒，贼臣授首。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/338sunxiu/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "zhou-chu-flbj": {
+   "义烈": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "周处",
+    "ol_page": "义烈",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "从来天下义，只在青山中。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/518zhouchu/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "沥血染征袍，英名万古存。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/518zhouchu/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "周处",
+    "ol_page": "周处",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "死战死谏，死义可乎？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/518zhouchu/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "xue-zong-dhnz": {
+   "诫训": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "薛综",
+    "ol_page": "诫训",
+    "ours": [
+     "吾冒昧觐见，只求陛下思虑。",
+     "帝王应以社稷为重，以大观为础。"
+    ],
+    "ol_lines": [
+     {
+      "text": "帝王应以社稷为重，以大观为主。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/394xuezong/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "吾冒昧进谏，只求陛下思虑。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/394xuezong/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "lu-ji-ygym": {
+   "遗礼": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "陆绩",
+    "ol_page": "遗礼",
+    "ours": [
+     "行遗礼之举，于不敬王者。",
+     "遗失礼仪，则俱非议。"
+    ],
+    "ol_lines": [
+     {
+      "text": "违失礼仪，则俱非议。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/402luji/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "行遗礼之举，于不敬王者。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/402luji/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "su-fei-eljt": {
+   "联翩": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "苏飞",
+    "ol_page": "联翩",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "需持续投入，方有回报。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/420sufei/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "心无旁骛，断而敢行。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/420sufei/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "lu-yu-sheng-lgyz": {
+   "拾昔": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族陆郁生",
+    "ol_page": "拾昔",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "满枝橘子香，小女窗前贴花黄。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "提裙扑流萤，囊灯一盏照夜读。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "坚白": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族陆郁生",
+    "ol_page": "坚白",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "阿耶答应我的事，一定能做到。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "花开有期，世间流水终会相逢。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "泽烈": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族陆郁生",
+    "ol_page": "泽烈/族陆郁生",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "不许哭，要做个大人。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "转瞬之景，何故常忧我心。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "pan-shu-fyyf": {
+   "威仪": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "潘淑",
+    "ol_page": "威仪",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "无威仪者，不可奉社稷。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/478panshu/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "有威仪者，进止雍容。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/478panshu/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "diao-chan-hhyy": {
+   "幻惑": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "魔貂蝉",
+    "ol_page": "幻惑",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "你们的争斗，不过是我指间的傀儡戏。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/715modiaochan/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "我动动指尖，便能让山河变色，群雄皆醉。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/715modiaochan/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "yu-ji-xhzq": {
+   "缠怨": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "界于吉",
+    "ol_page": "缠怨/界于吉",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "不信吾法，无福之缘。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/449jieyuji/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "此咒甚重，怨念缠身。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/449jieyuji/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "liu-biao-rqyl": {
+   "自守": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界刘表",
+    "ol_page": "自守/界刘表",
+    "ours": [
+     "恩威并著，从容自保！",
+     "据有荆州，以观世事！"
+    ],
+    "ol_lines": [
+     {
+      "text": "九州烽烟起，此地犹姓刘。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/626jieliubiao/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "守一方水土，定乱世太平。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/626jieliubiao/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "宗室": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界刘表",
+    "ol_page": "宗室/界刘表",
+    "ours": [
+     "汉室江山，气数未尽！",
+     "我刘氏一族，皆海内之俊杰也！"
+    ],
+    "ol_lines": [
+     {
+      "text": "非刘姓者，不可为王。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/626jieliubiao/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "万千志士，皆为一姓天下。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/626jieliubiao/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界刘表",
+    "ol_page": "界刘表",
+    "ours": [
+     "人心不古！"
+    ],
+    "ol_lines": [
+     {
+      "text": "乱世无义，尽是失德之徒。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/626jieliubiao/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "li-ru-fdgs": {
+   "death": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界李儒",
+    "ol_page": "界李儒",
+    "ours": [
+     "多行不义，必自毙。"
+    ],
+    "ol_lines": [
+     {
+      "text": "火熄人亡，都结束了。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/642jieliru/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "ju-shou-ldty": {
+   "渐营": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界沮授",
+    "ol_page": "渐营/界沮授",
+    "ours": [
+     "步步为营，缓缓而进。",
+     "以强击弱，何必心急？"
+    ],
+    "ol_lines": [
+     {
+      "text": "佳策数shuò成，破敌垂手可得！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/749jiejushou/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "良谋百出，渐定决战胜势！",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/749jiejushou/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "jie-shared-classic"
+    ],
+    "ol_general": "界沮授",
+    "ol_page": "界沮授",
+    "ours": [
+     "身处河南，魂归河北。"
+    ],
+    "ol_lines": [
+     {
+      "text": "授，无愧主公之恩。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/749jiejushou/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "wang-yun-whlw": {
+   "中流": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族王允",
+    "ol_page": "中流/族王允",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "国朝汹汹如涌，当如柱石镇之。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/555wangyun/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "砥中流之柱，其舍我复谁？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/555wangyun/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "dead-url"
+    ],
+    "ol_general": "族王允",
+    "ol_page": "族王允",
+    "ours": [
+     "努力谢关东诸公，勤以国家为念！"
+    ],
+    "ol_lines": [
+     {
+      "text": "获罪于君，当伏大辟以谢天下。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/555wangyun/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "lu-zhi-smjc": {
+   "司兵": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "谋卢植",
+    "ol_page": "司兵",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "征鼓鸣，山河动，老夫定为天子荡平逆乱。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/692mouluzhi/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "筑围凿堑，合而不攻，待以时日贼自生变。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/692mouluzhi/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "du-yu-ntjl": {
+   "三陈": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "杜预",
+    "ol_page": "三陈",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "陈书弼国，当一而再再而三。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7006duyu/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "勘除弼事，三陈而就。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7006duyu/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   }
+  },
+  "xun-cai-yryc": {
+   "烈誓": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族荀采",
+    "ol_page": "烈誓",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "拭刃为誓，女无二夫。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill1_1.mp3",
+      "head": true
+     },
+     {
+      "text": "霜刃证言，宁死不贰。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill1_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "点盏": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族荀采",
+    "ol_page": "点盏",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "此灯如我，独向光明。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill2_1.mp3",
+      "head": true
+     },
+     {
+      "text": "此间皆暗，唯灯瞩明。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill2_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "还阴": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族荀采",
+    "ol_page": "还阴",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "且将此身，还于阴氏。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill3_1.mp3",
+      "head": true
+     },
+     {
+      "text": "生不得同户，死可葬同穴乎？",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill3_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "蹈节": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族荀采",
+    "ol_page": "蹈节/族荀采",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "女子有节，宁死蹈之。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill4_1.mp3",
+      "head": true
+     },
+     {
+      "text": "荀氏三纲，死不贰嫁。",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill4_2.mp3",
+      "head": true
+     }
+    ]
+   },
+   "death": {
+    "reason": [
+     "no-lines"
+    ],
+    "ol_general": "族荀采",
+    "ol_page": "族荀采",
+    "ours": [],
+    "ol_lines": [
+     {
+      "text": "苦难已过，世间大好……",
+      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1dead01.mp3",
+      "head": true
+     }
+    ]
+   }
+  }
+ },
+ "_not_found": {
+  "si-ma-yi-ylrh": {
+   "name": "谋司马懿",
+   "tried": [
+    "谋司马懿"
+   ]
+  },
+  "cao-zhang-ydyw": {
+   "name": "威曹彰",
+   "tried": [
+    "威曹彰"
+   ]
+  },
+  "guan-lu-txwf": {
+   "name": "管辂",
+   "tried": [
+    "管辂"
+   ]
+  },
+  "xu-gong-sbdj": {
+   "name": "许贡",
+   "tried": [
+    "许贡"
+   ]
+  },
+  "zou-shi-bqfq": {
+   "name": "乐邹氏",
+   "tried": [
+    "乐邹氏"
+   ]
+  }
+ }
+}
