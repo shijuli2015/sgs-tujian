@@ -4,10 +4,10 @@
   "candidates": {
    "a_dead_before": 12,
    "b_unchecked_before": 1646,
-   "b_checked_now": 1177,
-   "b_dead": 176,
-   "b_alive": 1001,
-   "b_still_unchecked": 469,
+   "b_checked_now": 1646,
+   "b_dead": 179,
+   "b_alive": 1467,
+   "b_still_unchecked": 0,
    "c_jie_shared": 70,
    "c_jie_shared_also_dead": 17,
    "d_no_audio": 0,
@@ -19,8 +19,8 @@
   },
   "candidate_lines_by_reason": {
    "dead-url": {
-    "lines": 188,
-    "groups": 112
+    "lines": 191,
+    "groups": 115
    },
    "jie-shared-classic": {
     "lines": 53,
@@ -33,10 +33,10 @@
   },
   "replaced": {
    "dead-url": {
-    "lines": 139,
-    "skills": 62,
+    "lines": 142,
+    "skills": 65,
     "deaths": 23,
-    "generals": 45
+    "generals": 46
    },
    "jie-shared-classic": {
     "lines": 17,
@@ -51,9 +51,9 @@
     "generals": 0
    }
   },
-  "replaced_total_lines": 156,
-  "silent_to_audible_lines": 139,
-  "generals_in_file": 52,
+  "replaced_total_lines": 159,
+  "silent_to_audible_lines": 142,
+  "generals_in_file": 53,
   "uncertain_lines": 9,
   "ol_url_dead": 0,
   "not_found_generals": 5,
@@ -70,6 +70,9 @@
   "also_in_skins_json": [
    "cao-ying-cylx/伏间",
    "cao-ying-cylx/凌人",
+   "guan-suo-ttjx/制蛮",
+   "guan-suo-ttjx/当先",
+   "guan-suo-ttjx/武圣",
    "lu-ji-ygym/怀橘",
    "lu-ji-ygym/遗礼",
    "ma-teng-hdym/铁骑",
@@ -88,9 +91,9 @@
   ],
   "requests": {
    "wiki": 9,
-   "head": 1440,
+   "head": 1891,
    "wiki_budget": 400,
-   "head_budget": 1500
+   "head_budget": 2200
   }
  },
  "mo-cao-cao-sg": {
@@ -810,6 +813,41 @@
      "reason": "dead-url",
      "ol": "铁骑/界马超",
      "how": "same-skill-other-general"
+    }
+   ]
+  },
+  "death": []
+ },
+ "guan-suo-ttjx": {
+  "skills": {
+   "武圣": [
+    {
+     "text": "逆贼！可识得关氏之勇？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/349guansuo/1skill2_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_WuSheng.mp3",
+     "reason": "dead-url",
+     "ol": "武圣/关索",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "当先": [
+    {
+     "text": "各位将军，且让小辈先行出战！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/349guansuo/1skill3_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_DangXian.mp3",
+     "reason": "dead-url",
+     "ol": "当先/关索",
+     "how": "same-general-same-skill"
+    }
+   ],
+   "制蛮": [
+    {
+     "text": "蛮夷可抚，不可剿。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/349guansuo/1skill4_1.mp3",
+     "was": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_ZhiMan.mp3",
+     "reason": "dead-url",
+     "ol": "制蛮/关索",
+     "how": "same-general-same-skill"
     }
    ]
   },
