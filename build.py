@@ -613,6 +613,40 @@ def publish_lines(out: Path, src: Path = LINES) -> None:
                 n_audio += 1
             else:
                 n_text += 1
+    # Overlays, weakest first. Each is {slug: {"skills": {skill: [...]}}}; keys starting with "_" are notes.
+    #   lines/skins.json        other skins' voiced lines, replacing a skill's line set (items are dicts)
+    #   lines/drafts/part-*.json  drafted text for home-made skills (no official line exists); marked "draft"
+    #   lines/custom.json       corrections exported from the /lines/ review page; these win over everything
+    def overlay(path: Path, draft: bool, only_missing: bool) -> int:
+        if not path.exists():
+            return 0
+        n = 0
+        for slug, g in json.loads(path.read_text(encoding="utf-8")).items():
+            if slug.startswith("_") or not isinstance(g, dict):
+                continue
+            for name, lines in (g.get("skills") or {}).items():
+                lines = slim([{"text": x} if isinstance(x, str) else x for x in lines if isinstance(x, (str, dict))])
+                if not lines:
+                    continue
+                entry = res.setdefault(slug, {"skills": {}, "death": []})
+                if only_missing and entry["skills"].get(name):
+                    continue
+                if draft:
+                    for ln in lines:
+                        ln["draft"] = True
+                entry["skills"][name] = lines
+                n += 1
+        return n
+
+    n_skin = overlay(src.parent / "skins.json", False, False)
+    n_draft = sum(overlay(f, True, True) for f in sorted((src.parent / "drafts").glob("part-*.json")))
+    n_custom = overlay(src.parent / "custom.json", False, False)
+    print(f"lines: overlays applied to {n_skin} skills from skins, {n_draft} drafted, {n_custom} corrected")
+    review = ROOT / "templates" / "lines_review.html"
+    if review.exists():
+        (out / "lines").mkdir(parents=True, exist_ok=True)
+        (out / "lines" / "index.html").write_bytes(review.read_bytes())
+
     (out / "data").mkdir(parents=True, exist_ok=True)
     blob = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
     (out / "data" / "lines.json").write_text(blob, encoding="utf-8")
