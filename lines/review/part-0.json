@@ -1,24 +1,4 @@
 {
-  "bao-san-niang-dxjq": {
-    "skills": {
-      "武圣": {
-        "wiki_general": "关索",
-        "wiki_skill_page": "武圣/关索",
-        "version": "经典"
-      },
-      "当先": {
-        "wiki_general": "关索",
-        "wiki_skill_page": "当先/关索",
-        "version": "经典"
-      },
-      "制蛮": {
-        "wiki_general": "关索",
-        "wiki_skill_page": "制蛮/关索",
-        "version": "经典"
-      }
-    },
-    "note": "整页保持鲍三娘。武圣、当先、制蛮是“许身”分配出去的关索系技能，取维基关索名下的同名技能（各一句）；站内描述更接近界关羽、界廖化、界马谡的写法，若想要两句台词可改用这三人的界限版本。姝勇、许身、镇南维基无同名技能。"
-  },
   "cai-yong-dhr": {
     "skills": {
       "飞白": {

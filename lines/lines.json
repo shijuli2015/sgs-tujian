@@ -10809,373 +10809,6 @@
    "review_note": "不改。众望、负荫在维基查无同名技能（维基诸葛瞻的是「父荫」，字不同、效果也不同），保留页面仅用于阵亡台词。",
    "review": "part-1.json"
   },
-  "bao-san-niang-dxjq": {
-   "name": "鲍三娘",
-   "kind": "general",
-   "wiki_page": "鲍三娘",
-   "wiki_version": "经典",
-   "match": "exact",
-   "wiki_data": "ask",
-   "skills": {
-    "姝勇": [],
-    "许身": [],
-    "镇南": [],
-    "武圣": [
-     {
-      "text": "逆贼！可识得关氏之勇？",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_WuSheng.mp3",
-      "audio_ref": "guansuo03/GuanSuo_WuSheng,#关索,武圣",
-      "audio_rule": "explicit"
-     }
-    ],
-    "当先": [
-     {
-      "text": "各位将军，且让小辈先行出战！",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_DangXian.mp3",
-      "audio_ref": "guansuo03/GuanSuo_DangXian,#关索,当先",
-      "audio_rule": "explicit"
-     }
-    ],
-    "制蛮": [
-     {
-      "text": "蛮夷可抚，不可剿。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_ZhiMan.mp3",
-      "audio_ref": "guansuo03/GuanSuo_ZhiMan,#关索,制蛮",
-      "audio_rule": "explicit"
-     }
-    ]
-   },
-   "skill_notes": {
-    "武圣": {
-     "from": "关索",
-     "wiki_skill_page": "武圣/关索",
-     "version": "经典",
-     "via": "review"
-    },
-    "当先": {
-     "from": "关索",
-     "wiki_skill_page": "当先/关索",
-     "version": "经典",
-     "via": "review"
-    },
-    "制蛮": {
-     "from": "关索",
-     "wiki_skill_page": "制蛮/关索",
-     "version": "经典",
-     "via": "review"
-    }
-   },
-   "death": [
-    {
-     "text": "我还想与你，共骑这雪花驹。",
-     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_515.mp3",
-     "audio_ref": "charDead_515,#鲍三娘,阵亡",
-     "audio_rule": "dead-id",
-     "audio_ok": true
-    }
-   ],
-   "other": {
-    "舞槊": [
-     {
-      "text": "虽为女子身，不输男儿郎。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell383_1.mp3",
-      "audio_ref": "spell383,1#鲍三娘,舞槊",
-      "audio_rule": "spell"
-     },
-     {
-      "text": "剑舞轻影，沙场克敌。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell383_2.mp3",
-      "audio_ref": "spell383,2#鲍三娘,舞槊",
-      "audio_rule": "spell",
-      "audio_ok": true
-     }
-    ],
-    "和鸣": [
-     {
-      "text": "救命之恩，涌泉相报。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell384_1.mp3",
-      "audio_ref": "spell384,1#鲍三娘,和鸣",
-      "audio_rule": "spell"
-     },
-     {
-      "text": "解我危难，报君华彩。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell384_2.mp3",
-      "audio_ref": "spell384,2#鲍三娘,和鸣",
-      "audio_rule": "spell"
-     }
-    ]
-   },
-   "borrowed": {
-    "武圣": [
-     {
-      "wiki_general": "SP关羽",
-      "wiki_skill_page": "武圣/SP关羽",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "以义传魂，以武入圣！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/spguanyu01/SPGuanYu_WuSheng_01.mp3",
-        "audio_ref": "01,1#SP关羽,武圣",
-        "audio_rule": "pinyin"
-       },
-       {
-        "text": "义击逆流，武安黎庶！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/spguanyu01/SPGuanYu_WuSheng_02.mp3",
-        "audio_ref": "01,2#SP关羽,武圣",
-        "audio_rule": "pinyin"
-       }
-      ]
-     },
-     {
-      "wiki_general": "关兴张苞",
-      "wiki_skill_page": "武圣/关兴张苞",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "一夫当关，万夫莫当！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinguanxingzhangbao01/XinGuanXingZhangBao_WuSheng_01.mp3",
-        "audio_ref": "01,1#关兴张苞,武圣",
-        "audio_rule": "pinyin"
-       },
-       {
-        "text": "将帅讲武，万邦为宪。",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinguanxingzhangbao01/XinGuanXingZhangBao_WuSheng_02.mp3",
-        "audio_ref": "01,2#关兴张苞,武圣",
-        "audio_rule": "pinyin"
-       }
-      ]
-     },
-     {
-      "wiki_general": "关兴张苞",
-      "wiki_skill_page": "武圣/关兴张苞",
-      "version": "界限",
-      "lines": [
-       {
-        "text": "青龙驰骋，恍若汉寿再世。",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinguanxingzhangbao02/XinGuanXingZhangBao_WuSheng_01.mp3",
-        "audio_ref": "xinguanxingzhangbao02/XinGuanXingZhangBao_WuSheng,1#关兴张苞,武圣",
-        "audio_rule": "explicit"
-       },
-       {
-        "text": "偃月幽光，恰如武圣冲阵。",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xinguanxingzhangbao02/XinGuanXingZhangBao_WuSheng_02.mp3",
-        "audio_ref": "xinguanxingzhangbao02/XinGuanXingZhangBao_WuSheng,2#关兴张苞,武圣",
-        "audio_rule": "explicit"
-       }
-      ]
-     },
-     {
-      "wiki_general": "关索",
-      "wiki_skill_page": "武圣/关索",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "逆贼！可识得关氏之勇？",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_WuSheng.mp3",
-        "audio_ref": "guansuo03/GuanSuo_WuSheng,#关索,武圣",
-        "audio_rule": "explicit"
-       }
-      ]
-     },
-     {
-      "wiki_general": "关羽",
-      "wiki_skill_page": "武圣/关羽",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "关羽在此，尔等受死！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guanyupo01/GuanYuPo_WuSheng_01.mp3",
-        "audio_ref": "01,1#关羽,武圣",
-        "audio_rule": "pinyin",
-        "audio_ok": true
-       },
-       {
-        "text": "看尔乃插标卖首！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guanyupo01/GuanYuPo_WuSheng_02.mp3",
-        "audio_ref": "01,2#关羽,武圣",
-        "audio_rule": "pinyin"
-       }
-      ]
-     },
-     {
-      "wiki_general": "关羽",
-      "wiki_skill_page": "武圣/关羽",
-      "version": "界限",
-      "lines": [
-       {
-        "text": "刀锋所向，战无不克！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guanyupo01/GuanYuPo_WuSheng_01.mp3",
-        "audio_ref": "01,1#关羽,武圣",
-        "audio_rule": "pinyin",
-        "audio_note": "same-as-classic",
-        "audio_ok": true
-       },
-       {
-        "text": "逆贼！哪里走！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guanyupo01/GuanYuPo_WuSheng_02.mp3",
-        "audio_ref": "01,2#关羽,武圣",
-        "audio_rule": "pinyin",
-        "audio_note": "same-as-classic"
-       }
-      ]
-     },
-     {
-      "wiki_general": "关羽",
-      "wiki_skill_page": "武圣/关羽",
-      "version": "国战",
-      "lines": [
-       {
-        "text": "关羽在此，尔等受死！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guanyupo01/GuanYuPo_WuSheng_01.mp3",
-        "audio_ref": "01,1#关羽,武圣",
-        "audio_rule": "pinyin",
-        "audio_ok": true
-       },
-       {
-        "text": "看尔乃插标卖首！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guanyupo01/GuanYuPo_WuSheng_02.mp3",
-        "audio_ref": "01,2#关羽,武圣",
-        "audio_rule": "pinyin"
-       }
-      ]
-     }
-    ],
-    "当先": [
-     {
-      "wiki_general": "关索",
-      "wiki_skill_page": "当先/关索",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "各位将军，且让小辈先行出战！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_DangXian.mp3",
-        "audio_ref": "guansuo03/GuanSuo_DangXian,#关索,当先",
-        "audio_rule": "explicit"
-       }
-      ]
-     },
-     {
-      "wiki_general": "廖化",
-      "wiki_skill_page": "当先/廖化",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "先锋就由老夫来当！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_DangXian_01.mp3",
-        "audio_ref": "01,1#廖化,当先",
-        "audio_rule": "pinyin"
-       },
-       {
-        "text": "看我先行破敌！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_DangXian_02.mp3",
-        "audio_ref": "01,2#廖化,当先",
-        "audio_rule": "pinyin"
-       }
-      ]
-     },
-     {
-      "wiki_general": "廖化",
-      "wiki_skill_page": "当先/廖化",
-      "version": "界限",
-      "lines": [
-       {
-        "text": "竭诚当先，一举克定！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_DangXian_01.mp3",
-        "audio_ref": "01,1#廖化,当先",
-        "audio_rule": "pinyin",
-        "audio_note": "same-as-classic"
-       },
-       {
-        "text": "一马当先，奋勇杀敌！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/liaohua01/LiaoHua_DangXian_02.mp3",
-        "audio_ref": "01,2#廖化,当先",
-        "audio_rule": "pinyin",
-        "audio_note": "same-as-classic"
-       }
-      ]
-     }
-    ],
-    "制蛮": [
-     {
-      "wiki_general": "关索",
-      "wiki_skill_page": "制蛮/关索",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "蛮夷可抚，不可剿。",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guansuo03/GuanSuo_ZhiMan.mp3",
-        "audio_ref": "guansuo03/GuanSuo_ZhiMan,#关索,制蛮",
-        "audio_rule": "explicit"
-       }
-      ]
-     },
-     {
-      "wiki_general": "马谡",
-      "wiki_skill_page": "制蛮/马谡",
-      "version": "经典",
-      "lines": [
-       {
-        "text": "兵法谙熟于心，取胜千里之外！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/masu01/MaSu_ZhiMan_01.mp3",
-        "audio_ref": "01,1#马谡,制蛮",
-        "audio_rule": "pinyin",
-        "audio_ok": true
-       },
-       {
-        "text": "丞相多虑，且看我的！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/masu01/MaSu_ZhiMan_02.mp3",
-        "audio_ref": "01,2#马谡,制蛮",
-        "audio_rule": "pinyin"
-       }
-      ]
-     },
-     {
-      "wiki_general": "马谡",
-      "wiki_skill_page": "制蛮/马谡",
-      "version": "界限",
-      "lines": [
-       {
-        "text": "断其粮草，不战而胜！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/masu01/MaSu_ZhiMan_01.mp3",
-        "audio_ref": "01,1#马谡,制蛮",
-        "audio_rule": "pinyin",
-        "audio_note": "same-as-classic",
-        "audio_ok": true
-       },
-       {
-        "text": "用兵之道，攻心为上！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/masu01/MaSu_ZhiMan_02.mp3",
-        "audio_ref": "01,2#马谡,制蛮",
-        "audio_rule": "pinyin",
-        "audio_note": "same-as-classic"
-       }
-      ]
-     },
-     {
-      "wiki_general": "马谡",
-      "wiki_skill_page": "制蛮/马谡",
-      "version": "国战",
-      "lines": [
-       {
-        "text": "兵法谙熟于心，取胜千里之外！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/masu01/MaSu_ZhiMan_01.mp3",
-        "audio_ref": "01,1#马谡,制蛮",
-        "audio_rule": "pinyin",
-        "audio_ok": true
-       },
-       {
-        "text": "丞相多虑，且看我的！",
-        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/masu01/MaSu_ZhiMan_02.mp3",
-        "audio_ref": "01,2#马谡,制蛮",
-        "audio_rule": "pinyin"
-       }
-      ]
-     }
-    ]
-   },
-   "review_note": "整页保持鲍三娘。武圣、当先、制蛮是“许身”分配出去的关索系技能，取维基关索名下的同名技能（各一句）；站内描述更接近界关羽、界廖化、界马谡的写法，若想要两句台词可改用这三人的界限版本。姝勇、许身、镇南维基无同名技能。",
-   "review": "part-0.json"
-  },
   "peng-yang-cmpb": {
    "name": "彭羕",
    "kind": "general",
@@ -20280,17 +19913,17 @@
    "match": "exact",
    "wiki_data": "ask",
    "skills": {
-    "义舍": [
+    "米道": [
      {
-      "text": "行大义之举，需有向道之心。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_YiShe_01.mp3",
-      "audio_ref": "01,1#张鲁,义舍",
+      "text": "从善从良，从五斗米道。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_MiDao_01.mp3",
+      "audio_ref": "01,1#张鲁,米道",
       "audio_rule": "pinyin"
      },
      {
-      "text": "你有你的权谋，我？哼，自有我的道义。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_YiShe_02.mp3",
-      "audio_ref": "01,2#张鲁,义舍",
+      "text": "兼济天下，解百姓之忧。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_MiDao_02.mp3",
+      "audio_ref": "01,2#张鲁,米道",
       "audio_rule": "pinyin"
      }
     ],
@@ -20307,20 +19940,6 @@
       "audio_ref": "01,2#张鲁,布施",
       "audio_rule": "pinyin"
      }
-    ],
-    "米道": [
-     {
-      "text": "从善从良，从五斗米道。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_MiDao_01.mp3",
-      "audio_ref": "01,1#张鲁,米道",
-      "audio_rule": "pinyin"
-     },
-     {
-      "text": "兼济天下，解百姓之忧。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_MiDao_02.mp3",
-      "audio_ref": "01,2#张鲁,米道",
-      "audio_rule": "pinyin"
-     }
     ]
    },
    "skill_notes": {},
@@ -20332,7 +19951,22 @@
      "audio_rule": "pinyin"
     }
    ],
-   "other": {},
+   "other": {
+    "义舍": [
+     {
+      "text": "行大义之举，需有向道之心。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_YiShe_01.mp3",
+      "audio_ref": "01,1#张鲁,义舍",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "你有你的权谋，我？哼，自有我的道义。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhanglu01/ZhangLu_YiShe_02.mp3",
+      "audio_ref": "01,2#张鲁,义舍",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
    "borrowed": {}
   },
   "dong-bai-bjyx": {
@@ -23876,6 +23510,628 @@
    ],
    "other": {},
    "borrowed": {}
+  },
+  "huan-shu-jun-yyxd": {
+   "name": "环淑君",
+   "kind": "general",
+   "wiki_page": "环怀瑾",
+   "wiki_version": "经典",
+   "match": "review",
+   "wiki_data": "ask",
+   "skills": {
+    "怜幼": [
+     {
+      "text": "莫惊，莫啼，阿娘守着你~",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanhuaijin01/HuanHuaiJin_LianYou_01.mp3",
+      "audio_ref": "01,1#环怀瑾,怜幼",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "我儿入怀，方觉天下皆安。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanhuaijin01/HuanHuaiJin_LianYou_02.mp3",
+      "audio_ref": "01,2#环怀瑾,怜幼",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "慈厉": [
+     {
+      "text": "廊外风霜重，回堂在添衣。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanhuaijin01/HuanHuaiJin_CiLi_01.mp3",
+      "audio_ref": "01,1#环怀瑾,慈厉",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "温良恭俭让，勿忘之本心。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanhuaijin01/HuanHuaiJin_CiLi_02.mp3",
+      "audio_ref": "01,2#环怀瑾,慈厉",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "skill_notes": {},
+   "death": [
+    {
+     "text": "我儿仓舒何在？",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/huanhuaijin01/HuanHuaiJin_Dead.mp3",
+     "audio_ref": "01,#环怀瑾,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {},
+   "borrowed": {},
+   "match_auto": {
+    "wiki_page": null,
+    "wiki_version": null,
+    "match": "none"
+   },
+   "review_note": "环淑君在维基没有同名页面；怜幼、慈厉是环怀瑾的技能，整页改用环怀瑾（含阵亡台词）。",
+   "review": "part-3.json"
+  },
+  "bao-san-niang-sdfs": {
+   "name": "鲍三娘",
+   "kind": "general",
+   "wiki_page": "鲍三娘",
+   "wiki_version": "经典",
+   "match": "exact",
+   "wiki_data": "ask",
+   "skills": {
+    "舞槊": [
+     {
+      "text": "虽为女子身，不输男儿郎。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell383_1.mp3",
+      "audio_ref": "spell383,1#鲍三娘,舞槊",
+      "audio_rule": "spell"
+     },
+     {
+      "text": "剑舞轻影，沙场克敌。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell383_2.mp3",
+      "audio_ref": "spell383,2#鲍三娘,舞槊",
+      "audio_rule": "spell",
+      "audio_ok": true
+     }
+    ],
+    "和鸣": [
+     {
+      "text": "救命之恩，涌泉相报。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell384_1.mp3",
+      "audio_ref": "spell384,1#鲍三娘,和鸣",
+      "audio_rule": "spell"
+     },
+     {
+      "text": "解我危难，报君华彩。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/1-spell/spell384_2.mp3",
+      "audio_ref": "spell384,2#鲍三娘,和鸣",
+      "audio_rule": "spell"
+     }
+    ]
+   },
+   "skill_notes": {},
+   "death": [
+    {
+     "text": "我还想与你，共骑这雪花驹。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/dead/charDead_515.mp3",
+     "audio_ref": "charDead_515,#鲍三娘,阵亡",
+     "audio_rule": "dead-id",
+     "audio_ok": true
+    }
+   ],
+   "other": {},
+   "borrowed": {}
+  },
+  "chen-zhi-cynq": {
+   "name": "陈祗",
+   "kind": "general",
+   "wiki_page": "陈祗",
+   "wiki_version": "经典",
+   "match": "exact",
+   "wiki_data": "ask",
+   "skills": {
+    "权势": [
+     {
+      "text": "惶恐陛下之任，兢业日月之行。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chenzhi01/ChenZhi_QuanShi_01.mp3",
+      "audio_ref": "01,1#陈祗,权势",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "品高处之寒，无暇顾众山之小。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chenzhi01/ChenZhi_QuanShi_02.mp3",
+      "audio_ref": "01,2#陈祗,权势",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "仇隙": [
+     {
+      "text": "恶犬吠人，人亦反吠于犬乎？",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chenzhi01/ChenZhi_ChouXi_01.mp3",
+      "audio_ref": "01,1#陈祗,仇隙",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "我非汝父，养而不教之过，于我何干！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chenzhi01/ChenZhi_ChouXi_02.mp3",
+      "audio_ref": "01,2#陈祗,仇隙",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "skill_notes": {},
+   "death": [
+    {
+     "text": "陛下！臣是大大的忠臣呀！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/chenzhi01/ChenZhi_Dead.mp3",
+     "audio_ref": "01,#陈祗,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {},
+   "borrowed": {}
+  },
+  "lu-su-tsfx": {
+   "name": "鲁肃",
+   "kind": "general",
+   "wiki_page": "鲁肃",
+   "wiki_version": "经典",
+   "match": "exact",
+   "wiki_data": "ask",
+   "skills": {
+    "合纵": [],
+    "万利": [],
+    "盟势": []
+   },
+   "skill_notes": {},
+   "death": [
+    {
+     "text": "此联盟一破，吴蜀休矣。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lusu01/LuSu_Dead.mp3",
+     "audio_ref": "01,#鲁肃,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {
+    "好施": [
+     {
+      "text": "拿去拿去，莫跟哥哥客气。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lusu01/LuSu_HaoShi_01.mp3",
+      "audio_ref": "01,1#鲁肃,好施",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "来来来，见面分一半。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lusu01/LuSu_HaoShi_02.mp3",
+      "audio_ref": "01,2#鲁肃,好施",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "缔盟": [
+     {
+      "text": "合纵连横，方能以弱胜强。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lusu01/LuSu_DiMeng_01.mp3",
+      "audio_ref": "01,1#鲁肃,缔盟",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "以和为贵，以和为贵。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/lusu01/LuSu_DiMeng_02.mp3",
+      "audio_ref": "01,2#鲁肃,缔盟",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "borrowed": {},
+   "review_note": "合纵、万利、盟势在维基没有同名技能，另行起草；阵亡台词用鲁肃经典版。",
+   "review": "part-3.json"
+  },
+  "zhang-wen-czyh": {
+   "name": "张温",
+   "kind": "general",
+   "wiki_page": "张温",
+   "wiki_version": "经典",
+   "match": "exact",
+   "wiki_data": "ask",
+   "skills": {
+    "颂蜀": [
+     {
+      "text": "称颂蜀汉，以表诚心。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SongShu_01.mp3",
+      "audio_ref": "01,1#张温,颂蜀",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "吴蜀两和，方可安稳。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SongShu_02.mp3",
+      "audio_ref": "01,2#张温,颂蜀",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "思辨": [
+     {
+      "text": "才藻俊茂，辨思如涌。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SiBian_01.mp3",
+      "audio_ref": "01,1#张温,思辩",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "弘雅之素，英秀之德。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SiBian_02.mp3",
+      "audio_ref": "01,2#张温,思辩",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "skill_notes": {
+    "思辨": {
+     "from": "张温",
+     "wiki_skill": "思辩",
+     "wiki_skill_page": "思辩",
+     "version": "经典",
+     "via": "review"
+    }
+   },
+   "death": [
+    {
+     "text": "暨艳过错，强牵吾罪。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_Dead.mp3",
+     "audio_ref": "01,#张温,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {
+    "思辩": [
+     {
+      "text": "才藻俊茂，辨思如涌。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SiBian_01.mp3",
+      "audio_ref": "01,1#张温,思辩",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "弘雅之素，英秀之德。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SiBian_02.mp3",
+      "audio_ref": "01,2#张温,思辩",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "borrowed": {},
+   "review_note": "站内写“思辨”，维基写“思辩”，同一技能。",
+   "review": "part-3.json"
+  },
+  "yuan-ji-rxyy": {
+   "name": "袁姬",
+   "kind": "general",
+   "wiki_page": "袁姬",
+   "wiki_version": "经典",
+   "match": "exact",
+   "wiki_data": "ask",
+   "skills": {
+    "芳妒": [
+     {
+      "text": "浮萍却红尘，何意染是非？",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuanji01/YuanJi_FangDu_01.mp3",
+      "audio_ref": "01,1#袁姬,芳妒",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "我本无意争春，奈何群芳相妒。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuanji01/YuanJi_FangDu_02.mp3",
+      "audio_ref": "01,2#袁姬,芳妒",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "镜花": [],
+    "水月": []
+   },
+   "skill_notes": {},
+   "death": [
+    {
+     "text": "妾本蒲柳，幸荣君恩。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuanji01/YuanJi_Dead.mp3",
+     "audio_ref": "01,#袁姬,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {
+    "节行": [
+     {
+      "text": "女子有节，安能贰其行。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuanji01/YuanJi_JieXing_01.mp3",
+      "audio_ref": "01,1#袁姬,节行",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "坐受雨露，皆为君恩。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/yuanji01/YuanJi_JieXing_02.mp3",
+      "audio_ref": "01,2#袁姬,节行",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "borrowed": {},
+   "review_note": "芳妒已对上；镜花、水月在维基没有同名技能，另行起草。",
+   "review": "part-3.json"
+  },
+  "sun-yuan-zylr": {
+   "name": "孙鸢",
+   "kind": "general",
+   "wiki_page": null,
+   "wiki_version": null,
+   "match": "none",
+   "wiki_data": null,
+   "skills": {
+    "飒影": [
+     {
+      "text": "倩影映江汀，巾帼犹飒爽！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xingsunshangxiang01/XingSunShangXiang_SaYing_01.mp3",
+      "audio_ref": "01,1#星孙尚香,飒影",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "我有一袭红袖，欲揾英雄泪！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xingsunshangxiang01/XingSunShangXiang_SaYing_02.mp3",
+      "audio_ref": "01,2#星孙尚香,飒影",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "恫心": []
+   },
+   "skill_notes": {
+    "飒影": {
+     "from": "星孙尚香",
+     "wiki_skill_page": "飒影",
+     "version": "经典",
+     "via": "review"
+    },
+    "恫心": {
+     "via": "review",
+     "reviewed": "none"
+    }
+   },
+   "death": [],
+   "other": {},
+   "borrowed": {
+    "飒影": [
+     {
+      "wiki_general": "星孙尚香",
+      "wiki_skill_page": "飒影",
+      "version": "经典",
+      "lines": [
+       {
+        "text": "倩影映江汀，巾帼犹飒爽！",
+        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xingsunshangxiang01/XingSunShangXiang_SaYing_01.mp3",
+        "audio_ref": "01,1#星孙尚香,飒影",
+        "audio_rule": "pinyin"
+       },
+       {
+        "text": "我有一袭红袖，欲揾英雄泪！",
+        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/xingsunshangxiang01/XingSunShangXiang_SaYing_02.mp3",
+        "audio_ref": "01,2#星孙尚香,飒影",
+        "audio_rule": "pinyin"
+       }
+      ]
+     }
+    ]
+   },
+   "review_note": "孙鸢在维基没有页面。飒影取星孙尚香的同名技能；恫心无同名技能，另行起草。",
+   "review": "part-3.json"
+  },
+  "sun-yu-zjbc": {
+   "name": "孙瑜",
+   "kind": "general",
+   "wiki_page": "孙瑜",
+   "wiki_version": "经典",
+   "match": "exact",
+   "wiki_data": "ask",
+   "skills": {
+    "设学": [
+     {
+      "text": "虽为武夫，亦需极目汗青。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/sunyu01/SunYu_SheXue_01.mp3",
+      "audio_ref": "01,1#孙瑜,设学",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "武可靖天下，然不能定天下。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/sunyu01/SunYu_SheXue_02.mp3",
+      "audio_ref": "01,2#孙瑜,设学",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "劝守": [
+     {
+      "text": "曹军势大，不可刚其锋。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/sunyu01/SunYu_QuanShou_01.mp3",
+      "audio_ref": "01,1#孙瑜,劝守",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "持重待守，不战而胜十万雄兵。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/sunyu01/SunYu_QuanShou_02.mp3",
+      "audio_ref": "01,2#孙瑜,劝守",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "skill_notes": {},
+   "death": [
+    {
+     "text": "孙氏始得江东，奈何魂归黄泉。",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/sunyu01/SunYu_Dead.mp3",
+     "audio_ref": "01,#孙瑜,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {},
+   "borrowed": {}
+  },
+  "meng-huo-lgsr": {
+   "name": "孟获",
+   "kind": "general",
+   "wiki_page": "孟获",
+   "wiki_version": "经典",
+   "match": "exact",
+   "wiki_data": "ask",
+   "skills": {
+    "瘴泽": [],
+    "蛮王": [
+     {
+      "text": "不服王命，纵兵凶战危，也应以血相偿香肠！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/spmenghuo01/SPMengHuo_ManWang_01.mp3",
+      "audio_ref": "01,1#SP孟获,蛮王",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "夷汉所服，据南中诸郡，当以蛮王为号！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/spmenghuo01/SPMengHuo_ManWang_02.mp3",
+      "audio_ref": "01,2#SP孟获,蛮王",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "skill_notes": {
+    "蛮王": {
+     "from": "SP孟获",
+     "wiki_skill_page": "蛮王",
+     "version": "经典",
+     "via": "review"
+    },
+    "瘴泽": {
+     "via": "review",
+     "reviewed": "none"
+    }
+   },
+   "death": [
+    {
+     "text": "七纵之恩，来世再报了！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/menghuo01/MengHuo_Dead.mp3",
+     "audio_ref": "01,#孟获,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {
+    "祸首": [
+     {
+      "text": "背黑锅我来，送死，你去！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/menghuo01/MengHuo_HuoShou_01.mp3",
+      "audio_ref": "01,1#孟获,祸首",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "统统算我的！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/menghuo01/MengHuo_HuoShou_02.mp3",
+      "audio_ref": "01,2#孟获,祸首",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "再起": [
+     {
+      "text": "起！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/menghuo01/MengHuo_ZaiQi_01.mp3",
+      "audio_ref": "01,1#孟获,再起",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "丞相助我。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/menghuo01/MengHuo_ZaiQi_02.mp3",
+      "audio_ref": "01,2#孟获,再起",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "borrowed": {
+    "蛮王": [
+     {
+      "wiki_general": "SP孟获",
+      "wiki_skill_page": "蛮王",
+      "version": "经典",
+      "lines": [
+       {
+        "text": "不服王命，纵兵凶战危，也应以血相偿香肠！",
+        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/spmenghuo01/SPMengHuo_ManWang_01.mp3",
+        "audio_ref": "01,1#SP孟获,蛮王",
+        "audio_rule": "pinyin"
+       },
+       {
+        "text": "夷汉所服，据南中诸郡，当以蛮王为号！",
+        "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/spmenghuo01/SPMengHuo_ManWang_02.mp3",
+        "audio_ref": "01,2#SP孟获,蛮王",
+        "audio_rule": "pinyin"
+       }
+      ]
+     }
+    ]
+   },
+   "review_note": "蛮王取 SP孟获 的同名技能（第一句维基原文末尾带“香肠”二字，照录未改，待校对）；瘴泽无同名技能，另行起草。",
+   "review": "part-3.json"
+  },
+  "yang-feng-hddg": {
+   "name": "杨奉",
+   "kind": "general",
+   "wiki_page": "谋杨奉",
+   "wiki_version": "经典",
+   "match": "review",
+   "wiki_data": "ask",
+   "skills": {
+    "逐波": [
+     {
+      "text": "初为民，后为匪，再从军。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_ZhuBo_01.mp3",
+      "audio_ref": "01,1#谋杨奉,逐波",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "民生多艰，唯刀口过活尔。",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_ZhuBo_02.mp3",
+      "audio_ref": "01,2#谋杨奉,逐波",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "挟势": [
+     {
+      "text": "圣驾在我军中，来人安敢造次！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_XieShi_01.mp3",
+      "audio_ref": "01,1#谋杨奉,挟势",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "天子銮驾在此，尔等敢不奉诏？",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_XieShi_02.mp3",
+      "audio_ref": "01,2#谋杨奉,挟势",
+      "audio_rule": "pinyin"
+     }
+    ],
+    "歧抉": [
+     {
+      "text": "当年为贼，今日为将，我知此心已定！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_QiJue_01.mp3",
+      "audio_ref": "01,1#谋杨奉,歧抉",
+      "audio_rule": "pinyin"
+     },
+     {
+      "text": "昔日之过，今日之忠，请天鉴之！",
+      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_QiJue_02.mp3",
+      "audio_ref": "01,2#谋杨奉,歧抉",
+      "audio_rule": "pinyin"
+     }
+    ]
+   },
+   "skill_notes": {},
+   "death": [
+    {
+     "text": "匹夫，不可为大汉忠臣乎？！",
+     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/mouyangfeng01/MouYangFeng_Dead.mp3",
+     "audio_ref": "01,#谋杨奉,阵亡",
+     "audio_rule": "pinyin"
+    }
+   ],
+   "other": {},
+   "borrowed": {},
+   "match_auto": {
+    "wiki_page": null,
+    "wiki_version": null,
+    "match": "none"
+   },
+   "review_note": "维基只有谋杨奉；逐波、挟势、歧抉均为其同名技能，整页改用谋杨奉（含阵亡台词）。",
+   "review": "part-3.json"
   }
  }
 }

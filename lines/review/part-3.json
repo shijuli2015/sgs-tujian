@@ -1,0 +1,48 @@
+{
+ "huan-shu-jun-yyxd": {
+  "wiki_page": "环怀瑾",
+  "note": "环淑君在维基没有同名页面；怜幼、慈厉是环怀瑾的技能，整页改用环怀瑾（含阵亡台词）。"
+ },
+ "yang-feng-hddg": {
+  "wiki_page": "谋杨奉",
+  "note": "维基只有谋杨奉；逐波、挟势、歧抉均为其同名技能，整页改用谋杨奉（含阵亡台词）。"
+ },
+ "sun-yuan-zylr": {
+  "skills": {
+   "飒影": {
+    "wiki_general": "星孙尚香",
+    "wiki_skill_page": "飒影",
+    "version": "经典"
+   },
+   "恫心": null
+  },
+  "note": "孙鸢在维基没有页面。飒影取星孙尚香的同名技能；恫心无同名技能，另行起草。"
+ },
+ "meng-huo-lgsr": {
+  "skills": {
+   "蛮王": {
+    "wiki_general": "SP孟获",
+    "wiki_skill_page": "蛮王",
+    "version": "经典"
+   },
+   "瘴泽": null
+  },
+  "note": "蛮王取 SP孟获 的同名技能（第一句维基原文末尾带“香肠”二字，照录未改，待校对）；瘴泽无同名技能，另行起草。"
+ },
+ "zhang-wen-czyh": {
+  "skill_alias": {
+   "思辨": {
+    "wiki_general": "张温",
+    "wiki_skill": "思辩",
+    "version": "经典"
+   }
+  },
+  "note": "站内写“思辨”，维基写“思辩”，同一技能。"
+ },
+ "lu-su-tsfx": {
+  "note": "合纵、万利、盟势在维基没有同名技能，另行起草；阵亡台词用鲁肃经典版。"
+ },
+ "yuan-ji-rxyy": {
+  "note": "芳妒已对上；镜花、水月在维基没有同名技能，另行起草。"
+ }
+}
