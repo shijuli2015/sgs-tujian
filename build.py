@@ -335,11 +335,14 @@ def make_sig_images(cards: list[dict], out: Path) -> None:
     for c in cards:
         name = c.get("img")
         src = ROOT / "cardimg" / f"{name}.png" if name else None
+        dest = d / f"{name}.webp" if name else None
+        if name and not src.exists() and dest.exists():
+            live.add(name)  # no source here, but an already published picture: keep it
+            continue
         if not name or not src.exists():
             c["img"] = ""
             continue
         live.add(name)
-        dest = d / f"{name}.webp"
         if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
             continue
         with Image.open(src) as im:
