@@ -184,11 +184,6 @@
 1768862234,
 2418137
 ],
-"guo-huang-hou-yhqm": [
-"C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WEI040.月华驱霾.谋郭皇后.png",
-1790405914,
-2279125
-],
 "yang-xiu-dlps": [
 "C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.WEI042.度龙品酥.杨修.png",
 1758088178,
@@ -438,6 +433,11 @@
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WEI181.孤贞不徙.任婉.png",
 1793091984,
 2334289
+],
+"huan-shu-jun-yyxd": [
+"C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.WEI188.游园戏蝶.环淑君.png",
+1796964287,
+2709292
 ],
 "huan-jie-bjdc": [
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WEI194.冰鉴丹忱.桓阶.png",
@@ -819,10 +819,10 @@
 1773429093,
 2639631
 ],
-"bao-san-niang-dxjq": [
-"C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.SHU070.大雪节气.鲍三娘.png",
-1768845540,
-2695601
+"bao-san-niang-sdfs": [
+"C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.SHU070.飒沓绯霜.鲍三娘.png",
+1796963315,
+2686488
 ],
 "peng-yang-cmpb": [
 "C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.SHU072.瞋目屏鄙.彭羕.png",
@@ -878,6 +878,11 @@
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.SHU119.君子有取.郤正.png",
 1790143531,
 2188323
+],
+"chen-zhi-cynq": [
+"C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.SHU122.朝野弄权.陈祗.png",
+1796964168,
+2250988
 ],
 "liu-tan-wqsz": [
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.SHU123.维情所止.柳婒.png",
@@ -1036,13 +1041,18 @@
 ],
 "tai-shi-ci-szqzx": [
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU012.矢志全忠孝.谋太史慈.png",
-1790218730,
-2483071
+1796967162,
+2473104
 ],
 "zhou-tai-hzzq": [
 "C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.WU013.护主周全.界周泰.png",
 1792345173,
 2654119
+],
+"lu-su-tsfx": [
+"C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU014.榻上分湘.鲁肃.png",
+1796971371,
+2405677
 ],
 "lu-su-hmyy": [
 "C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.WU014.鸿谋翼远.谋鲁肃.png",
@@ -1209,6 +1219,11 @@
 1790142713,
 2259746
 ],
+"zhang-wen-czyh": [
+"C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU054.呈章议和.张温.png",
+1796971660,
+2461436
+],
 "zhang-xuan-lyxm": [
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU056.涟漪夏梦.张嫙.png",
 1790223860,
@@ -1324,6 +1339,11 @@
 1790225940,
 2254898
 ],
+"sun-yuan-zylr": [
+"C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.WU101.仗钺临戎.孙鸢.png",
+1796966553,
+2491078
+],
 "zhu-pei-lan-ltmy": [
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU103.兰亭暮雨.朱佩兰.png",
 1790148004,
@@ -1343,6 +1363,11 @@
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU111.庶怨嫡位.孙霸.png",
 1790224681,
 2154814
+],
+"sun-yu-zjbc": [
+"C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU115.镇据边陲.孙瑜.png",
+1796971900,
+2398478
 ],
 "lv-ju-zyzz": [
 "C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.WU116.仗钺征镇.吕据.png",
@@ -1590,9 +1615,9 @@
 2433233
 ],
 "zhang-lu-dtbd": [
-"C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.QUN048.登坛布道.张鲁.png",
-1768456036,
-2351759
+"C:\\Users\\Shiju Li\\ai-code\\character2\\老UI.QUN048.登坛布道.张鲁.png",
+1796972921,
+2337660
 ],
 "dong-bai-bjyx": [
 "C:\\Users\\Shiju Li\\ai-code\\characters\\老UI.QUN052.冰肌玉雪.董白.png",
