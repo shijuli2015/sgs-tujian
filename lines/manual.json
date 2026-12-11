@@ -129,5 +129,1294 @@
     }
    ]
   }
- }
+ },
+ "yuan-ji-rxyy": {
+  "skills": {
+   "镜花": [
+    {
+     "text": "白驹失蹄，踏断谁家黄花？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/652yuanji/1skill2_1.mp3"
+    },
+    {
+     "text": "镜中花败，万般皆是虚影。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/652yuanji/1skill2_2.mp3"
+    }
+   ],
+   "水月": [
+    {
+     "text": "灵犀失乌角，奔于野，触山壁。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/652yuanji/1skill3_1.mp3"
+    },
+    {
+     "text": "水中捧明月，月碎万点星光。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/652yuanji/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "sun-yuan-zylr": {
+  "skills": {
+   "飒影": [
+    {
+     "text": "残影过处，唯余霜刃映血！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/707sunyuan/1skill1_1.mp3"
+    },
+    {
+     "text": "箭雨未至影先行，破阵犹似过惊鸿。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/707sunyuan/1skill1_2.mp3"
+    }
+   ],
+   "恫心": [
+    {
+     "text": "三军胆裂非因剑，一念慑魂自威仪！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/707sunyuan/1skill2_1.mp3"
+    },
+    {
+     "text": "战鼓未擂心先乱，何不卸甲拜红妆？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/707sunyuan/1skill2_2.mp3"
+    }
+   ]
+  },
+  "death": [
+   {
+    "text": "此月曾照闺中……",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/707sunyuan/1dead01.mp3"
+   }
+  ]
+ },
+ "lu-su-tsfx": {
+  "skills": {
+   "盟势": [
+    {
+     "text": "商人趋利，察，虽万难必蹈。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/718moulusu/1skill3_1.mp3"
+    },
+    {
+     "text": "商人择良，用，虽一布必慎。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/718moulusu/1skill3_2.mp3"
+    }
+   ],
+   "合纵": [
+    {
+     "text": "合众弱以攻一强，此为破曹之策也。",
+     "audio": null
+    },
+    {
+     "text": "孙刘分则为弱，合则无往不利。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "meng-huo-lgsr": {
+  "skills": {
+   "蛮王": [
+    {
+     "text": "不服王命，纵兵凶战危，也应以血相偿。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/506SPmenghuo/1skill1_1.mp3"
+    },
+    {
+     "text": "夷汉所服，据南中诸郡，当以蛮王为号。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/506SPmenghuo/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "huan-shu-jun-yyxd": {
+  "death": [
+   {
+    "text": "温言解意，愿化春风，常伴君侧。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/729huanshujun/1dead01.mp3"
+   }
+  ]
+ },
+ "_note_2026-12-11": "新增武将：袁姬·镜花/水月、孙鸢全部、鲁肃·盟势（谋鲁肃）、孟获·蛮王（SP孟获）、环淑君阵亡，文字与音频取自三国杀 OL 的 BWIKI；鲁肃·合纵的文字取自小程序版极鲁肃的同名技能，无音频。",
+ "diao-chan-hhyy": {
+  "skills": {
+   "幻惑": [
+    {
+     "text": "你们的争斗，不过是我指间的傀儡戏。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/715modiaochan/1skill1_1.mp3"
+    },
+    {
+     "text": "我动动指尖，便能让山河变色，群雄皆醉。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/715modiaochan/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "du-yu-ntjl": {
+  "skills": {
+   "三陈": [
+    {
+     "text": "陈书弼国，当一而再再而三。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7006duyu/1skill1_1.mp3"
+    },
+    {
+     "text": "勘除弼事，三陈而就。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7006duyu/1skill1_2.mp3"
+    }
+   ],
+   "武库": [
+    {
+     "text": "损益万枢，竭世运机。",
+     "audio": null
+    },
+    {
+     "text": "胸藏万卷，充盈如库。",
+     "audio": null
+    }
+   ],
+   "灭吴": [
+    {
+     "text": "倾荡之势已成，石城尽在眼下",
+     "audio": null
+    },
+    {
+     "text": "吾军势如破竹，江东六郡唾手可得。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "fei-yi-zczx": {
+  "skills": {
+   "晏如": [
+    {
+     "text": "国有宁日，民有丰年，大同也。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill1_1.mp3"
+    },
+    {
+     "text": "及臻厥成，天下晏如也。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill1_2.mp3"
+    }
+   ],
+   "和衷": [
+    {
+     "text": "家和而万事兴，国亦如是。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill2_1.mp3"
+    },
+    {
+     "text": "你我同殿为臣，理当协力同心。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/568feiyi/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "liu-chan-xntt": {
+  "skills": {
+   "思蜀": [
+    {
+     "text": "蜀乐乡土，怎不思念？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill4_1.mp3"
+    },
+    {
+     "text": "思乡心切，徘徊惶惶。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/451jieliushan/1skill4_2.mp3"
+    }
+   ]
+  }
+ },
+ "lu-yu-sheng-lgyz": {
+  "skills": {
+   "拾昔": [
+    {
+     "text": "满枝橘子香，小女窗前贴花黄。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill1_1.mp3"
+    },
+    {
+     "text": "提裙扑流萤，囊灯一盏照夜读。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill1_2.mp3"
+    }
+   ],
+   "坚白": [
+    {
+     "text": "阿耶答应我的事，一定能做到。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill2_1.mp3"
+    },
+    {
+     "text": "花开有期，世间流水终会相逢。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill2_2.mp3"
+    }
+   ],
+   "泽烈": [
+    {
+     "text": "不许哭，要做个大人。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill3_1.mp3"
+    },
+    {
+     "text": "转瞬之景，何故常忧我心。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/751zuluyusheng/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "lu-zhi-smjc": {
+  "skills": {
+   "司兵": [
+    {
+     "text": "征鼓鸣，山河动，老夫定为天子荡平逆乱。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/692mouluzhi/1skill1_1.mp3"
+    },
+    {
+     "text": "筑围凿堑，合而不攻，待以时日贼自生变。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/692mouluzhi/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "lv-meng-xzzh": {
+  "skills": {
+   "博图": [
+    {
+     "text": "今日起兵，渡江攻敌！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/306jielvmeng/1skill3_1.mp3"
+    },
+    {
+     "text": "时机已到，全军出击！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/306jielvmeng/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "meng-da-sxtx": {
+  "skills": {
+   "苟得": [
+    {
+     "text": "蝼蚁尚且偷生，况我大将军乎。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/558mengda/1skill1_1.mp3"
+    },
+    {
+     "text": "为保身家性命，做奔臣又如何？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/558mengda/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "pan-shu-fyyf": {
+  "skills": {
+   "威仪": [
+    {
+     "text": "无威仪者，不可奉社稷。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/478panshu/1skill1_1.mp3"
+    },
+    {
+     "text": "有威仪者，进止雍容。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/478panshu/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "peng-yang-cmpb": {
+  "skills": {
+   "嚣翻": [
+    {
+     "text": "吾得三顾之伯乐，必登九丈之高台。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill1_1.mp3"
+    },
+    {
+     "text": "诸君食肉而鄙，空有大腹作碍。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill1_2.mp3"
+    }
+   ],
+   "侻失": [
+    {
+     "text": "备者，久居行伍之丘八，何知礼仪？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill2_1.mp3"
+    },
+    {
+     "text": "老革荒悖，可复道邪。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "su-fei-eljt": {
+  "skills": {
+   "联翩": [
+    {
+     "text": "需持续投入，方有回报。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/420sufei/1skill1_1.mp3"
+    },
+    {
+     "text": "心无旁骛，断而敢行。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/420sufei/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "sun-xiu-jljw": {
+  "skills": {
+   "诏缚": [
+    {
+     "text": "奉朕之诏，擒此国贼！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/338sunxiu/1skill3_1.mp3"
+    },
+    {
+     "text": "天子震怒，贼臣授首。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/338sunxiu/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "tai-shi-ci-szqzx": {
+  "skills": {
+   "笃烈": [
+    {
+     "text": "秉同难共患之义，莫敢辞也。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/602moutaishici/1skill1_1.mp3"
+    },
+    {
+     "text": "慈赴府君之急，死又何惧尔。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/602moutaishici/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "wang-yuan-ji-wqly": {
+  "skills": {
+   "识人": [
+    {
+     "text": "宠过必乱，不可大任。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7005wangyuanji/1skill1_1.mp3"
+    },
+    {
+     "text": "开卷有益，识人有法。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/7005wangyuanji/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "wang-yun-whlw": {
+  "skills": {
+   "中流": [
+    {
+     "text": "国朝汹汹如涌，当如柱石镇之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/555wangyun/1skill3_1.mp3"
+    },
+    {
+     "text": "砥中流之柱，其舍我复谁？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/555wangyun/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "wu-ban-jdfb": {
+  "skills": {
+   "穆荫": [
+    {
+     "text": "世代佐忠义，子孙何绝焉？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/529wuban/1skill2_1.mp3"
+    },
+    {
+     "text": "祖训秉心，其荫何能薄也？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/529wuban/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "wu-xian-jymt": {
+  "skills": {
+   "移荣": [
+    {
+     "text": "花开彼岸，繁荣不减当年。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill1_1.mp3"
+    },
+    {
+     "text": "移花接木，花容更胜从前。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill1_2.mp3"
+    }
+   ],
+   "贵相": [
+    {
+     "text": "女相显贵，凤仪从龙。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill2_1.mp3"
+    },
+    {
+     "text": "正官七杀，天生富贵。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill2_2.mp3"
+    }
+   ],
+   "穆荫": [
+    {
+     "text": "吴门隆盛，闻钟而鼎食。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill3_1.mp3"
+    },
+    {
+     "text": "吴氏一族，感明君青睐。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/528wuxian/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "xiao-qiao-zyll": {
+  "skills": {
+   "红颜": [
+    {
+     "text": "红颜娇花好，折花门前盼。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/457jiexiaoqiao/1skill2_1.mp3"
+    },
+    {
+     "text": "我的容貌，让你心动了吗？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/457jiexiaoqiao/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "xun-chen-hxhs": {
+  "skills": {
+   "三恇": [
+    {
+     "text": "人言可畏，宜常辟之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/523xunchen/1skill1_1.mp3"
+    },
+    {
+     "text": "天地可敬，可常惧之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/523xunchen/1skill1_2.mp3"
+    }
+   ]
+  }
+ },
+ "yu-ji-xhzq": {
+  "skills": {
+   "缠怨": [
+    {
+     "text": "不信吾法，无福之缘。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/449jieyuji/1skill2_1.mp3"
+    },
+    {
+     "text": "此咒甚重，怨念缠身。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/449jieyuji/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "yuan-shao-lmfd": {
+  "skills": {
+   "合讨": [
+    {
+     "text": "合诸侯之群力，扶大汉之将倾。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill1_1.mp3"
+    },
+    {
+     "text": "猛虎啸于山野，群士执戈相待。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill1_2.mp3"
+    },
+    {
+     "text": "合兵讨贼，其利断金！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill1_3.mp3"
+    },
+    {
+     "text": "众将一心，战无不胜。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill1_4.mp3"
+    },
+    {
+     "text": "秣马厉兵，今乃报国之时。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill1_5.mp3"
+    },
+    {
+     "text": "齐心协力，缔三造大汉之举！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill1_6.mp3"
+    }
+   ],
+   "玉锋": [
+    {
+     "text": "梦神人授剑，怀神兵济世。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill4_1.mp3"
+    },
+    {
+     "text": "士者，怎可徒手而战？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill4_2.mp3"
+    },
+    {
+     "text": "哼哼，我剑，也未尝不利！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/623mouyuanshao/1skill4_3.mp3"
+    }
+   ]
+  }
+ },
+ "zhong-hui-yjgc": {
+  "skills": {
+   "迂志": [
+    {
+     "text": "风水轮流转，轮到我钟某问鼎重几何了。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_1.mp3"
+    },
+    {
+     "text": "空将宝地赠他人，某怎会心甘情愿？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_2.mp3"
+    },
+    {
+     "text": "入宝山而空手回，其与匹夫何异？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_3.mp3"
+    },
+    {
+     "text": "天降大任于斯，不受必遭其殃。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_4.mp3"
+    },
+    {
+     "text": "汉鹿已失，魏牛犹在，吾欲执其耳。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_5.mp3"
+    },
+    {
+     "text": "我欲行夏禹旧事，为天下人。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill1_6.mp3"
+    }
+   ],
+   "保族": [
+    {
+     "text": "动我钟家的人，哼，你长了几个脑袋？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_1.mp3"
+    },
+    {
+     "text": "有我在一日，谁也动不得吾族分毫。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_2.mp3"
+    },
+    {
+     "text": "钟门欲屹万年，当先居万人之上。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_3.mp3"
+    },
+    {
+     "text": "诸位同门，随我钟会赌一遭如何？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_4.mp3"
+    },
+    {
+     "text": "不为刀下脍，且做俎上刀。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_5.mp3"
+    },
+    {
+     "text": "吾族恒大，谁敢欺之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/567zuzhonghui/1skill3_6.mp3"
+    }
+   ]
+  }
+ },
+ "zhong-yao-zgxp": {
+  "skills": {
+   "承启": [
+    {
+     "text": "世有十万字形，亦当有十万字体。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill1_1.mp3"
+    },
+    {
+     "text": "笔画如骨，不可拘于一形。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill1_2.mp3"
+    }
+   ],
+   "保族": [
+    {
+     "text": "立规定矩，教习钟门之才。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill3_1.mp3"
+    },
+    {
+     "text": "放任纨绔，于族是祸非福。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/630zuzhongyao/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "zhong-yu-zbjc": {
+  "skills": {
+   "保族": [
+    {
+     "text": "弟会腹有恶谋，不可不防。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/566zhongyu/1skill3_1.mp3"
+    },
+    {
+     "text": "会期大祸将至，请晋公恕之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/566zhongyu/1skill3_2.mp3"
+    }
+   ]
+  }
+ },
+ "ma-liang-qjjl": {
+  "skills": {
+   "应援": [
+    {
+     "text": "接好嘞！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/128maliang/1skill2_1.mp3"
+    },
+    {
+     "text": "好牌只用一次怎么够？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/128maliang/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "zhou-chu-flbj": {
+  "skills": {
+   "义烈": [
+    {
+     "text": "从来天下义，只在青山中。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/518zhouchu/1skill2_1.mp3"
+    },
+    {
+     "text": "沥血染征袍，英名万古存。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/518zhouchu/1skill2_2.mp3"
+    }
+   ],
+   "乡害": [
+    {
+     "text": "快快闪开，伤到你们可就不好了，哈哈哈！",
+     "audio": null
+    },
+    {
+     "text": "你自己撞上来的，这可怪不得小爷我！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "xun-cai-yryc": {
+  "skills": {
+   "烈誓": [
+    {
+     "text": "拭刃为誓，女无二夫。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill1_1.mp3"
+    },
+    {
+     "text": "霜刃证言，宁死不贰。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill1_2.mp3"
+    }
+   ],
+   "点盏": [
+    {
+     "text": "此灯如我，独向光明。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill2_1.mp3"
+    },
+    {
+     "text": "此间皆暗，唯灯瞩明。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill2_2.mp3"
+    }
+   ],
+   "还阴": [
+    {
+     "text": "且将此身，还于阴氏。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill3_1.mp3"
+    },
+    {
+     "text": "生不得同户，死可葬同穴乎？",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill3_2.mp3"
+    }
+   ],
+   "蹈节": [
+    {
+     "text": "女子有节，宁死蹈之。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill4_1.mp3"
+    },
+    {
+     "text": "荀氏三纲，死不贰嫁。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill4_2.mp3"
+    }
+   ]
+  }
+ },
+ "ji-kang-lsjz": {
+  "skills": {
+   "和弦": [
+    {
+     "text": "悠悠琴音，人人自醉。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/392jikang/1skill6_1.mp3"
+    }
+   ],
+   "绝响": [
+    {
+     "text": "此曲不能绝矣！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/392jikang/1skill2_1.mp3"
+    },
+    {
+     "text": "一曲琴音，为我送别。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/392jikang/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "wo-long-feng-chu-yktx": {
+  "skills": {
+   "游龙": [
+    {
+     "text": "赤壁献策，再谱春秋。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill1_1.mp3"
+    },
+    {
+     "text": "卧龙出山，谋定万古。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill1_2.mp3"
+    }
+   ],
+   "鸾凤": [
+    {
+     "text": "凤栖枯木，浴火涅槃。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill2_1.mp3"
+    },
+    {
+     "text": "青鸾归宇，雏凤还巢。",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/475wolongfengchu/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "zhao-yun-bfzz": {
+  "skills": {
+   "龙临": [
+    {
+     "text": "江山北望，熄天下烽火！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/688shanzhaoyun/1skill1_1.mp3"
+    },
+    {
+     "text": "龙吟震九州，翼展蔽日月！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/688shanzhaoyun/1skill1_2.mp3"
+    }
+   ],
+   "镇胆": [
+    {
+     "text": "匹马行南北，何暇问此生！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/688shanzhaoyun/1skill2_1.mp3"
+    },
+    {
+     "text": "纵千万人，吾往矣！",
+     "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/688shanzhaoyun/1skill2_2.mp3"
+    }
+   ]
+  }
+ },
+ "_note_2026-12-11b": "原先起草的 45 个技能改用三国杀 OL 的 BWIKI 上同一武将（或同一人物其他版本：界/谋/族/闪 等）的同名技能台词与音频，音频地址均以 HEAD 请求验证过。",
+ "cao-cao-hzxjj": {
+  "skills": {
+   "政略": [
+    {
+     "text": "治政用贤不以德，则四方定。",
+     "audio": null
+    },
+    {
+     "text": "秉至公而服天下，孤大略成。",
+     "audio": null
+    }
+   ],
+   "会猎": [
+    {
+     "text": "孤上承天命，会猎于江夏，幸勿观望。",
+     "audio": null
+    },
+    {
+     "text": "今雄兵百万，奉词伐罪，敢不归顺？",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "cao-mao-xlpy": {
+  "skills": {
+   "卫统": [
+    {
+     "text": "手无实权难卫统，朦胧成睡，睡去还惊。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "cao-zhi-qbjz": {
+  "skills": {
+   "成章": [
+    {
+     "text": "弦急悲声发，聆我慷慨言。",
+     "audio": null
+    },
+    {
+     "text": "盛时不再来，百年忽我遒。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "guan-yu-mrg": {
+  "skills": {
+   "念恩": [
+    {
+     "text": "丞相厚恩，今斩将以报。",
+     "audio": null
+    },
+    {
+     "text": "丈夫信义为先，恩信岂可负之？",
+     "audio": null
+    },
+    {
+     "text": "桃园之谊，殷殷在怀，不敢或忘。",
+     "audio": null
+    },
+    {
+     "text": "解印封金离许都，惟思恩义走长途。",
+     "audio": null
+    }
+   ],
+   "冠绝": [
+    {
+     "text": "河北诸将，以某观之，如土鸡瓦狗！",
+     "audio": null
+    },
+    {
+     "text": "小儿舞刀，不值一哂。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "he-qi-jnjy": {
+  "skills": {
+   "绮胄": [
+    {
+     "text": "要说军容绮靡，天下唯我一人！",
+     "audio": null
+    },
+    {
+     "text": "军用何足道哉？器善方为精兵！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "jiang-wei-wmcl": {
+  "skills": {
+   "星魂": [
+    {
+     "text": "仰观紫微知兴替，俯察将星照铁衣。",
+     "audio": null
+    },
+    {
+     "text": "既晓九星所向，傲破万难独前。",
+     "audio": null
+    }
+   ],
+   "天涛": [
+    {
+     "text": "以此天穹之水，涤瑕荡秽！",
+     "audio": null
+    },
+    {
+     "text": "心怀浊恶之徒，岂能承神雨之清？",
+     "audio": null
+    }
+   ],
+   "神霈": [
+    {
+     "text": "雄山峻壑终踏过，须信寒过总是春。",
+     "audio": null
+    },
+    {
+     "text": "世有云霓之望，维必借天馈之！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "liu-bei-frhg": {
+  "skills": {
+   "积善": [
+    {
+     "text": "刀兵罪在我，而百姓何辜耶？",
+     "audio": null
+    },
+    {
+     "text": "备宁愿一死，只求百姓得安！",
+     "audio": null
+    },
+    {
+     "text": "民若得安，则天下安矣！",
+     "audio": null
+    },
+    {
+     "text": "勿以恶小而为之，勿以善小而不为！",
+     "audio": null
+    }
+   ],
+   "振鞘": [
+    {
+     "text": "豺狼满朝，且看我剑出鞘。",
+     "audio": null
+    },
+    {
+     "text": "欲信大义，此剑一匡天下。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "liu-bei-lxyd": {
+  "skills": {
+   "章武": [
+    {
+     "text": "吾兴乃仁义之兵，所彰乃汉室之荣！",
+     "audio": null
+    },
+    {
+     "text": "汉贼不两立，王业不偏安！",
+     "audio": null
+    },
+    {
+     "text": "吾兴乃仁义之兵，所彰乃汉室之荣！",
+     "audio": null
+    },
+    {
+     "text": "汉贼不两立，王业不偏安！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "liu-chan-hzyy": {
+  "skills": {
+   "归汉": [
+    {
+     "text": "天下分合，终不改汉祚之名！",
+     "audio": null
+    },
+    {
+     "text": "平安南北，终携百姓致太平！",
+     "audio": null
+    }
+   ],
+   "任贤": [
+    {
+     "text": "朕虽驽钝，幸有众爱卿襄助！",
+     "audio": null
+    },
+    {
+     "text": "知人善用，任人唯贤！",
+     "audio": null
+    }
+   ],
+   "延祚": [
+    {
+     "text": "若无忠臣良将，焉有今日之功！",
+     "audio": null
+    },
+    {
+     "text": "卿等安国定疆，方有今日之统！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "si-ma-shi-dsdh": {
+  "skills": {
+   "景略": [
+    {
+     "text": "安待良机，自有舍身报吾之士。",
+     "audio": null
+    },
+    {
+     "text": "察局备间，保诸事不虞。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "sun-ce-blsj": {
+  "skills": {
+   "英霸": [
+    {
+     "text": "从我者可免，拒我者难容！",
+     "audio": null
+    },
+    {
+     "text": "卧榻之侧，岂容他人鼾睡！",
+     "audio": null
+    }
+   ],
+   "覆海": [
+    {
+     "text": "翻江复蹈海，六合定乾坤！",
+     "audio": null
+    },
+    {
+     "text": "力攻平江东，威名扬天下！",
+     "audio": null
+    }
+   ],
+   "冯河": [
+    {
+     "text": "不过胆小鼠辈，吾等有何惧哉！",
+     "audio": null
+    },
+    {
+     "text": "只可得胜而返，岂能败战而归！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "sun-jian-wlkj": {
+  "skills": {
+   "破虏": [
+    {
+     "text": "宝剑出鞘，踏平贼营！",
+     "audio": null
+    },
+    {
+     "text": "乱世清君侧，挥师复江山。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "wei-yan-ctlx": {
+  "skills": {
+   "忠傲": [
+    {
+     "text": "主公有延助力，何忧汉室难兴！",
+     "audio": null
+    },
+    {
+     "text": "此番斩将得胜，只是连捷之始！",
+     "audio": null
+    },
+    {
+     "text": "此身搏杀不懈，只为成主公之业！",
+     "audio": null
+    },
+    {
+     "text": "一时得失何须挂怀，自有再建功业之机！",
+     "audio": null
+    },
+    {
+     "text": "吾身无需担忧，诸位还当奋进。",
+     "audio": null
+    }
+   ],
+   "饮战": [
+    {
+     "text": "征战沙场，实乃平生快事。",
+     "audio": null
+    },
+    {
+     "text": "为主破敌，如鱼饮水。",
+     "audio": null
+    },
+    {
+     "text": "魏文长在此，尔辈何敢乃尔！",
+     "audio": null
+    }
+   ],
+   "壮誓": [
+    {
+     "text": "若魏寇将十万之众，延当为主公尽歼。",
+     "audio": null
+    },
+    {
+     "text": "纵曹贼举天下进犯，延亦可勠力拒退。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "wen-yang-dqpj": {
+  "skills": {
+   "却敌": [
+    {
+     "text": "力摧敌阵，如视天光破云！",
+     "audio": null
+    },
+    {
+     "text": "让尔等有命追，无命回！",
+     "audio": null
+    }
+   ],
+   "椎锋": [
+    {
+     "text": "率军冲锋，不惧刀枪所阻！",
+     "audio": null
+    },
+    {
+     "text": "登锋履刃，何妨马革裹尸！",
+     "audio": null
+    }
+   ],
+   "冲坚": [
+    {
+     "text": "尔等良将，于我不堪一击！",
+     "audio": null
+    },
+    {
+     "text": "此等残兵，破之何其易也！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "xia-hou-ba-xgsz": {
+  "skills": {
+   "豹变": [
+    {
+     "text": "豹变分奇略，虎视肃戎威！",
+     "audio": null
+    },
+    {
+     "text": "穷通须豹变，撄搏笑狼狞！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "xin-xian-ying-zcjb": {
+  "skills": {
+   "清识": [
+    {
+     "text": "会在事纵恣，非持久处下之道。",
+     "audio": null
+    },
+    {
+     "text": "智多而肆，吾畏其有他志。",
+     "audio": null
+    }
+   ],
+   "诫节": [
+    {
+     "text": "职守，人之大义也，安可不出？",
+     "audio": null
+    },
+    {
+     "text": "为人执鞭而弃其事，不祥，不可也。",
+     "audio": null
+    },
+    {
+     "text": "军旅之间可以济者，唯仁与恕。",
+     "audio": null
+    },
+    {
+     "text": "在职思其所司，在义思其所立。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "xu-shao-srdx": {
+  "skills": {
+   "盈门": [
+    {
+     "text": "韩侯不顾？德高，门楣自盈。",
+     "audio": null
+    },
+    {
+     "text": "贫而不阿，名广，胜友满座。",
+     "audio": null
+    }
+   ],
+   "评鉴": [
+    {
+     "text": "太丘道广，广则不周。仲举性峻，峻则少通。",
+     "audio": null
+    },
+    {
+     "text": "君生清平则为奸逆，处乱世当居豪雄。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "yang-biao-qtxh": {
+  "skills": {
+   "义争": [
+    {
+     "text": "一人劫天子，一人质公卿，此可行邪？",
+     "audio": null
+    },
+    {
+     "text": "诸军举事，当上顺天心，奈何如是！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "zhang-liao-fypd": {
+  "skills": {
+   "登锋": [
+    {
+     "text": "擒权覆吴，今便得成所愿，众将且奋力一战！",
+     "audio": null
+    },
+    {
+     "text": "甘、凌之流，何可阻我之攻势！",
+     "audio": null
+    },
+    {
+     "text": "擒权覆吴，今便得成所愿，众将且奋力一战！",
+     "audio": null
+    },
+    {
+     "text": "甘、凌之流，何可阻我之攻势！",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "zhu-ge-zhan-zcry": {
+  "skills": {
+   "众望": [
+    {
+     "text": "此战之败，皆我一人之过也！",
+     "audio": null
+    },
+    {
+     "text": "有此三罪，吾何颜复立于朝？",
+     "audio": null
+    }
+   ],
+   "负荫": [
+    {
+     "text": "静坐常自省，父训心中留。",
+     "audio": null
+    },
+    {
+     "text": "淡泊以明志，宁静以致远。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "guo-yuan-qjys": {
+  "skills": {
+   "清蹈": [
+    {
+     "text": "上不欺君，下不虐民，此为官之道也。",
+     "audio": null
+    },
+    {
+     "text": "为官之法，惟有三事，曰清、曰慎、曰勤。",
+     "audio": null
+    }
+   ],
+   "修耕": [
+    {
+     "text": "既受此托，安可负曹公之任。",
+     "audio": null
+    },
+    {
+     "text": "相土处民，计民置吏，方可成屯田之功。",
+     "audio": null
+    },
+    {
+     "text": "百姓竟劝乐业，实是人间乐土。",
+     "audio": null
+    },
+    {
+     "text": "所幸风调雨顺，岁岁仓廪丰实。",
+     "audio": null
+    }
+   ],
+   "陈赦": [
+    {
+     "text": "此等余党，非为首恶，请曹公免于行刑。",
+     "audio": null
+    },
+    {
+     "text": "田银、苏伯既破，余党复何虑哉。",
+     "audio": null
+    },
+    {
+     "text": "今者千人得生，全赖曹公恩德。",
+     "audio": null
+    }
+   ]
+  }
+ },
+ "_note_2026-12-11c": "原先起草的 42 个技能改用其他服务器（手杀、十周年、海外服、线下等）同一人物同名技能的官方台词，文字取自新月杀官方扩展包的翻译表（Qsgs-Fans，GPL-3.0），无音频地址：起曹操·政略←曹操(js__caocao)；起曹操·会猎←曹操(js__caocao)；曹髦·卫统←曹髦(mobile__caomao)；谋曹植·成章←界曹植(m_ex__caozhi)；界杜预·武库←杜预(m_heg__duyu)；界杜预·灭吴←杜预(m_heg__duyu)；界关羽·念恩←关羽(js__guanyu)；界关羽·冠绝←界关羽(joyex__guanyu)；贺齐·绮胄←势贺齐(m_shi__heqi)；神姜维·星魂←神姜维(mobile__godjiangwei)；神姜维·天涛←神姜维(mobile__godjiangwei)；神姜维·神霈←神姜维(mobile__godjiangwei)；起刘备·积善←起刘备(m_js__liubei)；起刘备·振鞘←起刘备(m_js__liubei)；谋刘备·章武←谋刘备(mou__liubei)；谋刘禅·归汉←幻刘禅(os_if__liushan)；谋刘禅·任贤←幻刘禅(os_if__liushan)；谋刘禅·延祚←幻刘禅(os_if__liushan)；谋司马师·景略←司马师(os__simashi)；神孙策·英霸←神孙策(godsunce)；神孙策·覆海←神孙策(godsunce)；神孙策·冯河←神孙策(godsunce)；谋孙坚·破虏←孙坚(ol_fd__sunjian)；势魏延·忠傲←势魏延(m_shi__weiyan)；势魏延·饮战←势魏延(m_shi__weiyan)；势魏延·壮誓←势魏延(m_shi__weiyan)；文鸯·却敌←文鸯(wzzz__wenyang)；文鸯·椎锋←文鸯(mobile__wenyang)；文鸯·冲坚←文鸯(wzzz__wenyang)；夏侯霸·豹变←夏侯霸(ty__xiahouba)；辛宪英·清识←势辛宪英(m_shi__xinxianying)；辛宪英·诫节←势辛宪英(m_shi__xinxianying)；起许劭·盈门←许劭(js__xushao)；起许劭·评鉴←许劭(js__xushao)；杨彪·义争←杨彪(yangbiao)；界张辽·登锋←谋张辽(mou__zhangliao)；谋诸葛瞻·众望←诸葛瞻(shzj_juedai__zhugezhan)；谋诸葛瞻·负荫←诸葛瞻(shzj_juedai__zhugezhan)；周处·乡害←周处(mobile__zhouchu)；势国渊·清蹈←势国渊(m_shi__guoyuan)；势国渊·修耕←势国渊(m_shi__guoyuan)；势国渊·陈赦←势国渊(m_shi__guoyuan)"
 }
