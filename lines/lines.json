@@ -3375,55 +3375,6 @@
    },
    "borrowed": {}
   },
-  "guo-huang-hou-yhqm": {
-   "name": "谋郭皇后",
-   "kind": "general",
-   "wiki_page": "郭皇后",
-   "wiki_version": "经典",
-   "match": "base-name",
-   "wiki_data": "ask",
-   "skills": {
-    "殚心": [
-     {
-      "text": "司马一族，其心可诛。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guohuanghou01/GuoHuangHou_DanXin_01.mp3",
-      "audio_ref": "01,1#郭皇后,殚心",
-      "audio_rule": "pinyin"
-     },
-     {
-      "text": "妾身，定为我大魏，鞠躬尽瘁，死而后已。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guohuanghou01/GuoHuangHou_DanXin_02.mp3",
-      "audio_ref": "01,2#郭皇后,殚心",
-      "audio_rule": "pinyin"
-     }
-    ],
-    "矫诏": [
-     {
-      "text": "诏书在此，不得放肆！",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guohuanghou01/GuoHuangHou_JiaoZhao_01.mp3",
-      "audio_ref": "01,1#郭皇后,矫诏",
-      "audio_rule": "pinyin"
-     },
-     {
-      "text": "妾身也是逼不得已，方才出此下策。",
-      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guohuanghou01/GuoHuangHou_JiaoZhao_02.mp3",
-      "audio_ref": "01,2#郭皇后,矫诏",
-      "audio_rule": "pinyin"
-     }
-    ]
-   },
-   "skill_notes": {},
-   "death": [
-    {
-     "text": "陛下，臣妾这就来见您。",
-     "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/guohuanghou01/GuoHuangHou_Dead.mp3",
-     "audio_ref": "01,#郭皇后,阵亡",
-     "audio_rule": "pinyin"
-    }
-   ],
-   "other": {},
-   "borrowed": {}
-  },
   "yang-xiu-dlps": {
    "name": "杨修",
    "kind": "general",
