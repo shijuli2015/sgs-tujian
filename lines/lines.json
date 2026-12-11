@@ -23735,13 +23735,15 @@
       "text": "称颂蜀汉，以表诚心。",
       "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SongShu_01.mp3",
       "audio_ref": "01,1#张温,颂蜀",
-      "audio_rule": "pinyin"
+      "audio_rule": "pinyin",
+      "audio_ok": false
      },
      {
       "text": "吴蜀两和，方可安稳。",
       "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SongShu_02.mp3",
       "audio_ref": "01,2#张温,颂蜀",
-      "audio_rule": "pinyin"
+      "audio_rule": "pinyin",
+      "audio_ok": false
      }
     ],
     "思辨": [
@@ -23749,13 +23751,15 @@
       "text": "才藻俊茂，辨思如涌。",
       "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SiBian_01.mp3",
       "audio_ref": "01,1#张温,思辩",
-      "audio_rule": "pinyin"
+      "audio_rule": "pinyin",
+      "audio_ok": false
      },
      {
       "text": "弘雅之素，英秀之德。",
       "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_SiBian_02.mp3",
       "audio_ref": "01,2#张温,思辩",
-      "audio_rule": "pinyin"
+      "audio_rule": "pinyin",
+      "audio_ok": false
      }
     ]
    },
@@ -23773,7 +23777,8 @@
      "text": "暨艳过错，强牵吾罪。",
      "audio": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/skin/zhangwen01/ZhangWen_Dead.mp3",
      "audio_ref": "01,#张温,阵亡",
-     "audio_rule": "pinyin"
+     "audio_rule": "pinyin",
+     "audio_ok": false
     }
    ],
    "other": {

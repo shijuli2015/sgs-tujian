@@ -429,7 +429,13 @@
      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1skill2_2.mp3"
     }
    ]
-  }
+  },
+  "death": [
+   {
+    "text": "羕酒后失言，主公勿怪。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/572pengyang/1dead01.mp3"
+   }
+  ]
  },
  "su-fei-eljt": {
   "skills": {
@@ -741,7 +747,13 @@
      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/128maliang/1skill2_2.mp3"
     }
    ]
-  }
+  },
+  "death": [
+   {
+    "text": "我的使命，完成了吗……",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/128maliang/1dead01.mp3"
+   }
+  ]
  },
  "zhou-chu-flbj": {
   "skills": {
@@ -765,7 +777,13 @@
      "audio": null
     }
    ]
-  }
+  },
+  "death": [
+   {
+    "text": "死战死谏，死义可乎？",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/518zhouchu/1dead01.mp3"
+   }
+  ]
  },
  "xun-cai-yryc": {
   "skills": {
@@ -809,7 +827,13 @@
      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1skill4_2.mp3"
     }
    ]
-  }
+  },
+  "death": [
+   {
+    "text": "苦难已过，世间大好……",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/524xuncai/1dead01.mp3"
+   }
+  ]
  },
  "ji-kang-lsjz": {
   "skills": {
@@ -829,7 +853,13 @@
      "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/392jikang/1skill2_2.mp3"
     }
    ]
-  }
+  },
+  "death": [
+   {
+    "text": "多少遗恨，俱随琴音去。",
+    "audio": "https://web.sanguosha.com/220/h5_2/res/runtime/pc/voice/spell/392jikang/1dead01.mp3"
+   }
+  ]
  },
  "wo-long-feng-chu-yktx": {
   "skills": {
@@ -1416,7 +1446,14 @@
      "audio": null
     }
    ]
-  }
+  },
+  "death": [
+   {
+    "text": "吾一生清俭，死亦当薄葬。",
+    "audio": null
+   }
+  ]
  },
- "_note_2026-12-11c": "原先起草的 42 个技能改用其他服务器（手杀、十周年、海外服、线下等）同一人物同名技能的官方台词，文字取自新月杀官方扩展包的翻译表（Qsgs-Fans，GPL-3.0），无音频地址：起曹操·政略←曹操(js__caocao)；起曹操·会猎←曹操(js__caocao)；曹髦·卫统←曹髦(mobile__caomao)；谋曹植·成章←界曹植(m_ex__caozhi)；界杜预·武库←杜预(m_heg__duyu)；界杜预·灭吴←杜预(m_heg__duyu)；界关羽·念恩←关羽(js__guanyu)；界关羽·冠绝←界关羽(joyex__guanyu)；贺齐·绮胄←势贺齐(m_shi__heqi)；神姜维·星魂←神姜维(mobile__godjiangwei)；神姜维·天涛←神姜维(mobile__godjiangwei)；神姜维·神霈←神姜维(mobile__godjiangwei)；起刘备·积善←起刘备(m_js__liubei)；起刘备·振鞘←起刘备(m_js__liubei)；谋刘备·章武←谋刘备(mou__liubei)；谋刘禅·归汉←幻刘禅(os_if__liushan)；谋刘禅·任贤←幻刘禅(os_if__liushan)；谋刘禅·延祚←幻刘禅(os_if__liushan)；谋司马师·景略←司马师(os__simashi)；神孙策·英霸←神孙策(godsunce)；神孙策·覆海←神孙策(godsunce)；神孙策·冯河←神孙策(godsunce)；谋孙坚·破虏←孙坚(ol_fd__sunjian)；势魏延·忠傲←势魏延(m_shi__weiyan)；势魏延·饮战←势魏延(m_shi__weiyan)；势魏延·壮誓←势魏延(m_shi__weiyan)；文鸯·却敌←文鸯(wzzz__wenyang)；文鸯·椎锋←文鸯(mobile__wenyang)；文鸯·冲坚←文鸯(wzzz__wenyang)；夏侯霸·豹变←夏侯霸(ty__xiahouba)；辛宪英·清识←势辛宪英(m_shi__xinxianying)；辛宪英·诫节←势辛宪英(m_shi__xinxianying)；起许劭·盈门←许劭(js__xushao)；起许劭·评鉴←许劭(js__xushao)；杨彪·义争←杨彪(yangbiao)；界张辽·登锋←谋张辽(mou__zhangliao)；谋诸葛瞻·众望←诸葛瞻(shzj_juedai__zhugezhan)；谋诸葛瞻·负荫←诸葛瞻(shzj_juedai__zhugezhan)；周处·乡害←周处(mobile__zhouchu)；势国渊·清蹈←势国渊(m_shi__guoyuan)；势国渊·修耕←势国渊(m_shi__guoyuan)；势国渊·陈赦←势国渊(m_shi__guoyuan)"
+ "_note_2026-12-11c": "原先起草的 42 个技能改用其他服务器（手杀、十周年、海外服、线下等）同一人物同名技能的官方台词，文字取自新月杀官方扩展包的翻译表（Qsgs-Fans，GPL-3.0），无音频地址：起曹操·政略←曹操(js__caocao)；起曹操·会猎←曹操(js__caocao)；曹髦·卫统←曹髦(mobile__caomao)；谋曹植·成章←界曹植(m_ex__caozhi)；界杜预·武库←杜预(m_heg__duyu)；界杜预·灭吴←杜预(m_heg__duyu)；界关羽·念恩←关羽(js__guanyu)；界关羽·冠绝←界关羽(joyex__guanyu)；贺齐·绮胄←势贺齐(m_shi__heqi)；神姜维·星魂←神姜维(mobile__godjiangwei)；神姜维·天涛←神姜维(mobile__godjiangwei)；神姜维·神霈←神姜维(mobile__godjiangwei)；起刘备·积善←起刘备(m_js__liubei)；起刘备·振鞘←起刘备(m_js__liubei)；谋刘备·章武←谋刘备(mou__liubei)；谋刘禅·归汉←幻刘禅(os_if__liushan)；谋刘禅·任贤←幻刘禅(os_if__liushan)；谋刘禅·延祚←幻刘禅(os_if__liushan)；谋司马师·景略←司马师(os__simashi)；神孙策·英霸←神孙策(godsunce)；神孙策·覆海←神孙策(godsunce)；神孙策·冯河←神孙策(godsunce)；谋孙坚·破虏←孙坚(ol_fd__sunjian)；势魏延·忠傲←势魏延(m_shi__weiyan)；势魏延·饮战←势魏延(m_shi__weiyan)；势魏延·壮誓←势魏延(m_shi__weiyan)；文鸯·却敌←文鸯(wzzz__wenyang)；文鸯·椎锋←文鸯(mobile__wenyang)；文鸯·冲坚←文鸯(wzzz__wenyang)；夏侯霸·豹变←夏侯霸(ty__xiahouba)；辛宪英·清识←势辛宪英(m_shi__xinxianying)；辛宪英·诫节←势辛宪英(m_shi__xinxianying)；起许劭·盈门←许劭(js__xushao)；起许劭·评鉴←许劭(js__xushao)；杨彪·义争←杨彪(yangbiao)；界张辽·登锋←谋张辽(mou__zhangliao)；谋诸葛瞻·众望←诸葛瞻(shzj_juedai__zhugezhan)；谋诸葛瞻·负荫←诸葛瞻(shzj_juedai__zhugezhan)；周处·乡害←周处(mobile__zhouchu)；势国渊·清蹈←势国渊(m_shi__guoyuan)；势国渊·修耕←势国渊(m_shi__guoyuan)；势国渊·陈赦←势国渊(m_shi__guoyuan)",
+ "_note_2026-12-11d": "阵亡台词：谋嵇康、马良、彭羕、周处、族荀采取自三国杀 OL 的 BWIKI（含音频）；势国渊取手杀势国渊的文字（新月杀官方扩展包翻译表），无音频。"
 }

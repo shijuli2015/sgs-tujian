@@ -624,8 +624,14 @@ def publish_lines(out: Path, src: Path = LINES) -> None:
         for slug, g in json.loads(path.read_text(encoding="utf-8")).items():
             if slug.startswith("_") or not isinstance(g, dict):
                 continue
-            death = slim(g.get("death"))
+            death = slim([{"text": x} if isinstance(x, str) else x for x in (g.get("death") or [])
+                          if isinstance(x, (str, dict))])
             if death and not only_missing:
+                res.setdefault(slug, {"skills": {}, "death": []})["death"] = death
+            elif death and not res.get(slug, {}).get("death"):  # drafted death line, only where none exists
+                if draft:
+                    for ln in death:
+                        ln["draft"] = True
                 res.setdefault(slug, {"skills": {}, "death": []})["death"] = death
             for name, lines in (g.get("skills") or {}).items():
                 lines = slim([{"text": x} if isinstance(x, str) else x for x in lines if isinstance(x, (str, dict))])
