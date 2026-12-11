@@ -1,4 +1,5 @@
 # Publishes site/ to https://shijuli2015.github.io/sgs-tujian/
+# deploy-pages occasionally fails with "No artifacts named github-pages"; re-run the job (Actions tab) to retry.
 name: Deploy site to GitHub Pages
 
 on:
