@@ -381,19 +381,27 @@ def render_cards_page(cards: list[dict], idx: dict) -> str:
     return "".join(html_parts)
 
 
-def render_deck_page() -> tuple[str, str]:
-    """牌堆一览 from deck.json: one row per rank, one column per suit."""
+def render_deck_page(game_cards: list[dict] = ()) -> tuple[str, str]:
+    """牌堆一览 from deck.json: one row per rank, one column per suit.
+
+    game_cards (kind=game entries of cards.json) are shown below the table as
+    card faces, and their names in the table link down to them."""
     p = ROOT / "deck.json"
     if not p.exists():
         return "", ""
     d = json.loads(p.read_text(encoding="utf-8"))
     suits, ranks, deck = d["suits"], d["ranks"], d["deck"]
+    anchor = {c["deck"]: f'card-{i}' for i, c in enumerate(game_cards) if c.get("deck")}
+
+    def cell(name: str) -> str:
+        return (f'<a href="#{anchor[name]}">{esc(name)}</a>' if name in anchor else esc(name))
+
     head = "".join(f'<th class="k-{s["color"]}">{esc(s["name"])} {s["symbol"]}</th>' for s in suits)
     rows = []
     for rank in ranks:
         cells = "".join(
             f'<td class="deck-{s["color"]}">'
-            + "<br>".join(esc(c) for c in deck.get(s["name"], {}).get(rank, []))
+            + "<br>".join(cell(c) for c in deck.get(s["name"], {}).get(rank, []))
             + "</td>" for s in suits)
         rows.append(f'<tr><th class="deck-rank">{esc(rank)}</th>{cells}</tr>')
     if d.get("jokers"):
@@ -406,7 +414,28 @@ def render_deck_page() -> tuple[str, str]:
                f'{sum(counts) + len(d.get("jokers", []))} 张 · 依据《{esc(d.get("source", ""))}》')
     table = (f'<div class="deck-wrap"><table class="deck"><thead><tr><th class="deck-rank">点数</th>{head}</tr>'
              f'</thead><tbody>{"".join(rows)}</tbody></table></div>')
-    return table, summary
+    return table + render_game_cards(game_cards, d, anchor), summary
+
+
+def render_game_cards(game_cards: list[dict], d: dict, anchor: dict) -> str:
+    """Card faces for kind=game entries, with where each sits in the deck."""
+    if not game_cards:
+        return ""
+    sym = {s["name"]: s["symbol"] for s in d["suits"]}
+    rows = []
+    for c in game_cards:
+        spots = [f'{sym[s]}{r}' for s, rs in d["deck"].items() for r, names in rs.items()
+                 for n in names if n == c.get("deck")]
+        where = ("牌堆中 " + "、".join(spots) if spots else "不在当前牌堆中")
+        pic = (f'<a class="sig-pic" href="../img/sig/{c["img"]}.webp" target="_blank" rel="noopener">'
+               f'<img src="../img/sig/{c["img"]}.webp" alt="{esc(c["name"])}" loading="lazy" decoding="async"></a>'
+               if c.get("img") else "")
+        meta = " · ".join(x for x in (c.get("type"), where) if x)
+        aid = f' id="{anchor[c["deck"]]}"' if c.get("deck") in anchor else ""
+        rows.append(f'<article class="sig"{aid}>{pic}<div class="sig-body">'
+                    f'<h3>{esc(c["name"])}<small>{esc(meta)}</small></h3>'
+                    f'<p>{esc(c.get("text", ""))}</p></div></article>')
+    return f'<h2 class="sig-group">牌面</h2><div class="sigs">{"".join(rows)}</div>'
 
 
 def load_tools() -> list[dict]:
@@ -849,7 +878,7 @@ def build(srcs: list[Path], out: Path, force: bool, api: str = "https://sgs-tabl
         (d / "index.html").write_text(
             render_detail(c, idx, order, tpl).replace("{{BUILD}}", build_id), encoding="utf-8")
 
-    deck_html, deck_summary = render_deck_page()
+    deck_html, deck_summary = render_deck_page([c for c in sig_cards if c.get("kind") == "game"])
     if deck_html:
         ddir = out / "deck"
         ddir.mkdir(parents=True, exist_ok=True)
