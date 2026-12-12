@@ -354,6 +354,155 @@ def make_sig_images(cards: list[dict], out: Path) -> None:
             f.unlink()
 
 
+# --------------------------------------------------------------------------- 更新 page
+
+UPDATE_DAYS = 31        # window shown on the 更新 page
+MAJOR_RATIO = 0.9       # a skill whose text similarity falls below this counts as a major rework
+DATA_PATH = "site/data/generals.json"
+
+
+def _git(*args: str) -> str:
+    import subprocess
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
+    return r.stdout.decode("utf-8") if r.returncode == 0 else ""
+
+
+def _skill_map(data: dict) -> dict:
+    return {c["slug"]: c for c in data.get("cards", []) if c.get("kind", "general") == "general"}
+
+
+def _plain(t: str) -> str:
+    """skill text without markup, whitespace and punctuation -- what decides whether a change is real"""
+    t = re.sub(r"<[^>]+>", "", t or "")
+    return re.sub(r"[\s，,。.；;：:、“”\"'「」〖〗【】()（）！!？?]", "", t)
+
+
+def collect_updates(now: dict, days: int = UPDATE_DAYS) -> list[dict]:
+    """New generals and skill reworks in the last `days` days, read from the git history of the
+    published data file; `now` is the data being built (may be ahead of the last commit)."""
+    import difflib
+    from datetime import date
+    head = _git("log", "-1", f"--before={days} days ago", "--format=%H", "--", DATA_PATH).strip()
+    revs = [l.split() for l in _git("log", f"--since={days} days ago", "--format=%H %ad",
+                                     "--date=short", "--", DATA_PATH).splitlines() if l.strip()][::-1]
+    if not head:
+        return []
+    def load(rev):
+        try:
+            return _skill_map(json.loads(_git("show", f"{rev}:{DATA_PATH}")))
+        except ValueError:
+            return {}
+    base = load(head)
+    base_keys = {(c["name"], c["title"]) for c in base.values()}
+    today = date.today().isoformat()
+    # date of the last real change of each general (and of its first appearance)
+    last_change: dict[str, str] = {}
+    first_seen: dict[str, str] = {}
+    prev = base
+    for rev, d in revs + [("now", today)]:
+        cur = _skill_map(now) if rev == "now" else load(rev)
+        if not cur:
+            continue
+        for slug, c in cur.items():
+            p = prev.get(slug)
+            if p is None and slug not in base:
+                first_seen.setdefault(slug, d)
+            if p is None or {k["n"]: _plain(k["t"]) for k in p["skills"]} != {k["n"]: _plain(k["t"]) for k in c["skills"]}:
+                last_change[slug] = d
+        prev = cur
+    out = []
+    for slug, c in _skill_map(now).items():
+        if slug not in last_change:
+            continue
+        b = base.get(slug)
+        if b is None:
+            if (c["name"], c["title"]) in base_keys:
+                continue  # only the slug changed
+            out.append({"slug": slug, "date": first_seen.get(slug, last_change[slug]), "kind": "new", "card": c, "skills": []})
+            continue
+        old = {k["n"]: k["t"] for k in b["skills"]}
+        new = {k["n"]: k["t"] for k in c["skills"]}
+        diffs, major = [], False
+        for n, t in new.items():
+            if n not in old:
+                diffs.append({"n": n, "state": "added", "old": "", "new": t, "ratio": 0.0})
+                major = True
+            elif _plain(old[n]) != _plain(t):
+                r = difflib.SequenceMatcher(None, _plain(old[n]), _plain(t)).ratio()
+                diffs.append({"n": n, "state": "changed", "old": old[n], "new": t, "ratio": r})
+                major |= r < MAJOR_RATIO
+        for n, t in old.items():
+            if n not in new:
+                diffs.append({"n": n, "state": "removed", "old": t, "new": "", "ratio": 0.0})
+                major = True
+        if diffs:
+            out.append({"slug": slug, "date": last_change[slug], "kind": "major" if major else "minor",
+                        "card": c, "skills": diffs})
+    out.sort(key=lambda u: (u["date"], u["kind"] == "new"), reverse=True)
+    return out
+
+
+def _inline_diff(old: str, new: str) -> str:
+    import difflib
+    a, b = re.sub(r"<[^>]+>", "", old), re.sub(r"<[^>]+>", "", new)
+    parts = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            parts.append(esc(a[i1:i2]))
+        else:
+            if i2 > i1:
+                parts.append(f"<del>{esc(a[i1:i2])}</del>")
+            if j2 > j1:
+                parts.append(f"<ins>{esc(b[j1:j2])}</ins>")
+    return "".join(parts)
+
+
+def render_updates_page(updates: list[dict], idx: dict, out: Path) -> tuple[str, str]:
+    def head(u):
+        c = u["card"]
+        s = u["slug"]
+        disp = idx.get(s, {}).get("display", c["name"])
+        pic = (f'<a class="sig-pic" href="../generals/{s}/"><img src="../img/thumb/{s}.webp" alt="{esc(disp)}" '
+               f'loading="lazy" decoding="async"></a>' if (out / "img" / "thumb" / f"{s}.webp").exists() else "")
+        badge = {"new": ("upd-new", "新武将"), "major": ("upd-major", "技能重做"), "minor": ("upd-minor", "小改")}[u["kind"]]
+        h = (f'<h3><a href="../generals/{s}/">{esc(disp)}</a><small>「{esc(c["title"])}」 · {u["date"]}</small>'
+             f'<span class="upd-badge {badge[0]}">{badge[1]}</span></h3>')
+        return pic, h
+
+    rows = []
+    for u in [u for u in updates if u["kind"] != "minor"]:
+        pic, h = head(u)
+        if u["kind"] == "new":
+            body = "".join(f'<p><b class="upd-skill">【{esc(k["n"])}】</b>{render_desc(k["t"])}</p>' for k in u["card"]["skills"])
+        else:
+            items = []
+            for k in u["skills"]:
+                if k["state"] == "added":
+                    items.append(f'<p><b class="upd-skill">【{esc(k["n"])}】</b><span class="upd-tag">新增</span>{render_desc(k["new"])}</p>')
+                elif k["state"] == "removed":
+                    items.append(f'<p class="upd-removed"><b class="upd-skill">【{esc(k["n"])}】</b><span class="upd-tag">移除</span>{esc(re.sub(r"<[^>]+>", "", k["old"]))}</p>')
+                else:
+                    items.append(f'<p><b class="upd-skill">【{esc(k["n"])}】</b>{_inline_diff(k["old"], k["new"])}</p>')
+            body = "".join(items)
+        rows.append(f'<article class="sig upd">{pic}<div class="sig-body">{h}{body}</div></article>')
+    minor = [u for u in updates if u["kind"] == "minor"]
+    minor_html = ""
+    if minor:
+        lis = []
+        for u in minor:
+            s = u["slug"]
+            disp = idx.get(s, {}).get("display", u["card"]["name"])
+            ks = "".join(f'<li><b class="upd-skill">【{esc(k["n"])}】</b>{_inline_diff(k["old"], k["new"])}</li>' for k in u["skills"])
+            lis.append(f'<li><a href="../generals/{s}/">{esc(disp)}「{esc(u["card"]["title"])}」</a> <small>{u["date"]}</small><ul>{ks}</ul></li>')
+        minor_html = (f'<details class="upd-minor-list"><summary>文字微调 {len(minor)} 个武将（措辞、标点、个别字词）</summary>'
+                      f'<ul>{"".join(lis)}</ul></details>')
+    n_new = sum(u["kind"] == "new" for u in updates)
+    n_major = sum(u["kind"] == "major" for u in updates)
+    summary = f"最近 {UPDATE_DAYS} 天：新武将 {n_new} 个，技能重做 {n_major} 个。改动处<ins>绿色</ins>为新增、<del>红色</del>为删去。"
+    body = f'<div class="sigs">{"".join(rows)}</div>{minor_html}' if rows or minor else '<p class="muted">最近没有更新。</p>'
+    return body, summary
+
+
 def render_cards_page(cards: list[dict], idx: dict) -> str:
     groups = [("trick", "专属锦囊"), ("equip", "专属装备"), ("rule", "专属规则")]
     html_parts = []
@@ -893,6 +1042,14 @@ def build(srcs: list[Path], out: Path, force: bool, api: str = "https://sgs-tabl
         (TEMPLATES / "cards.html").read_text(encoding="utf-8")
         .replace("{{CARDS}}", render_cards_page(sig_cards, idx)).replace("{{BUILD}}", build_id),
         encoding="utf-8")
+
+    upd_html, upd_summary = render_updates_page(collect_updates(json.loads(blob)), idx, out)
+    udir = out / "updates"
+    udir.mkdir(parents=True, exist_ok=True)
+    (udir / "index.html").write_text(
+        (TEMPLATES / "updates.html").read_text(encoding="utf-8")
+        .replace("{{UPDATES}}", upd_html).replace("{{SUMMARY}}", upd_summary)
+        .replace("{{BUILD}}", build_id), encoding="utf-8")
 
     for page in ("session", "draft"):
         d = out / page
